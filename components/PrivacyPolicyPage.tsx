@@ -20,7 +20,7 @@ export const PrivacyPolicyPage: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const lastUpdated = "September 25, 2026";
+  const lastUpdated = "December 24, 2026";
 
   return (
     <div className="min-h-screen bg-white font-inter text-slate-900">
@@ -229,7 +229,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               </div>
               <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
                 <span className="font-bold text-slate-900 block mb-1">Right of Grievance Redressal</span>
-                <span className="text-slate-600">Access an readily available grievance redressal mechanism provided by Conflux AI regarding data processing obligations.</span>
+                <span className="text-slate-600">Access a readily available grievance redressal mechanism provided by Conflux AI regarding data processing obligations.</span>
               </div>
               <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
                 <span className="font-bold text-slate-900 block mb-1">Right to Nominate</span>
@@ -245,14 +245,31 @@ export const PrivacyPolicyPage: React.FC = () => {
               <span>Payment Processing &amp; Banking Partners</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              All payment transactions for the ₹499 verification review fee are processed through our licensed payment aggregator partner, <strong>Cashfree Payments India Private Limited</strong>. Conflux AI does not store, process, or transmit raw credit card numbers, debit card PINs, CVVs, or NetBanking passwords on our servers. All banking communications occur via PCI-DSS compliant 256-bit encrypted channels directly with Cashfree and the respective issuing banks.
+              All payment transactions (including the ₹499 verification review fee and commercial growth subscriptions) are processed through our licensed payment aggregator partner, <strong>Cashfree Payments India Private Limited</strong>. Conflux AI does not store, process, or transmit raw credit card numbers, debit card PINs, CVVs, or NetBanking passwords on our servers. All banking communications occur via PCI-DSS compliant 256-bit encrypted channels directly with Cashfree and the respective issuing banks.
             </p>
+          </section>
+
+          {/* Section 6A: Advertising, Cookies & Third-Party Analytics (Google AdSense & GA4) */}
+          <section className="space-y-3">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-mono font-bold text-xs flex items-center justify-center">7</span>
+              <span>Cookies, Advertising (Google AdSense) &amp; Analytics</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Conflux AI uses <strong>Google Analytics 4 (GA4)</strong> to understand aggregate page traffic and <strong>Google AdSense</strong> to display advertising on informational pages.
+            </p>
+            <ul className="list-disc list-inside space-y-1.5 pl-2 text-xs sm:text-sm text-slate-600">
+              <li>Third-party vendors, including Google, use cookies to serve ads based on a user&rsquo;s prior visits to this website or other websites.</li>
+              <li>Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to confluxai.in and/or other sites on the Internet.</li>
+              <li>Users may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">Google Ads Settings (My Ad Center)</a> or <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">aboutads.info</a>.</li>
+              <li>You can also control or disable cookies directly in your browser settings at any time.</li>
+            </ul>
           </section>
 
           {/* Section 7 */}
           <section className="space-y-3">
             <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-mono font-bold text-xs flex items-center justify-center">7</span>
+              <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-mono font-bold text-xs flex items-center justify-center">8</span>
               <span>Data Protection Grievance Officer &amp; Redressal</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">

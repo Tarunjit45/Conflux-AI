@@ -406,7 +406,7 @@ export const PricingPage: React.FC = () => {
               NetBanking (50+ Indian Banks)
             </span>
             <span className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
-              Instant GST Invoice
+              Digital Payment Receipt
             </span>
           </div>
           <p className="text-[11px] text-slate-500 max-w-xl mx-auto">

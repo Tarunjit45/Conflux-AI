@@ -23,7 +23,7 @@ export const TermsPage: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const lastUpdated = "September 25, 2026";
+  const lastUpdated = "December 24, 2026";
 
   return (
     <div className="min-h-screen bg-white font-inter text-slate-900">
@@ -101,6 +101,9 @@ export const TermsPage: React.FC = () => {
               </li>
               <li>
                 <strong>Paid Conflux Verified Assessment (₹499/Year):</strong> An optional, paid evaluation service where Conflux compliance officers manually inspect statutory government records (Trade License, GSTIN, FSSAI, MSME Udyam) and storefront visual evidence. If authenticated, the business receives the official <strong>✓ Conflux Verified</strong> badge with 1-year temporal validity.
+              </li>
+              <li>
+                <strong>Commercial Growth Subscriptions (Optional):</strong> Fixed-term monthly or annual commercial plans (such as Verified Growth Partner and Regional Scale) providing lead-forwarding, prominent CTAs, and activity telemetry. Plans are <strong>fixed-term with no silent auto-renewal</strong> and remain strictly separate from statutory verification status.
               </li>
               <li>
                 <strong>Local Community Contributions:</strong> Community members may submit factual updates, corrections, and reviews subject to administrative moderation.
@@ -206,6 +209,20 @@ export const TermsPage: React.FC = () => {
                 Every grievance received via email is assigned a unique tracking reference number communicated to the complainant for continuous progress monitoring.
               </p>
             </div>
+          </section>
+
+          {/* Section 6A: Editorial Accuracy, Right to Correction & Removal (IT Rules 2021) */}
+          <section className="space-y-3">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-mono font-bold text-xs flex items-center justify-center">6A</span>
+              <span>Editorial Guides, Right to Correction &amp; Takedown Requests</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Informational town guides and directory entries published on Conflux AI rely on publicly available sources and local field observations. Third-party trademarks and business names remain the property of their respective owners, and inclusion does not imply endorsement or affiliation.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              In line with the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, any business owner or authorized representative who spots inaccurate information or wishes to request an update or removal of their listing or mention may email <a href="mailto:contact@confluxai.in" className="text-blue-600 font-semibold underline">contact@confluxai.in</a> (cc: <a href="mailto:grievance@confluxai.in" className="text-blue-600 font-semibold underline">grievance@confluxai.in</a>) with proof of ownership. Valid requests are acknowledged within <strong>24–48 hours</strong> and actioned within <strong>15 calendar days</strong>.
+            </p>
           </section>
 
           {/* Section 7 */}

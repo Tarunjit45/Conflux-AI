@@ -20,7 +20,7 @@ const RefundPolicyPage: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const lastUpdated = "September 25, 2026";
+  const lastUpdated = "December 24, 2026";
 
   return (
     <div className="min-h-screen bg-white font-inter text-slate-900">
@@ -76,6 +76,7 @@ const RefundPolicyPage: React.FC = () => {
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
               <li><strong>Free Basic Business Listing:</strong> Creating, claiming, and maintaining a standard business profile on the Conflux directory is completely free of charge.</li>
               <li><strong>Paid Conflux Verified Application:</strong> A specialized, evidence-grounded review process priced at ₹499 for the first year, providing comprehensive statutory, location, and operational verification.</li>
+              <li><strong>Paid Commercial Growth Subscriptions:</strong> Optional fixed-term monthly or annual plans (e.g. Verified Growth Partner, Regional Scale) for lead forwarding and analytics. These plans do <strong>not auto-renew silently</strong>; access continues until the paid term ends. Duplicate charges or technical activation failures are refunded in full within 5–7 business days to the original payment method.</li>
               <li><strong>Bespoke Digital &amp; Automation Services:</strong> Enterprise software, WhatsApp automations, and AI chatbots delivered under separate milestone-based contracts.</li>
             </ul>
           </section>
