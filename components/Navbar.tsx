@@ -22,10 +22,10 @@ const Navbar: React.FC<NavbarProps> = ({ customLogo }) => {
   }, []);
 
   const navItems = [
+    { name: '2027 Guides', path: '/blog' },
+    { name: 'Free Audit', path: '/business/audit' },
     { name: 'Discover', path: '/discover' },
-    { name: 'Locations', path: '/locations' },
-    { name: 'For Businesses', path: '/business' },
-    { name: 'Plans & Pricing', path: '/pricing' }
+    { name: 'Pricing', path: '/pricing' }
   ];
 
   const primaryBlue = "#1d4ed8";

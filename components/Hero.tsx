@@ -7,11 +7,12 @@ import {
 import { useNavigate, Link } from 'react-router-dom';
 
 const QUICK_CATEGORIES = [
-  { label: '🏥 Healthcare', query: 'Doctor' },
-  { label: '🍽️ Restaurants', query: 'Restaurant' },
-  { label: '🛠️ Repairs & AC', query: 'AC Repair' },
-  { label: '🧵 Handloom Sarees', query: 'Saree' },
-  { label: '🛍️ Retail Shops', query: 'Shop' }
+  { label: '🏥 Ranaghat Labs', path: '/blog/best-diagnostic-centres-pathology-labs-ranaghat-2027' },
+  { label: '🍽️ Raiganj Food', path: '/blog/best-restaurants-in-raiganj-food-price-location-guide' },
+  { label: '🏨 Raiganj Hotels', path: '/blog/best-hotels-lodges-raiganj-2027' },
+  { label: '🦷 Krishnanagar Dental', path: '/blog/best-dental-clinics-krishnanagar-2027' },
+  { label: '🎓 Kalyani Coaching', path: '/blog/best-coaching-centres-kalyani-2027' },
+  { label: '🧵 Shantipur Sarees', path: '/blog/best-saree-shops-handloom-shantipur-phulia-2027' }
 ];
 
 export const Hero: React.FC = () => {
@@ -109,24 +110,23 @@ export const Hero: React.FC = () => {
           </button>
         </form>
 
-        {/* Category Chips */}
+        {/* Direct Links to Rich 2027 Guides (No Empty Search Pages) */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           {QUICK_CATEGORIES.map((cat) => (
-            <button
+            <Link
               key={cat.label}
-              type="button"
-              onClick={() => handleCategoryClick(cat.query)}
+              to={cat.path}
               className="px-3.5 py-1.5 rounded-full bg-slate-100/90 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 border border-slate-200/80 text-slate-700 text-xs font-medium transition-all cursor-pointer min-h-[36px] flex items-center"
             >
               {cat.label}
-            </button>
+            </Link>
           ))}
         </div>
 
         {/* Trust Indicators */}
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-2 text-xs font-medium text-slate-500">
           <span className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-emerald-600" /> Statutory checked evidence
+            <CheckCircle2 size={14} className="text-emerald-600" /> 67 West Bengal 2027 guides
           </span>
           <span className="flex items-center gap-1.5">
             <CheckCircle2 size={14} className="text-emerald-600" /> Direct WhatsApp &amp; Call
@@ -136,12 +136,18 @@ export const Hero: React.FC = () => {
           </span>
         </div>
 
-        {/* Business Owner Pathway / Secondary CTA */}
-        <div className="pt-2 flex items-center justify-center gap-2 text-xs text-slate-500">
-          <span>Own a local business?</span>
+        {/* Business Owner Pathway / Primary CTR Actions */}
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-500">
+          <Link
+            to="/business/audit"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-black text-white font-bold transition-all shadow-sm"
+          >
+            <span>Free 30s Business Audit</span>
+            <ArrowRight size={13} />
+          </Link>
           <Link
             to="/list-business"
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-blue-700 hover:text-blue-800 font-bold transition-all border border-slate-200/80"
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-blue-700 hover:text-blue-800 font-bold transition-all border border-slate-200/80"
           >
             <span>List Your Business — Free</span>
             <ArrowRight size={13} />

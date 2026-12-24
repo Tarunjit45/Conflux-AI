@@ -150,8 +150,8 @@ const writePage = (routePath, pageTitle, metaDescription, canonicalUrl, schemas,
 const blogDirectorySchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "West Bengal Business Knowledge & AI Insights | Conflux AI",
-  "description": "Authoritative local digital guides for businesses across West Bengal. 60+ verified guides covering local commerce, tourism, and automation.",
+  "name": "67 West Bengal Business & Town Guides (2027) | Conflux AI",
+  "description": "Free 2027 local guides for Ranaghat, Raiganj, Kalyani, Krishnanagar, Shantipur & all 23 West Bengal districts — clinics, hotels, restaurants, coaching & more.",
   "url": "https://confluxai.in/blog",
   "hasPart": articles.map(a => ({
     "@type": "TechArticle",
@@ -211,8 +211,8 @@ const blogListHtml = `
 
 writePage(
   '/blog',
-  'West Bengal Business Knowledge & AI Insights | Conflux AI',
-  'Authoritative local digital guides for businesses across West Bengal. 60+ verified guides covering local commerce, tourism, and AI automation.',
+  '67 West Bengal Business & Town Guides (2027) | Conflux AI',
+  'Free 2027 local guides for Ranaghat, Raiganj, Kalyani, Krishnanagar, Shantipur & all 23 West Bengal districts — clinics, hotels, restaurants, coaching & more.',
   'https://confluxai.in/blog',
   [blogDirectorySchema],
   blogListHtml
