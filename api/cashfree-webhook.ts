@@ -3,7 +3,7 @@
 // 1. Verifies official HMAC-SHA256 signature with constant-time comparison (timingSafeEqual).
 // 2. Rejects stale webhook timestamps (> 5 minutes) to prevent replay attacks.
 // 3. Verifies paid amount >= expected order amount before fulfilling.
-// 4. Activates paid subscriptions & dispatches receipt emails idempotently.
+// 4. Activates paid subscriptions & dispatches receipt emails idempotently via Resend REST API (zero browser-service ESM imports).
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'crypto';
@@ -12,9 +12,93 @@ import {
   timingSafeEqualStr,
   activateSubscriptionForOrder
 } from '../lib/serverAuth.js';
-import { emailService } from '../lib/emailService.js';
 
 const MAX_WEBHOOK_SKEW_MS = 5 * 60 * 1000;
+
+async function sendReceiptEmails(params: {
+  orderId: string;
+  businessName: string;
+  customerName?: string;
+  customerEmail: string;
+  amountInr: number;
+  paymentReference?: string;
+  isSubscription: boolean;
+  planLabel?: string;
+  expiresAt?: string;
+}) {
+  const apiKey = process.env.EMAIL_API_KEY || process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+
+  const fromAddress = process.env.EMAIL_FROM || 'Conflux AI <no-reply@confluxai.in>';
+  const adminEmail =
+    process.env.LEAD_NOTIFICATION_EMAIL || process.env.NOTIFICATION_EMAIL || 'contact@confluxai.in';
+  const appUrl = (process.env.APP_URL || 'https://www.confluxai.in').replace(/\/+$/, '');
+
+  const sendOne = async (to: string, subject: string, html: string) => {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ from: fromAddress, to: [to], subject, html })
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        if (txt.toLowerCase().includes('not verified') && !fromAddress.includes('resend.dev')) {
+          await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              from: 'Conflux AI <onboarding@resend.dev>',
+              to: [to],
+              subject,
+              html
+            })
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('[Cashfree Webhook Email Notice]', err);
+    }
+  };
+
+  const title = params.isSubscription
+    ? `Subscription Activated: ${params.planLabel || 'Conflux Growth Plan'}`
+    : `Payment Receipt: Conflux Verified Review`;
+
+  const nextUrl = params.isSubscription
+    ? `${appUrl}/business/dashboard`
+    : `${appUrl}/verify/payment-return?order_id=${encodeURIComponent(params.orderId)}`;
+
+  const customerHtml = `
+    <h2>${title}</h2>
+    <p>Hi ${params.customerName || 'there'},</p>
+    <p>We received your payment of <strong>₹${params.amountInr.toLocaleString('en-IN')} INR</strong> for <strong>${params.businessName}</strong>.</p>
+    <p><strong>Order ID:</strong> ${params.orderId}<br/>
+    <strong>Payment Ref:</strong> ${params.paymentReference || 'Confirmed'}${params.expiresAt ? `<br/><strong>Valid Through:</strong> ${params.expiresAt.split('T')[0]}` : ''}</p>
+    <p><a href="${nextUrl}" style="background:#1d4ed8;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">${params.isSubscription ? 'Open Owner Dashboard' : 'Submit Verification Evidence'} &rarr;</a></p>
+    <p style="font-size:12px;color:#64748b;">Questions? Reply to ${adminEmail} • <a href="${appUrl}/refund-policy">Refund Policy</a> • <a href="${appUrl}/privacy-policy">Privacy Policy</a></p>
+  `;
+
+  const adminHtml = `
+    <h2>New Paid Order on Conflux AI</h2>
+    <p><strong>Type:</strong> ${params.isSubscription ? 'Subscription' : 'Verification Review'}</p>
+    <p><strong>Business:</strong> ${params.businessName}</p>
+    <p><strong>Customer:</strong> ${params.customerName || 'Owner'} (${params.customerEmail})</p>
+    <p><strong>Amount:</strong> ₹${params.amountInr.toLocaleString('en-IN')} INR</p>
+    <p><strong>Order ID:</strong> ${params.orderId} | <strong>Ref:</strong> ${params.paymentReference || 'N/A'}</p>
+  `;
+
+  await Promise.all([
+    sendOne(params.customerEmail, `${title} — ${params.businessName}`, customerHtml),
+    sendOne(adminEmail, `[Paid ₹${params.amountInr}] ${params.businessName}`, adminHtml)
+  ]);
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
@@ -40,7 +124,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Missing webhook signature or timestamp headers' });
     }
 
-    // Replay-attack freshness check (supports ms or s unix epoch timestamps)
     const tsNumeric = Number(timestamp);
     if (!Number.isFinite(tsNumeric)) {
       return res.status(400).json({ error: 'Invalid webhook timestamp header' });
@@ -86,11 +169,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const supabase = getSupabaseServiceClient();
     if (!supabase) {
-      console.error('[Cashfree Webhook] SUPABASE_SERVICE_ROLE_KEY missing; cannot persist webhook state safely.');
+      console.error('[Cashfree Webhook] SUPABASE_SERVICE_ROLE_KEY missing');
       return res.status(500).json({ error: 'Server database configuration unavailable' });
     }
 
-    // 1. Fetch current order state for idempotency & amount verification
     const { data: existingOrder } = await supabase
       .from('verification_orders')
       .select('*')
@@ -109,11 +191,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
 
       const wasAlreadyPaid = existingOrder.payment_status === 'PAID';
+      const orderMeta = existingOrder.evidence_payload?.orderMeta;
       const isSubscription =
-        existingOrder.evidence_payload?.orderMeta?.orderType === 'SUBSCRIPTION' ||
-        orderId.startsWith('cfx_sub_');
+        orderMeta?.orderType === 'SUBSCRIPTION' || orderId.startsWith('cfx_sub_');
 
-      // Preserve verification status if already advanced beyond PAYMENT_PENDING
       let nextVerStatus = isSubscription ? 'VERIFIED' : 'PAID';
       if (
         !isSubscription &&
@@ -135,7 +216,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         })
         .eq('order_id', orderId);
 
-      // 2. Automatically activate subscription entitlements if this is a commercial plan order
       let subscriptionResult: any = null;
       if (isSubscription) {
         subscriptionResult = await activateSubscriptionForOrder(
@@ -145,33 +225,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         );
       }
 
-      // 3. Dispatch receipt & admin notification emails only once (idempotent)
       if (!wasAlreadyPaid && existingOrder.customer_email) {
-        try {
-          await emailService.sendVerificationPaymentSuccess({
-            orderId,
-            businessSlug: existingOrder.business_slug,
-            businessName: existingOrder.business_name,
-            customerName: existingOrder.customer_name,
-            customerEmail: existingOrder.customer_email,
-            customerPhone: existingOrder.customer_phone,
-            amountInr: expectedAmount || 499.0,
-            paymentReference: cfPaymentId || existingOrder.payment_reference,
-            paymentTime,
-            verificationStatus: nextVerStatus as any,
-            paymentStatus: 'PAID'
-          } as any);
-
-          await emailService.sendAdminVerificationPayment({
-            orderId,
-            businessSlug: existingOrder.business_slug,
-            businessName: existingOrder.business_name,
-            customerEmail: existingOrder.customer_email,
-            amountInr: expectedAmount || 499.0
-          } as any);
-        } catch (mailErr) {
-          console.warn('[Cashfree Webhook Email Notice]', mailErr);
-        }
+        await sendReceiptEmails({
+          orderId,
+          businessName: existingOrder.business_name,
+          customerName: existingOrder.customer_name,
+          customerEmail: existingOrder.customer_email,
+          amountInr: expectedAmount || 499,
+          paymentReference: cfPaymentId || existingOrder.payment_reference,
+          isSubscription,
+          planLabel: orderMeta?.label,
+          expiresAt: subscriptionResult?.expiresAt
+        });
       }
 
       return res.status(200).json({
@@ -194,7 +259,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     return res.status(200).json({ status: 'OK', received: true });
-  } catch (err: any) {
+  } catch (err) {
     console.error('[Cashfree Webhook Processing Error]', err);
     return res.status(500).json({ error: 'Internal webhook error' });
   }
