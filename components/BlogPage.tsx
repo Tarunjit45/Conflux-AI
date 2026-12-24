@@ -1,304 +1,320 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { supabase } from '../lib/supabase';
-import { Calendar, User, Tag, Heart, ArrowLeft, Loader2, Sparkles, MapPin, Globe, Filter, Share2, Check, Copy } from 'lucide-react';
+// Conflux AI — Calm, Premium Editorial Guides Directory (/blog)
+// Matches the homepage design system: subtle architectural hero, clean search & filters,
+// crisp guide cards sorted newest-first (2027 guides on top), zero visual clutter.
+
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Search,
+  MapPin,
+  ArrowUpRight,
+  Share2,
+  Check,
+  RotateCcw
+} from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { getAllLocations, WEST_BENGAL_DISTRICTS, LocationItem } from '../data/locationsData';
 import { ArticleKnowledgeObject, ContentLanguage } from '../types/article';
 import { STATIC_ARTICLES, getNormalizedDistricts } from '../data/articlesData';
+import { supabase } from '../lib/supabase';
+import { RevenueBanner } from './common/RevenueBanner';
 
 const BlogPage: React.FC = () => {
-    const location = useLocation();
-    const [articles, setArticles] = useState<ArticleKnowledgeObject[]>(STATIC_ARTICLES);
-    const [isLoading, setIsLoading] = useState(false);
-    const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
-    
-    // Filter State
-    const [selectedLanguage, setSelectedLanguage] = useState<ContentLanguage | 'ALL'>('ALL');
-    const [selectedLocation, setSelectedLocation] = useState<string>('ALL');
-    const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const location = useLocation();
+  const [articles, setArticles] = useState<ArticleKnowledgeObject[]>(STATIC_ARTICLES);
+  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
-    const allLocations: LocationItem[] = getAllLocations();
+  const [query, setQuery] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState<ContentLanguage | 'ALL'>('ALL');
+  const [selectedLocation, setSelectedLocation] = useState<string>('ALL');
 
-    useEffect(() => {
-        const params = new URLSearchParams(location.search);
-        const districtParam = params.get('district');
-        if (districtParam) {
-            setSelectedLocation(districtParam.toLowerCase().replace(/^dist-/, '').trim());
-        }
-    }, [location.search]);
+  const allLocations: LocationItem[] = useMemo(() => getAllLocations(), []);
 
-    useEffect(() => {
-        fetchArticles();
-    }, []);
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const districtParam = params.get('district');
+    if (districtParam) {
+      setSelectedLocation(districtParam.toLowerCase().replace(/^dist-/, '').trim());
+    }
+  }, [location.search]);
 
-    const fetchArticles = async () => {
-        setIsLoading(true);
-        let fetchedList: any[] = [];
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('articles')
+          .select('*')
+          .eq('is_published', true)
+          .order('created_at', { ascending: false });
 
-        try {
-            const { data, error } = await supabase
-                .from('articles')
-                .select('*')
-                .eq('is_published', true)
-                .order('created_at', { ascending: false });
+        if (!active || error || !data || data.length === 0) return;
 
-            if (!error && data && data.length > 0) {
-                fetchedList = data;
-            }
-        } catch (err) {
-            console.error('Error fetching articles from Supabase:', err);
-        }
-
-        // Fallback to static articles
-        if (fetchedList.length === 0) {
-            fetchedList = STATIC_ARTICLES;
-        }
-
-        // Merge custom admin overrides from localStorage
-        const customLocalData = localStorage.getItem('conflux_custom_articles');
-        if (customLocalData) {
-            try {
-                const customList: any[] = JSON.parse(customLocalData);
-                const dbSlugs = new Set(fetchedList.map(a => a.slug));
-                const newCustom = customList.filter(c => !dbSlugs.has(c.slug) && c.is_published !== false);
-
-                fetchedList = fetchedList
-                    .map(dbItem => {
-                        const matchingCustom = customList.find(c => c.slug === dbItem.slug || c.id === dbItem.id);
-                        return matchingCustom ? matchingCustom : dbItem;
-                    })
-                    .filter(item => item.is_published !== false);
-
-                fetchedList = [...newCustom, ...fetchedList];
-            } catch (e) {
-                console.warn('Local articles parse error:', e);
-            }
-        }
-
-        const normalizedList = fetchedList.map(a => ({
-            ...a,
-            language: a.language || 'bn',
-            locationIds: a.locationIds || ['loc-bagula'],
-            publishedAt: a.publishedAt || a.created_at || new Date().toISOString()
+        const merged = data.map((a: any) => ({
+          ...a,
+          language: a.language || 'en',
+          locationIds: a.locationIds || [],
+          publishedAt: a.publishedAt || a.created_at || new Date().toISOString()
         }));
-
-        setArticles(normalizedList);
-        setIsLoading(false);
+        setArticles(merged);
+      } catch {
+        // Silently stay on verified static 67 articles
+      }
     };
-
-    const handleReaction = async (id: string, slug: string, currentReactions: number) => {
-        try {
-            await supabase
-                .from('articles')
-                .update({ reactions: currentReactions + 1 })
-                .eq('id', id);
-
-            setArticles(articles.map(a => (a.id === id || a.slug === slug) ? { ...a, reactions: (a.reactions || 0) + 1 } : a));
-        } catch (err) {}
+    load();
+    return () => {
+      active = false;
     };
+  }, []);
 
-    // Filter Logic
-    const filteredArticles = articles.filter(a => {
-        if (selectedLanguage !== 'ALL' && a.language !== selectedLanguage) return false;
-        if (selectedCategory !== 'ALL' && a.category !== selectedCategory) return false;
-        if (selectedLocation !== 'ALL') {
-            const cleanSelected = selectedLocation.toLowerCase().replace(/^dist-/, '').trim();
-            const normalizedDistricts = getNormalizedDistricts(a);
-            const locs = (a.locationIds || []).map(id => id.toLowerCase().replace(/^dist-/, '').trim());
+  const filteredArticles = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const list = articles.filter((a) => {
+      if (selectedLanguage !== 'ALL' && a.language !== selectedLanguage) return false;
 
-            const matchesDistrict = normalizedDistricts.includes(cleanSelected);
-            const matchesLocationId = locs.includes(cleanSelected) || (a.locationIds || []).includes(selectedLocation);
-
-            if (!matchesDistrict && !matchesLocationId) {
-                // Check string match in content or title
-                const locItem = allLocations.find(l => l.id === selectedLocation || l.slug === selectedLocation || l.slug === cleanSelected);
-                if (!locItem || (!a.content?.toLowerCase().includes(locItem.name.toLowerCase()) && !a.title.toLowerCase().includes(locItem.name.toLowerCase()))) {
-                    return false;
-                }
-            }
+      if (selectedLocation !== 'ALL') {
+        const cleanSelected = selectedLocation.toLowerCase().replace(/^dist-/, '').trim();
+        const normalizedDistricts = getNormalizedDistricts(a);
+        const locs = (a.locationIds || []).map((id) => id.toLowerCase().replace(/^dist-/, '').trim());
+        const matchesDistrict = normalizedDistricts.includes(cleanSelected);
+        const matchesLocId = locs.includes(cleanSelected);
+        if (!matchesDistrict && !matchesLocId) {
+          const locItem = allLocations.find((l) => l.slug === cleanSelected || l.id === selectedLocation);
+          const hay = `${a.title} ${a.excerpt || ''}`.toLowerCase();
+          if (!locItem || !hay.includes(locItem.name.toLowerCase())) return false;
         }
-        return true;
+      }
+
+      if (needle) {
+        const hay = `${a.title} ${a.excerpt || ''} ${a.category || ''} ${(a.localities || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+
+      return true;
     });
 
-    return (
-        <div className="min-h-screen bg-white font-inter">
-            <div className="pt-32 pb-20 px-4 md:px-6 max-w-7xl mx-auto">
-                {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                    <div className="max-w-2xl">
-                        <Link to="/" className="inline-flex items-center gap-2 text-xs font-black text-blue-600 uppercase tracking-widest mb-6 hover:gap-3 transition-all">
-                            <ArrowLeft size={14} /> Back to Network
-                        </Link>
-                        <h1 className="font-inter text-4xl md:text-6xl font-black text-slate-900 tracking-tighter leading-[0.95]">
-                            West Bengal <span className="text-blue-600 underline decoration-blue-500/20">Business Knowledge</span> <br />& AI Insights.
-                        </h1>
-                        <p className="text-slate-500 font-medium text-base md:text-lg mt-6">
-                            Authoritative local digital guides for businesses across Bagula, Krishnanagar, Ranaghat, Haldia, Siliguri, and all districts of West Bengal. Written 100% manually.
-                        </p>
-                    </div>
-                    
-                    <div className="flex items-center gap-3 p-4 rounded-2xl bg-blue-50/50 border border-blue-100 text-blue-900 text-xs font-bold shrink-0">
-                        <Globe size={18} className="text-blue-600 shrink-0" />
-                        <span>Local Visibility + Trust Platform Based in Kolkata</span>
-                    </div>
-                </div>
+    // Put newest (2027) guides first
+    return [...list].sort((a, b) => {
+      const ta = new Date(a.updatedAt || a.publishedAt || 0).getTime();
+      const tb = new Date(b.updatedAt || b.publishedAt || 0).getTime();
+      return tb - ta;
+    });
+  }, [articles, query, selectedLanguage, selectedLocation, allLocations]);
 
-                {/* Filter Control Bar */}
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-12 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
-                        <span className="font-black text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                            <Filter size={14} /> Filter Knowledge:
-                        </span>
+  const hasFilters = query.trim() !== '' || selectedLanguage !== 'ALL' || selectedLocation !== 'ALL';
 
-                        {/* Language Selector */}
-                        <select
-                            value={selectedLanguage}
-                            onChange={(e) => setSelectedLanguage(e.target.value as any)}
-                            className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 outline-none focus:border-blue-500"
-                        >
-                            <option value="ALL">🌐 All Languages</option>
-                            <option value="bn">🇧🇩 Bengali (বাংলা)</option>
-                            <option value="en">🇬🇧 English</option>
-                        </select>
+  const handleShare = (e: React.MouseEvent, article: ArticleKnowledgeObject) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = `https://www.confluxai.in/blog/${article.slug}`;
+    if (navigator.share) {
+      navigator.share({ title: article.title, url }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url);
+      setCopiedSlug(article.slug);
+      setTimeout(() => setCopiedSlug(null), 1800);
+    }
+  };
 
-                        {/* Location Selector */}
-                        <select
-                            value={selectedLocation}
-                            onChange={(e) => setSelectedLocation(e.target.value)}
-                            className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 outline-none focus:border-blue-500"
-                        >
-                            <option value="ALL">📍 All West Bengal Locations</option>
-                            <optgroup label="West Bengal Districts">
-                                {WEST_BENGAL_DISTRICTS.map(dist => (
-                                    <option key={dist.id} value={dist.slug}>📍 {dist.name} District</option>
-                                ))}
-                            </optgroup>
-                            <optgroup label="Cities & Commercial Hubs">
-                                {allLocations.filter(l => l.type === 'commercial_junction' || l.type === 'city').map(loc => (
-                                    <option key={loc.id} value={loc.id || loc.slug}>🏢 {loc.displayName || loc.name}</option>
-                                ))}
-                            </optgroup>
-                        </select>
-                    </div>
+  return (
+    <main className="min-h-screen bg-white text-slate-950 font-inter pb-20">
+      {/* 1. Calm Editorial Header */}
+      <section className="relative pt-28 sm:pt-32 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-10 border-b border-slate-200/70 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse 65% 50% at 50% 0%, rgba(29,78,216,0.08), transparent 70%), linear-gradient(to right, rgba(15,23,42,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px)',
+            backgroundSize: '100% 100%, 56px 56px, 56px 56px',
+            maskImage: 'linear-gradient(to bottom, black 65%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 65%, transparent 100%)'
+          }}
+        />
 
-                    <div className="text-xs font-bold text-slate-500">
-                        Showing <span className="text-slate-900 font-black">{filteredArticles.length}</span> Knowledge Articles
-                    </div>
-                </div>
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-medium mb-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span>{articles.length} Guides &bull; All 23 West Bengal Districts</span>
+          </div>
 
-                {isLoading ? (
-                    <div className="flex flex-col items-center justify-center py-40 gap-4">
-                        <Loader2 className="text-blue-600 animate-spin" size={40} />
-                        <span className="text-xs font-black text-slate-400 uppercase tracking-widest">Hydrating Knowledge Graph...</span>
-                    </div>
-                ) : filteredArticles.length === 0 ? (
-                    <div className="text-center py-40 border-2 border-dashed border-slate-100 rounded-[3rem]">
-                        <p className="text-slate-400 font-black uppercase tracking-widest">No articles found for selected filters.</p>
-                        <button 
-                            onClick={() => { setSelectedLanguage('ALL'); setSelectedLocation('ALL'); setSelectedCategory('ALL'); }}
-                            className="text-xs font-bold text-blue-600 hover:underline mt-2"
-                        >
-                            Reset Knowledge Filters
-                        </button>
-                    </div>
-                ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredArticles.map((article, index) => {
-                            const authorName = typeof article.author === 'object' ? article.author.name : (article.author || 'Conflux AI');
-                            const locNames = (article.locationIds || []).map(id => {
-                                const l = allLocations.find(loc => loc.id === id || loc.slug === id);
-                                return l ? l.name : null;
-                            }).filter(Boolean);
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-slate-950">
+            West Bengal{' '}
+            <span className="bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent">
+              2027 Local Guides.
+            </span>
+          </h1>
+          <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Researched local comparisons for clinics, labs, hotels, restaurants, coaching centres, and handloom markets across West Bengal.
+          </p>
 
-                            return (
-                                <motion.article
-                                    key={article.id || article.slug}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index * 0.05 }}
-                                    className="group flex flex-col bg-white rounded-[2rem] border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500"
-                                >
-                                    <div className="p-8 flex flex-col flex-1">
-                                        {/* Card Badges */}
-                                        <div className="flex flex-wrap items-center gap-2 mb-4">
-                                            <span className="px-2.5 py-0.5 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-widest border border-blue-100">
-                                                {article.category || 'Digital Strategy'}
-                                            </span>
-
-                                            <span className="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded-full text-[10px] font-bold border border-slate-200">
-                                                {article.language === 'bn' ? '🇧🇩 বাংলা' : '🇬🇧 English'}
-                                            </span>
-
-                                            {locNames.length > 0 && (
-                                                <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 rounded-full text-[10px] font-bold border border-emerald-200 flex items-center gap-1">
-                                                    <MapPin size={10} /> {locNames[0]}
-                                                </span>
-                                            )}
-                                        </div>
-                                        
-                                        <h2 className="font-inter text-xl font-black text-slate-900 tracking-tight leading-snug mb-3 group-hover:text-blue-600 transition-colors">
-                                            <Link to={`/blog/${article.slug}`}>
-                                                {article.title}
-                                            </Link>
-                                        </h2>
-                                        
-                                        <p className="text-xs text-slate-500 font-medium line-clamp-3 mb-6 leading-relaxed">
-                                            {article.excerpt || article.content.replace(/#|\*|\[|\]|\(.*?\)|\---/g, '').replace(/\s+/g, ' ').trim()}
-                                        </p>
-
-                                        <div className="mt-auto pt-6 border-t border-slate-50 flex items-center justify-between text-xs">
-                                            <div className="flex items-center gap-3">
-                                                <div className="text-[10px] font-bold text-slate-400">
-                                                    By {authorName}
-                                                </div>
-
-                                                <button
-                                                    onClick={(e) => {
-                                                        e.preventDefault();
-                                                        e.stopPropagation();
-                                                        const url = `https://confluxai.in/blog/${article.slug}`;
-                                                        const nav = typeof window !== 'undefined' ? (window.navigator as any) : null;
-                                                        if (nav && typeof nav.share === 'function') {
-                                                            nav.share({
-                                                                title: article.title,
-                                                                text: article.excerpt || article.title,
-                                                                url: url
-                                                            }).catch(() => {});
-                                                        } else if (nav && nav.clipboard) {
-                                                            nav.clipboard.writeText(url);
-                                                            setCopiedSlug(article.slug);
-                                                            setTimeout(() => setCopiedSlug(null), 2000);
-                                                        }
-                                                    }}
-                                                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-bold border transition-colors ${
-                                                        copiedSlug === article.slug 
-                                                            ? 'bg-emerald-50 text-emerald-600 border-emerald-200' 
-                                                            : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-blue-50 hover:text-blue-600'
-                                                    }`}
-                                                    title="Share Article"
-                                                >
-                                                    {copiedSlug === article.slug ? <Check size={10} /> : <Share2 size={10} />}
-                                                    <span>{copiedSlug === article.slug ? 'Copied' : 'Share'}</span>
-                                                </button>
-                                            </div>
-                                            
-                                            <Link 
-                                                to={`/blog/${article.slug}`}
-                                                className="text-[10px] font-black text-blue-600 uppercase tracking-widest hover:translate-x-1 transition-transform"
-                                            >
-                                                Read →
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </motion.article>
-                            );
-                        })}
-                    </div>
-                )}
+          {/* Clean Search & Filters */}
+          <div className="mt-8 max-w-3xl mx-auto p-2 rounded-2xl bg-white border border-slate-200/90 shadow-[0_12px_36px_rgba(15,23,42,0.08)] flex flex-col sm:flex-row items-stretch gap-2">
+            <div className="flex items-center flex-1 px-3 py-1 bg-slate-50/70 sm:bg-transparent rounded-xl">
+              <Search size={17} className="text-blue-700 shrink-0 mr-2.5" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search town, clinic, hotel, restaurant..."
+                className="w-full bg-transparent text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:outline-none py-2"
+              />
             </div>
+
+            <div className="hidden sm:block w-px h-7 bg-slate-200 my-auto" />
+
+            <select
+              value={selectedLocation}
+              onChange={(e) => setSelectedLocation(e.target.value)}
+              className="px-3 py-2.5 rounded-xl bg-slate-50 sm:bg-transparent text-xs sm:text-sm font-medium text-slate-700 focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Districts</option>
+              {WEST_BENGAL_DISTRICTS.map((dist) => (
+                <option key={dist.id} value={dist.slug}>
+                  {dist.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Language Pills + Result Count */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200/80">
+              {[
+                { key: 'ALL', label: 'All' },
+                { key: 'en', label: 'English' },
+                { key: 'bn', label: 'বাংলা' }
+              ].map((lang) => (
+                <button
+                  key={lang.key}
+                  type="button"
+                  onClick={() => setSelectedLanguage(lang.key as any)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    selectedLanguage === lang.key
+                      ? 'bg-white text-slate-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+
+            <span className="text-xs font-medium text-slate-500">
+              Showing <strong className="text-slate-900">{filteredArticles.length}</strong> guides
+            </span>
+
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setSelectedLanguage('ALL');
+                  setSelectedLocation('ALL');
+                }}
+                className="text-xs font-medium text-slate-500 hover:text-slate-950 inline-flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw size={12} /> Reset
+              </button>
+            )}
+          </div>
         </div>
-    );
+      </section>
+
+      {/* 2. Calm Editorial Card Grid */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+        {filteredArticles.length === 0 ? (
+          <div className="p-12 rounded-3xl bg-slate-50 border border-slate-200/80 text-center space-y-3">
+            <p className="text-sm font-semibold text-slate-800">No guides match that search yet.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setSelectedLanguage('ALL');
+                setSelectedLocation('ALL');
+              }}
+              className="px-5 py-2.5 rounded-full bg-slate-950 text-white text-xs font-semibold cursor-pointer"
+            >
+              Show All {articles.length} Guides
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredArticles.map((article) => {
+              const is2027 = article.title.includes('2027') || (article.seoTitle || '').includes('2027');
+              const locName = (article.localities && article.localities[0]) ||
+                (article.districts && article.districts[0]?.replace(/-/g, ' '));
+              const snippet =
+                article.excerpt ||
+                (article.content || '').replace(/#|\*|\[|\]|\(.*?\)|---/g, '').replace(/\s+/g, ' ').trim();
+
+              return (
+                <Link
+                  key={article.id || article.slug}
+                  to={`/blog/${article.slug}`}
+                  className="group p-6 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                        <span className={`w-2 h-2 rounded-full ${is2027 ? 'bg-emerald-500' : 'bg-blue-500'}`} />
+                        {article.language === 'bn' ? 'বাংলা' : 'English'}
+                        {is2027 && <span className="text-emerald-700 font-bold">&bull; 2027</span>}
+                      </span>
+                      {locName && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 capitalize truncate">
+                          <MapPin size={11} />
+                          {locName}
+                        </span>
+                      )}
+                    </div>
+
+                    <h2 className="text-[16px] font-bold tracking-tight text-slate-950 group-hover:text-blue-700 transition-colors leading-snug line-clamp-2">
+                      {article.title}
+                    </h2>
+
+                    <p className="mt-2.5 text-[13px] text-slate-600 leading-relaxed line-clamp-3">
+                      {snippet}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={(e) => handleShare(e, article)}
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-900 cursor-pointer"
+                      aria-label="Share guide"
+                    >
+                      {copiedSlug === article.slug ? (
+                        <>
+                          <Check size={12} className="text-emerald-600" />
+                          <span className="text-emerald-700">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Share2 size={12} />
+                          <span>Share</span>
+                        </>
+                      )}
+                    </button>
+
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                      <span>Read guide</span>
+                      <ArrowUpRight size={14} className="text-slate-400 group-hover:text-blue-700 transition-colors" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* 3. Conversion Funnel */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-2">
+        <RevenueBanner context="article" />
+      </section>
+    </main>
+  );
 };
 
 export default BlogPage;

@@ -111,54 +111,71 @@ export const PricingPage: React.FC = () => {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 font-inter text-slate-900 pt-24 pb-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-16">
-
-        {/* ── HEADER SECTION ────────────────────────────────────────────── */}
-        <section className="text-center max-w-3xl mx-auto space-y-4 pt-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold uppercase tracking-wider">
-            <Sparkles size={13} className="text-blue-600" /> Transparent Local Commerce
+    <main className="min-h-screen bg-white font-inter text-slate-950 pb-20">
+      {/* ── CALM EDITORIAL PRICING HEADER ─────────────────────────────── */}
+      <section className="relative pt-28 sm:pt-32 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-10 border-b border-slate-200/70 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse 65% 50% at 50% 0%, rgba(29,78,216,0.08), transparent 70%), linear-gradient(to right, rgba(15,23,42,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px)',
+            backgroundSize: '100% 100%, 56px 56px, 56px 56px',
+            maskImage: 'linear-gradient(to bottom, black 65%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 65%, transparent 100%)'
+          }}
+        />
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-medium mb-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span>Zero Hidden Fees &bull; No Silent Auto-Renewal</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black font-orbitron text-slate-950 tracking-tight leading-tight">
-            Fair, Transparent Pricing for Local Businesses
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-slate-950">
+            Simple, honest pricing{' '}
+            <span className="bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent">
+              for local businesses.
+            </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Zero hidden commission fees. No inflated PPC bids. Apply for the official <strong>✓ Conflux Verified</strong> trust badge or accelerate customer lead conversion with growth partner subscriptions.
+          <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            List free forever. Apply for the <strong>✓ Conflux Verified</strong> seal or upgrade to automated lead forwarding — secured by Cashfree PG.
           </p>
 
-          {/* Billing Interval Toggle for Commercial Plans */}
-          <div className="flex items-center justify-center pt-2">
-            <div className="p-1 rounded-2xl bg-slate-200/80 inline-flex items-center gap-1 shadow-inner">
+          {/* Billing Interval Toggle */}
+          <div className="flex items-center justify-center pt-7">
+            <div className="p-1 rounded-full bg-slate-100 border border-slate-200/80 inline-flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setBillingCycle('MONTHLY')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   billingCycle === 'MONTHLY'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-slate-950 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                Monthly Billing
+                Monthly
               </button>
               <button
                 type="button"
                 onClick={() => setBillingCycle('ANNUAL')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                   billingCycle === 'ANNUAL'
-                    ? 'bg-blue-700 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-slate-950 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
-                <span>Annual Billing</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold uppercase">
-                  2 Mos Free
+                <span>Annual</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">
+                  -17%
                 </span>
               </button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-12 space-y-16">
 
         {/* ── FLAGSHIP HERO: ₹499 VERIFIED APPLICATION CHECKOUT ─────────── */}
         <section id="verification-hero" className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-blue-900 via-slate-900 to-indigo-950 text-white border border-blue-800/60 shadow-2xl relative overflow-hidden scroll-mt-24">
