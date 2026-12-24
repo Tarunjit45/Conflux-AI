@@ -1,13 +1,15 @@
-// Conflux Platform — Machine / AI Agent Graph Discovery API (GET /api/v1/graph/businesses/search)
+// Conflux Platform — Machine / AI Agent Graph Discovery API (Vercel Node ESM Safe)
+// Queries public.businesses directly via Supabase (zero transitive browser/.ts imports).
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { businessService } from '../../lib/businessService.ts';
+import {
+  setCorsHeaders,
+  getSupabaseServiceClient,
+  getSupabaseAnonClient
+} from '../../lib/serverAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  // CORS Headers for AI Agents & Remote Consumers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Api-Key');
+  setCorsHeaders(req, res, 'GET,OPTIONS', 'Content-Type, Authorization, X-Api-Key');
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') {
@@ -18,160 +20,127 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ success: false, error: 'Method Not Allowed. Use GET.' });
   }
 
-  const {
-    q,
-    district,
-    city,
-    category,
-    service,
-    verified_only,
-    open_now,
-    required_action
-  } = req.query;
+  const supabase = getSupabaseServiceClient() || getSupabaseAnonClient();
+  if (!supabase) {
+    return res.status(500).json({ success: false, error: 'Database configuration unavailable.' });
+  }
+
+  const { q, district, city, category, service, verified_only, limit = '50' } = req.query;
 
   try {
-    const allBusinesses = await businessService.getAllBusinesses();
-    let list = allBusinesses.filter(b => b.status === 'PUBLISHED');
+    const numLimit = Math.min(Math.max(Number(limit) || 50, 1), 100);
+    const { data: rows, error } = await supabase
+      .from('businesses')
+      .select(
+        'id, conflux_business_id, slug, name, legal_name, category_id, category_name, services, landmark, description, short_summary, status, verification_status, verification_level, confidence_score, primary_registrar, evidence_summary, last_verified_at, storefront_photo_url, business_locations(district, city, locality, full_address, postal_code, latitude, longitude), business_contacts(phone, whatsapp, website_url, booking_url)'
+      )
+      .eq('status', 'PUBLISHED')
+      .limit(200);
 
-    if (q && typeof q === 'string') {
-      const queryStr = q.toLowerCase().trim();
-      list = list.filter(b => {
-        const servicesStr = (b.services || []).join(' ').toLowerCase();
-        const landmarkStr = (b.landmark || '').toLowerCase();
-        return (
-          b.name.toLowerCase().includes(queryStr) ||
-          b.description.toLowerCase().includes(queryStr) ||
-          b.categoryId.toLowerCase().includes(queryStr) ||
-          (b.categoryName && b.categoryName.toLowerCase().includes(queryStr)) ||
-          b.location.city.toLowerCase().includes(queryStr) ||
-          b.location.district.toLowerCase().includes(queryStr) ||
-          landmarkStr.includes(queryStr) ||
-          servicesStr.includes(queryStr) ||
-          b.confluxBusinessId.toLowerCase().includes(queryStr)
-        );
-      });
+    if (error) {
+      console.error('[graph/search] Supabase error:', error.message);
+      return res.status(500).json({ success: false, error: 'Failed to query Conflux Business Graph.' });
     }
 
-    if (district && typeof district === 'string') {
-      list = list.filter(b => b.location.district.toLowerCase() === district.toLowerCase().trim());
-    }
-
-    if (city && typeof city === 'string') {
-      list = list.filter(b => b.location.city.toLowerCase() === city.toLowerCase().trim());
-    }
-
-    if (category && typeof category === 'string') {
-      const cat = category.toLowerCase().trim();
-      list = list.filter(b =>
-        b.categoryId.toLowerCase().includes(cat) ||
-        (b.categoryName && b.categoryName.toLowerCase().includes(cat))
-      );
-    }
-
-    if (service && typeof service === 'string') {
-      const svc = service.toLowerCase().trim();
-      list = list.filter(b => b.services && b.services.some(s => s.toLowerCase().includes(svc)));
-    }
-
-    if (verified_only === 'true' || verified_only === '1') {
-      list = list.filter(b => b.verificationStatus === 'SUPPORTED');
-    }
-
-    if (open_now === 'true' || open_now === '1') {
-      list = list.filter(b => businessService.isBusinessOpenNow(b.operatingHours));
-    }
-
-    if (required_action && typeof required_action === 'string') {
-      const action = required_action.toUpperCase();
-      list = list.filter(b =>
-        b.capabilities.some(c => c.actionType === action && c.isSupported)
-      );
-    }
-
-    // Format structured machine responses
-    const formattedData = list.map(b => {
-      const isVerified = b.verificationStatus === 'SUPPORTED';
-      const rank = businessService.calculateOrganicRank(b, {
-        query: typeof q === 'string' ? q : undefined,
-        district: typeof district === 'string' ? district : undefined,
-        city: typeof city === 'string' ? city : undefined,
-        category: typeof category === 'string' ? category : undefined
-      });
-
+    let list = (rows || []).map((row: any) => {
+      const loc = Array.isArray(row.business_locations) ? row.business_locations[0] : row.business_locations || {};
+      const cnt = Array.isArray(row.business_contacts) ? row.business_contacts[0] : row.business_contacts || {};
       return {
-        conflux_business_id: b.confluxBusinessId,
-        slug: b.slug,
-        name: b.name,
-        legal_name: b.legalName || b.name,
+        conflux_business_id: row.conflux_business_id || row.id,
+        slug: row.slug,
+        name: row.name,
+        legal_name: row.legal_name || row.name,
+        description: row.description || '',
         category: {
-          id: b.categoryId,
-          name: b.categoryName || b.categoryId
+          id: row.category_id || 'general',
+          name: row.category_name || row.category_id || 'General'
         },
-        services: b.services || [],
-        landmark: b.landmark || null,
+        services: Array.isArray(row.services) ? row.services : [],
+        landmark: row.landmark || null,
         location: {
-          district: b.location.district,
-          city: b.location.city,
-          address: b.location.fullAddress,
+          district: loc.district || '',
+          city: loc.city || '',
+          locality: loc.locality || '',
+          address: loc.full_address || '',
           coordinates: {
-            latitude: b.location.latitude || null,
-            longitude: b.location.longitude || null
+            latitude: loc.latitude || null,
+            longitude: loc.longitude || null
           }
         },
         contact: {
-          phone: b.contact.phone || null,
-          whatsapp: b.contact.whatsapp || null,
-          website: b.contact.websiteUrl || null,
-          booking_url: b.contact.bookingUrl || null
+          phone: cnt.phone || null,
+          whatsapp: cnt.whatsapp || null,
+          website: cnt.website_url || null,
+          booking_url: cnt.booking_url || null
         },
         verification: {
-          status: b.verificationStatus,
-          confidence_score: b.confidenceScore,
-          primary_registrar: b.primaryRegistrar || 'Primary Statutory Registry Docket',
-          evidence_summary: b.evidenceSummary || 'Statutory verification docket record.',
-          last_verified_at: b.lastVerifiedAt || null
+          status: row.verification_status || 'UNVERIFIED',
+          confidence_score: Number(row.confidence_score) || 0,
+          primary_registrar: row.primary_registrar || 'Pending review',
+          evidence_summary: row.evidence_summary || '',
+          last_verified_at: row.last_verified_at || null
         },
-        supported_capabilities: b.capabilities
-          .filter(c => c.isSupported)
-          .map(c => ({
-            action: c.actionType,
-            target: c.phoneTarget || c.endpointUrl || null
-          })),
-        organic_ranking: {
-          score: rank.score,
-          reason_codes: rank.reasonCodes
-        },
-        canonical_profile_url: `https://confluxai.in/business/india/west-bengal/${b.location.district}/${b.location.city}/${b.slug}`
+        canonical_profile_url: `https://confluxai.in/business/${row.slug}`
       };
     });
 
-    // Sort by rank score descending
-    formattedData.sort((a, b) => b.organic_ranking.score - a.organic_ranking.score);
+    if (q && typeof q === 'string') {
+      const needle = q.toLowerCase().trim();
+      list = list.filter((b) =>
+        [
+          b.name,
+          b.description,
+          b.category.id,
+          b.category.name,
+          b.location.city,
+          b.location.district,
+          b.landmark || '',
+          b.services.join(' '),
+          b.conflux_business_id
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(needle)
+      );
+    }
 
+    if (district && typeof district === 'string') {
+      const d = district.toLowerCase().trim();
+      list = list.filter((b) => b.location.district.toLowerCase() === d);
+    }
+    if (city && typeof city === 'string') {
+      const c = city.toLowerCase().trim();
+      list = list.filter((b) => b.location.city.toLowerCase() === c);
+    }
+    if (category && typeof category === 'string') {
+      const cat = category.toLowerCase().trim();
+      list = list.filter(
+        (b) => b.category.id.toLowerCase().includes(cat) || b.category.name.toLowerCase().includes(cat)
+      );
+    }
+    if (service && typeof service === 'string') {
+      const svc = service.toLowerCase().trim();
+      list = list.filter((b) => b.services.some((s: string) => s.toLowerCase().includes(svc)));
+    }
+    if (verified_only === 'true' || verified_only === '1') {
+      list = list.filter((b) => b.verification.status === 'SUPPORTED');
+    }
+
+    list.sort((a, b) => b.verification.confidence_score - a.verification.confidence_score);
+    const sliced = list.slice(0, numLimit);
+
+    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
     return res.status(200).json({
       success: true,
       meta: {
-        total_results: formattedData.length,
+        total_results: sliced.length,
         graph_node_type: 'CONFLUX_VERIFIED_LOCAL_BUSINESS',
         api_version: 'v1'
       },
-      query_intent: {
-        query: q || null,
-        district: district || null,
-        city: city || null,
-        category: category || null,
-        service: service || null,
-        verified_only: verified_only === 'true',
-        open_now: open_now === 'true'
-      },
-      ranking_methodology: 'CONFLUX_EXPLAINABLE_DETERMINISTIC_ORGANIC_RANKING_V1',
-      data: formattedData
+      data: sliced
     });
-  } catch (err: any) {
-    return res.status(500).json({
-      success: false,
-      error: 'Failed to query Conflux Business Graph.',
-      details: err.message
-    });
+  } catch (err) {
+    console.error('[graph/search] Exception:', err);
+    return res.status(500).json({ success: false, error: 'Failed to query Conflux Business Graph.' });
   }
 }
