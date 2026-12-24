@@ -72,8 +72,8 @@ function wrapLayout(contentHtml: string, previewText: string = ''): string {
               </p>
               <p style="margin: 0; font-size: 11px; color: #94a3b8;">
                 <a href="${BASE_URL}/terms" style="color: #64748b; text-decoration: underline;">Terms of Service</a> &bull;
-                <a href="${BASE_URL}/privacy" style="color: #64748b; text-decoration: underline;">Privacy Policy</a> &bull;
-                <a href="${BASE_URL}/refund" style="color: #64748b; text-decoration: underline;">Refund Policy</a>
+                <a href="${BASE_URL}/privacy-policy" style="color: #64748b; text-decoration: underline;">Privacy Policy</a> &bull;
+                <a href="${BASE_URL}/refund-policy" style="color: #64748b; text-decoration: underline;">Refund Policy</a>
               </p>
               <p style="margin: 8px 0 0 0; font-size: 11px; color: #94a3b8;">
                 This is a transactional email regarding your Conflux account, orders, or registered business listings.

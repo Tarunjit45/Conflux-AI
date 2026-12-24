@@ -37,7 +37,7 @@ export class AuthService {
         const { data: { session }, error } = await Promise.race([sessionPromise, timeoutPromise]);
         if (session?.user) {
           const userEmail = (session.user.email || '').toLowerCase().trim();
-          const isAdminEmail = AUTHORIZED_ADMIN_EMAILS.includes(userEmail) || userEmail.startsWith('admin@');
+          const isAdminEmail = AUTHORIZED_ADMIN_EMAILS.includes(userEmail);
 
           // Fetch authoritative profile from Supabase profiles table
           const { data: profile, error: profileError } = await supabase
@@ -73,8 +73,11 @@ export class AuthService {
             return userObj;
           }
 
-          // If profile table row hasn't been created yet, build from user metadata
-          const role: UserRole = isAdminEmail ? 'ADMIN' : ((session.user.user_metadata?.role as UserRole) || 'USER');
+          // If profile table row hasn't been created yet, never trust client-supplied ADMIN role
+          const rawMetaRole = session.user.user_metadata?.role as UserRole | undefined;
+          const safeMetaRole: UserRole =
+            rawMetaRole === 'BUSINESS_OWNER' ? 'BUSINESS_OWNER' : 'USER';
+          const role: UserRole = isAdminEmail ? 'ADMIN' : safeMetaRole;
           const userObj: UserProfile = {
             id: session.user.id,
             email: session.user.email || '',
@@ -209,13 +212,15 @@ export class AuthService {
     this.memorySession = undefined;
     if (isSupabaseConfigured()) {
       try {
+        // Prevent self-registration as ADMIN via client payload
+        const safeRole: UserRole = input.role === 'BUSINESS_OWNER' ? 'BUSINESS_OWNER' : 'USER';
         const { data, error } = await supabase.auth.signUp({
           email: input.email.trim(),
           password: input.password,
           options: {
             data: {
               full_name: input.fullName,
-              role: input.role,
+              role: safeRole,
               phone: input.phone
             }
           }
@@ -237,7 +242,7 @@ export class AuthService {
               id: data.user.id,
               email: input.email.trim(),
               full_name: input.fullName,
-              role: input.role,
+              role: safeRole,
               phone: input.phone
             });
           } catch (e) {

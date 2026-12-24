@@ -214,10 +214,55 @@ export const VerificationReturnPage: React.FC = () => {
   }
 
   const isPaid = order.paymentStatus === 'PAID';
+  const isSubscriptionOrder =
+    searchParams.get('type') === 'subscription' || order.orderId.startsWith('cfx_sub_');
   const isUnderReview = order.verificationStatus === 'UNDER_REVIEW';
   const isVerified = order.verificationStatus === 'VERIFIED';
   const isMoreEvidenceRequired = order.verificationStatus === 'MORE_EVIDENCE_REQUIRED';
   const isRejected = order.verificationStatus === 'REJECTED';
+
+  if (isSubscriptionOrder && isPaid) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-900 pt-24 pb-20 px-4 sm:px-6 lg:px-8 font-inter">
+        <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-emerald-200 p-8 sm:p-10 shadow-sm text-center space-y-6">
+          <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center border border-emerald-200">
+            <CheckCircle2 size={32} />
+          </div>
+          <div className="space-y-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold font-mono uppercase">
+              Subscription Activated
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+              Your Conflux Growth Plan Is Live
+            </h1>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Payment of <strong>₹{order.amountInr.toLocaleString('en-IN')} INR</strong> for <strong>{order.businessName}</strong> is confirmed. Direct lead forwarding, 1-tap WhatsApp CTAs, and activity telemetry are enabled on your profile.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700">
+            Order ID: <strong>{order.orderId}</strong>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <Link
+              to="/business/dashboard"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs shadow-sm transition-all"
+            >
+              <span>Open Owner Dashboard</span>
+              <ArrowRight size={14} />
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-all cursor-pointer print:hidden"
+            >
+              <Printer size={14} />
+              <span>Print Receipt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pt-24 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 font-inter">

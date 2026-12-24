@@ -29,6 +29,11 @@ interface VerificationCheckoutModalProps {
       fullAddress?: string;
     };
   } | ConfluxBusiness | any;
+  checkoutMode?: 'VERIFICATION' | 'SUBSCRIPTION';
+  planTier?: 'VERIFIED_GROWTH' | 'REGIONAL_SCALE' | 'ENTERPRISE';
+  planName?: string;
+  billingCycle?: 'MONTHLY' | 'ANNUAL';
+  displayAmountInr?: number;
   onSuccessRedirect?: (orderId: string) => void;
 }
 
@@ -36,14 +41,32 @@ export const VerificationCheckoutModal: React.FC<VerificationCheckoutModalProps>
   isOpen,
   onClose,
   business,
+  checkoutMode = 'VERIFICATION',
+  planTier,
+  planName,
+  billingCycle = 'ANNUAL',
+  displayAmountInr = 499,
   onSuccessRedirect
 }) => {
+  const isSubscription = checkoutMode === 'SUBSCRIPTION' && Boolean(planTier);
+  const effectiveAmount = isSubscription ? displayAmountInr : 499;
+  const effectiveSlug =
+    business.slug ||
+    String(business.name || 'business')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
   const [applicantName, setApplicantName] = useState((business as any).ownerName || '');
   const [applicantEmail, setApplicantEmail] = useState(business.contact?.email || '');
   const [applicantPhone, setApplicantPhone] = useState(business.contact?.phone || business.contact?.whatsapp || '');
+  const [businessNameField, setBusinessNameField] = useState(business.name || '');
   const [agreedToPolicy, setAgreedToPolicy] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (business.name) setBusinessNameField(business.name);
+  }, [business.name]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -102,11 +125,14 @@ export const VerificationCheckoutModal: React.FC<VerificationCheckoutModalProps>
     try {
       const orderRes = await verificationPaymentService.createOrder({
         businessId: business.id,
-        businessSlug: business.slug,
-        businessName: business.name,
+        businessSlug: effectiveSlug,
+        businessName: businessNameField.trim() || business.name,
         customerName: applicantName.trim(),
         customerEmail: applicantEmail.trim(),
-        customerPhone: applicantPhone.trim()
+        customerPhone: applicantPhone.trim(),
+        orderType: isSubscription ? 'SUBSCRIPTION' : 'VERIFICATION',
+        planTier: isSubscription ? planTier : undefined,
+        billingCycle: isSubscription ? billingCycle : undefined
       });
 
       if (!orderRes.success || !orderRes.orderId) {
@@ -142,11 +168,12 @@ export const VerificationCheckoutModal: React.FC<VerificationCheckoutModalProps>
         }
       }
 
-      // In Sandbox or test mode without live banking keys, navigate directly to verification return flow
+      // In Sandbox or test mode without live banking keys, navigate directly to return flow
+      const typeParam = isSubscription ? '&type=subscription' : '';
       if (onSuccessRedirect) {
         onSuccessRedirect(orderRes.orderId);
       } else {
-        window.location.href = `/verify/payment-return?order_id=${encodeURIComponent(orderRes.orderId)}`;
+        window.location.href = `/verify/payment-return?order_id=${encodeURIComponent(orderRes.orderId)}${typeParam}`;
       }
     } catch (err: any) {
       console.error('[Verification Checkout Error]', err);
@@ -176,10 +203,10 @@ export const VerificationCheckoutModal: React.FC<VerificationCheckoutModalProps>
           <div className="space-y-1 pr-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
               <ShieldCheck size={13} className="text-emerald-600" />
-              Conflux Verified Order
+              {isSubscription ? 'Conflux Growth Subscription' : 'Conflux Verified Order'}
             </span>
             <h2 id="verification-modal-title" className="text-lg sm:text-xl font-black text-slate-950 tracking-tight">
-              Get Your Business Verified
+              {isSubscription ? `Activate ${planName || planTier}` : 'Get Your Business Verified'}
             </h2>
             <p className="text-xs text-slate-500 truncate max-w-xs sm:max-w-sm">
               For <strong>{business.name}</strong> &bull; {business.location?.locality || business.location?.city || 'Local Location'}, {business.location?.district || 'India'}
@@ -201,15 +228,19 @@ export const VerificationCheckoutModal: React.FC<VerificationCheckoutModalProps>
           <div className="p-4 sm:p-6 bg-slate-50/90 border-b border-slate-100 space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Launch Pricing</div>
+                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                  {isSubscription ? `${billingCycle === 'ANNUAL' ? 'Annual' : 'Monthly'} Plan` : 'Launch Pricing'}
+                </div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-2xl sm:text-3xl font-black text-slate-950">₹499</span>
-                  <span className="text-xs font-medium text-slate-500">/ first year review</span>
+                  <span className="text-2xl sm:text-3xl font-black text-slate-950">₹{effectiveAmount.toLocaleString()}</span>
+                  <span className="text-xs font-medium text-slate-500">
+                    {isSubscription ? `/ ${billingCycle === 'ANNUAL' ? 'year' : 'month'}` : '/ first year review'}
+                  </span>
                 </div>
               </div>
               <div className="text-right">
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold border border-blue-100">
-                  <Sparkles size={12} /> 1-Year Verified Badge
+                  <Sparkles size={12} /> {isSubscription ? 'Auto-Activated' : '1-Year Verified Badge'}
                 </span>
               </div>
             </div>
@@ -315,7 +346,15 @@ export const VerificationCheckoutModal: React.FC<VerificationCheckoutModalProps>
                 className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0 cursor-pointer"
               />
               <label htmlFor="agreeRefundPolicy" className="text-[11px] text-slate-600 leading-snug cursor-pointer select-none">
-                I understand that ₹499 is an assessment fee for manual verification (not a guaranteed pass, ranking boost, or endorsement) and is non-refundable once review begins. I agree to the{' '}
+                {isSubscription ? (
+                  <>
+                    I understand that ₹{effectiveAmount.toLocaleString()} activates the {planName || planTier} commercial subscription for {billingCycle === 'ANNUAL' ? '1 year' : '1 month'} (distinct from statutory verification). I agree to the{' '}
+                  </>
+                ) : (
+                  <>
+                    I understand that ₹499 is an assessment fee for manual verification (not a guaranteed pass, ranking boost, or endorsement) and is non-refundable once review begins. I agree to the{' '}
+                  </>
+                )}
                 <a
                   href="/refund-policy"
                   target="_blank"
@@ -368,7 +407,7 @@ export const VerificationCheckoutModal: React.FC<VerificationCheckoutModalProps>
                 ) : (
                   <>
                     <Lock size={14} />
-                    <span>Proceed to Pay ₹499 via Cashfree</span>
+                    <span>Proceed to Pay ₹{effectiveAmount.toLocaleString()} via Cashfree</span>
                     <ArrowRight size={14} />
                   </>
                 )}

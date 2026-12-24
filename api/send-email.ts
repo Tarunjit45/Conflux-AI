@@ -1,25 +1,36 @@
-// Conflux Platform — Centralized Transactional Email Dispatch Endpoint
-// Core Invariant: Server-side credentials only; strict idempotency; non-blocking safe delivery.
+// Conflux Platform — Centralized Transactional Email Dispatch Endpoint (Hardened)
+// Security Invariant: Prevents open email relay. Privileged & marketing events require Admin/Internal auth;
+// ADMIN_* events always force server-configured recipient; public self-service events require allowlisted origin or JWT.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 import { compileEmailTemplate } from '../lib/emailTemplates.js';
-import type { EmailEventType, EmailLog, EmailSendResult, EmailCategory, EmailDeliveryStatus } from '../types/email.js';
+import {
+  setCorsHeaders,
+  getAllowedOrigin,
+  getSupabaseServiceClient,
+  verifyBearerUser,
+  verifyInternalApiKey
+} from '../lib/serverAuth.js';
+import type { EmailEventType, EmailSendResult, EmailCategory, EmailDeliveryStatus } from '../types/email.js';
 
-// CORS Headers helper
-function setCorsHeaders(res: VercelResponse) {
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,POST');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
-  );
-}
+const PUBLIC_SELF_SERVICE_EVENTS = new Set<string>([
+  'BUSINESS_SUBMITTED',
+  'BUSINESS_CLAIMED',
+  'ACCOUNT_CREATED',
+  'VERIFICATION_SUBMITTED'
+]);
+
+const ADMIN_INTERNAL_EVENTS = new Set<string>([
+  'ADMIN_NEW_BUSINESS_SUBMISSION',
+  'ADMIN_VERIFICATION_PAYMENT',
+  'ADMIN_VERIFICATION_SUBMITTED',
+  'ADMIN_MORE_EVIDENCE_RESPONSE',
+  'ADMIN_SECURITY_ALERT'
+]);
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  setCorsHeaders(res);
+  setCorsHeaders(req, res, 'OPTIONS,POST', 'Content-Type, Authorization, X-Api-Key, X-Internal-Key');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -34,7 +45,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const {
       eventType,
       recipient,
-      recipientName,
       entityId,
       idempotencyKey,
       category = 'TRANSACTIONAL',
@@ -56,15 +66,50 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     }
 
-    const cleanRecipient = String(recipient).trim().toLowerCase();
-    const cleanIdempotencyKey = idempotencyKey || `${eventType}:${entityId || cleanRecipient}:${Date.now()}`;
+    // 1. Authorization Gate (closes open email relay)
+    const isInternalKey = verifyInternalApiKey(req);
+    const authUser = isInternalKey ? null : await verifyBearerUser(req);
+    const isAdmin = isInternalKey || Boolean(authUser && authUser.role === 'ADMIN');
+    const isSameSiteOrigin = Boolean(getAllowedOrigin(req));
+    const isAdminEvent = ADMIN_INTERNAL_EVENTS.has(eventType);
+    const isPublicEvent = PUBLIC_SELF_SERVICE_EVENTS.has(eventType);
 
-    // 1. Supabase Client Setup
-    const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
-    const supabase = (supabaseUrl && supabaseKey) ? createClient(supabaseUrl, supabaseKey) : null;
+    if (category === 'MARKETING' || (!isPublicEvent && !isAdminEvent)) {
+      if (!isAdmin) {
+        return res.status(403).json({
+          success: false,
+          error: 'Forbidden: privileged email events require admin or internal authentication.'
+        });
+      }
+    } else if (!isAdmin && !authUser && !isSameSiteOrigin) {
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden: untrusted origin.'
+      });
+    }
 
-    // 2. Check Marketing Preferences (Transactional emails ALWAYS bypass preference checks)
+    // 2. Enforce safe recipient (ADMIN_* events ALWAYS go to server-configured admin inbox)
+    const serverAdminEmail = (
+      process.env.LEAD_NOTIFICATION_EMAIL ||
+      process.env.NOTIFICATION_EMAIL ||
+      'contact@confluxai.in'
+    ).toLowerCase();
+
+    const cleanRecipient = isAdminEvent
+      ? serverAdminEmail
+      : String(recipient).trim().toLowerCase();
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleanRecipient)) {
+      return res.status(400).json({ success: false, error: 'Invalid recipient email format.' });
+    }
+
+    const cleanIdempotencyKey =
+      idempotencyKey || `${eventType}:${entityId || cleanRecipient}:${Date.now()}`;
+
+    const supabase = getSupabaseServiceClient();
+
+    // 3. Check Marketing Preferences (Transactional emails ALWAYS bypass preference checks)
     if (category === 'MARKETING' && supabase) {
       const { data: prefs } = await supabase
         .from('user_email_preferences')
@@ -81,11 +126,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
     }
 
-    // 3. Idempotency Check: Avoid duplicate email dispatch if already successfully sent
+    // 4. Idempotency Check
     if (supabase) {
       const { data: existingLog } = await supabase
         .from('email_logs')
-        .select('*')
+        .select('status, provider_message_id')
         .eq('idempotency_key', cleanIdempotencyKey)
         .maybeSingle();
 
@@ -100,10 +145,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
     }
 
-    // 4. Render Email Template
+    // 5. Render Email Template
     const rendered = compileEmailTemplate(eventType, data);
 
-    // 5. Environment & Provider Configuration
+    // 6. Environment & Provider Configuration
     const apiKey = process.env.EMAIL_API_KEY || process.env.RESEND_API_KEY;
     const configuredProvider = (process.env.EMAIL_PROVIDER || 'resend').toLowerCase();
     const fromAddress = process.env.EMAIL_FROM || 'Conflux AI <no-reply@confluxai.in>';
@@ -116,19 +161,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       retryCount: 0
     };
 
-    // 6. Provider Dispatch Logic
     if (configuredProvider === 'sandbox' || !apiKey) {
-      // Sandbox / Development simulation mode
       console.log(`[Email Sandbox] Dispatched ${eventType} to ${cleanRecipient} (Subject: "${rendered.subject}")`);
       sendResult = {
         success: true,
         status: 'SANDBOX',
-        messageId: `sbx_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+        messageId: `sbx_${Date.now()}`,
         idempotencyKey: cleanIdempotencyKey,
         retryCount: 0
       };
     } else {
-      // Live Resend Provider with exponential backoff retry loop
       const resend = new Resend(apiKey);
       const MAX_RETRIES = 3;
       let attempt = 0;
@@ -140,7 +182,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           const { data: resendData, error: resendError } = await resend.emails.send({
             from: fromAddress,
             to: [cleanRecipient],
-            replyTo: replyTo,
+            replyTo,
             subject: rendered.subject,
             html: rendered.html,
             text: rendered.text
@@ -148,41 +190,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
           if (resendError) {
             lastError = resendError;
-            console.warn(`[Resend Attempt ${attempt}/${MAX_RETRIES} Failed]`, resendError);
-
-            // If custom domain is not yet verified in Resend, gracefully fall back to onboarding@resend.dev
             const errMsg = String(resendError.message || '').toLowerCase();
             if (errMsg.includes('not verified') && !fromAddress.includes('resend.dev')) {
-              console.log('[Resend Fallback] Attempting dispatch via onboarding@resend.dev');
-              try {
-                const { data: fallbackData, error: fallbackError } = await resend.emails.send({
-                  from: 'Conflux AI <onboarding@resend.dev>',
-                  to: [cleanRecipient],
-                  replyTo: replyTo,
-                  subject: rendered.subject,
-                  html: rendered.html,
-                  text: rendered.text
-                });
-                if (!fallbackError && fallbackData) {
-                  sendResult = {
-                    success: true,
-                    status: 'SENT',
-                    messageId: fallbackData.id,
-                    idempotencyKey: cleanIdempotencyKey,
-                    retryCount: attempt
-                  };
-                  break;
-                } else if (fallbackError) {
-                  lastError = fallbackError;
-                  console.warn('[Resend Fallback Failed]', fallbackError);
-                }
-              } catch (fbErr) {
-                lastError = fbErr;
+              const { data: fallbackData, error: fallbackError } = await resend.emails.send({
+                from: 'Conflux AI <onboarding@resend.dev>',
+                to: [cleanRecipient],
+                replyTo,
+                subject: rendered.subject,
+                html: rendered.html,
+                text: rendered.text
+              });
+              if (!fallbackError && fallbackData) {
+                sendResult = {
+                  success: true,
+                  status: 'SENT',
+                  messageId: fallbackData.id,
+                  idempotencyKey: cleanIdempotencyKey,
+                  retryCount: attempt
+                };
+                break;
               }
+              if (fallbackError) lastError = fallbackError;
             }
-
             if (attempt < MAX_RETRIES) {
-              await new Promise(r => setTimeout(r, attempt * 500));
+              await new Promise((r) => setTimeout(r, attempt * 500));
             }
           } else if (resendData) {
             sendResult = {
@@ -196,9 +227,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           }
         } catch (callErr: any) {
           lastError = callErr;
-          console.warn(`[Resend Network Exception Attempt ${attempt}/${MAX_RETRIES}]`, callErr);
           if (attempt < MAX_RETRIES) {
-            await new Promise(r => setTimeout(r, attempt * 500));
+            await new Promise((r) => setTimeout(r, attempt * 500));
           }
         }
       }
@@ -212,20 +242,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // 7. Audit Log in Supabase (Non-blocking)
     if (supabase) {
       try {
-        await supabase.from('email_logs').upsert({
-          event_type: eventType,
-          recipient: cleanRecipient,
-          subject: rendered.subject,
-          entity_id: entityId || null,
-          status: sendResult.status,
-          provider: configuredProvider === 'sandbox' || !apiKey ? 'sandbox' : 'resend',
-          provider_message_id: sendResult.messageId || null,
-          idempotency_key: cleanIdempotencyKey,
-          retry_count: sendResult.retryCount || 0,
-          error_message: sendResult.error || null,
-          category: category,
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'idempotency_key' });
+        await supabase.from('email_logs').upsert(
+          {
+            event_type: eventType,
+            recipient: cleanRecipient,
+            subject: rendered.subject,
+            entity_id: entityId || null,
+            status: sendResult.status,
+            provider: configuredProvider === 'sandbox' || !apiKey ? 'sandbox' : 'resend',
+            provider_message_id: sendResult.messageId || null,
+            idempotency_key: cleanIdempotencyKey,
+            retry_count: sendResult.retryCount || 0,
+            error_message: sendResult.error || null,
+            category,
+            updated_at: new Date().toISOString()
+          },
+          { onConflict: 'idempotency_key' }
+        );
       } catch (logErr) {
         console.warn('[Email Audit Log Warning]', logErr);
       }
@@ -237,7 +270,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({
       success: false,
       status: 'FAILED',
-      error: error?.message || 'Internal server error in email handler'
+      error: 'Internal server error in email handler'
     });
   }
 }

@@ -16,6 +16,7 @@ import { applySeoMetadata } from '../lib/seoMetadata';
 import { getArticleCanonicalUrl } from '../lib/canonicalUrl';
 import { generateArticleSchema, generateBreadcrumbSchema, generateFAQSchema } from '../lib/structuredData';
 import { trackPageView } from '../lib/analytics';
+import { RevenueBanner } from './common/RevenueBanner';
 
 // Dynamic OpenGraph and Meta Tag Setter
 const setOrCreateMeta = (attr: 'name' | 'property', key: string, content: string) => {
@@ -900,6 +901,7 @@ const ArticleDetail: React.FC = () => {
                             )}
 
                             {/* Connected Conflux Services */}
+                            <RevenueBanner context="article" />
                             <div className="p-6 rounded-3xl bg-slate-900 text-white space-y-4">
                                 <h4 className="font-black uppercase tracking-widest text-xs text-blue-400 flex items-center gap-1.5">
                                     <Zap size={14} /> Relevant Digital Solutions

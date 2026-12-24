@@ -1,46 +1,16 @@
-// Conflux Platform — Community Post Engagement API (Ratings, Helpful Votes, Authenticated Discussion)
-// Authoritative shared persistence engine for Conflux Live Local Stream
+// Conflux Platform — Community Post Engagement API (Hardened)
+// Security Invariant: COMMENT requires verified Supabase Bearer JWT (prevents user impersonation).
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createClient } from '@supabase/supabase-js';
-
-const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://cqkljjbnoinztsugwqpf.supabase.co';
-const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxa2xqamJub2luenRzdWd3cXBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0MDg1ODAsImV4cCI6MjA4ODk4NDU4MH0.PokKldexJYwNGgtuRGkIyxpXkEU2PPWe91sJ7Uin9MU';
-
-const getPrivilegedClient = async () => {
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
-  if (serviceKey && serviceKey.length > 50) {
-    return createClient(SUPABASE_URL, serviceKey, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    });
-  }
-
-  // Authenticate as verified administrator to satisfy RLS UPDATE policies
-  const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false }
-  });
-
-  const adminEmail = process.env.SUPABASE_ADMIN_EMAIL || process.env.TEST_ADMIN_EMAIL || 'founder@confluxai.in';
-  const adminPassword = process.env.SUPABASE_ADMIN_PASSWORD || process.env.TEST_ADMIN_PASSWORD || '';
-
-  if (adminPassword) {
-    const { error } = await client.auth.signInWithPassword({
-      email: adminEmail,
-      password: adminPassword
-    });
-
-    if (error) {
-      console.warn('[CommunityInteractAPI] Admin sign-in notice:', error.message);
-    }
-  }
-
-  return client;
-};
+import crypto from 'crypto';
+import {
+  setCorsHeaders,
+  getSupabaseServiceClient,
+  verifyBearerUser
+} from '../../lib/serverAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Device-Id');
+  setCorsHeaders(req, res, 'GET,POST,OPTIONS', 'Content-Type, Authorization, X-Device-Id');
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') {
@@ -48,7 +18,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const supabase = await getPrivilegedClient();
+    const supabase = getSupabaseServiceClient();
+    if (!supabase) {
+      return res.status(500).json({ success: false, error: 'Server database configuration unavailable.' });
+    }
 
     // ── GET: Retrieve Discussion Comments for a Contribution ─────────────────
     if (req.method === 'GET') {
@@ -85,7 +58,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(400).json({ success: false, error: 'contributionId is required' });
       }
 
-      // Fetch existing contribution
       const { data: contrib, error: fetchErr } = await supabase
         .from('community_contributions')
         .select('*')
@@ -96,22 +68,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(404).json({ success: false, error: 'Contribution not found' });
       }
 
-      const dossier = (contrib.trust_dossier && typeof contrib.trust_dossier === 'object')
-        ? { ...contrib.trust_dossier }
-        : {};
+      const dossier =
+        contrib.trust_dossier && typeof contrib.trust_dossier === 'object'
+          ? { ...contrib.trust_dossier }
+          : {};
 
-      // ── 1. RATING ACTION (No account required; 1 rating per device) ─────────
+      // ── 1. RATING ACTION (1 rating per device) ──────────────────────────────
       if (action === 'RATE') {
-        const starNum = Number(rating);
-        if (!starNum || starNum < 1 || starNum > 5) {
-          return res.status(400).json({ success: false, error: 'Rating must be an integer between 1 and 5 stars.' });
+        const starNum = Math.round(Number(rating));
+        if (!Number.isFinite(starNum) || starNum < 1 || starNum > 5) {
+          return res.status(400).json({ success: false, error: 'Rating must be between 1 and 5 stars.' });
         }
         if (!deviceId || typeof deviceId !== 'string' || deviceId.trim().length < 4) {
-          return res.status(400).json({ success: false, error: 'Device identification is required for deduplication.' });
+          return res.status(400).json({ success: false, error: 'Device identification is required.' });
         }
 
-        const deviceRatings: Record<string, number> = dossier.deviceRatings || {};
-        deviceRatings[deviceId.trim()] = starNum;
+        const deviceRatings: Record<string, number> = { ...(dossier.deviceRatings || {}) };
+        deviceRatings[deviceId.trim().slice(0, 100)] = starNum;
 
         const allRatings = Object.values(deviceRatings).map(Number);
         const ratingsCount = allRatings.length;
@@ -133,8 +106,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           .eq('id', contributionId);
 
         if (updateErr) {
-          console.error('[CommunityInteractAPI] Rate update error:', updateErr.message);
-          return res.status(500).json({ success: false, error: updateErr.message });
+          return res.status(500).json({ success: false, error: 'Failed to record rating.' });
         }
 
         return res.status(200).json({
@@ -145,14 +117,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         });
       }
 
-      // ── 2. "HELP ME" ACTION (No account required; 1 click per device) ───────
+      // ── 2. "HELPFUL" ACTION (1 click per device) ────────────────────────────
       if (action === 'HELPFUL') {
         if (!deviceId || typeof deviceId !== 'string' || deviceId.trim().length < 4) {
-          return res.status(400).json({ success: false, error: 'Device identification is required for deduplication.' });
+          return res.status(400).json({ success: false, error: 'Device identification is required.' });
         }
 
-        const helpfulDevices: string[] = Array.isArray(dossier.helpfulDevices) ? [...dossier.helpfulDevices] : [];
-        const cleanDev = deviceId.trim();
+        const helpfulDevices: string[] = Array.isArray(dossier.helpfulDevices)
+          ? [...dossier.helpfulDevices]
+          : [];
+        const cleanDev = deviceId.trim().slice(0, 100);
 
         if (!helpfulDevices.includes(cleanDev)) {
           helpfulDevices.push(cleanDev);
@@ -171,8 +145,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           .eq('id', contributionId);
 
         if (updateErr) {
-          console.error('[CommunityInteractAPI] Helpful update error:', updateErr.message);
-          return res.status(500).json({ success: false, error: updateErr.message });
+          return res.status(500).json({ success: false, error: 'Failed to record helpful vote.' });
         }
 
         return res.status(200).json({
@@ -182,30 +155,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         });
       }
 
-      // ── 3. DISCUSS ACTION (Strictly requires signed-in / profile user) ──────
+      // ── 3. DISCUSS ACTION (Requires verified Supabase JWT) ──────────────────
       if (action === 'COMMENT') {
-        if (!comment || typeof comment !== 'object') {
-          return res.status(400).json({ success: false, error: 'Comment data is required.' });
-        }
-
-        const { userId, userDisplayName, content, userAvatar } = comment;
-
-        // Disallow anonymous or guest accounts
-        if (!userId || typeof userId !== 'string' || userId.startsWith('usr_guest') || userId === 'anonymous') {
+        const authUser = await verifyBearerUser(req);
+        if (!authUser) {
           return res.status(401).json({
             success: false,
-            error: 'You must sign in or create a Conflux profile to participate in community discussions.'
+            error: 'You must sign in with a verified Conflux account to comment.'
           });
         }
 
-        if (!userDisplayName || typeof userDisplayName !== 'string' || userDisplayName.trim().length < 2) {
-          return res.status(400).json({
-            success: false,
-            error: 'A valid display name is required to comment.'
-          });
-        }
-
-        if (!content || typeof content !== 'string' || content.trim().length < 2) {
+        const rawContent = comment?.content;
+        if (!rawContent || typeof rawContent !== 'string' || rawContent.trim().length < 2) {
           return res.status(400).json({
             success: false,
             error: 'Comment content must be at least 2 characters.'
@@ -214,12 +175,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
         const commentsList = Array.isArray(dossier.comments) ? [...dossier.comments] : [];
         const newComment = {
-          id: `cmt_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+          id: `cmt_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`,
           contributionId,
-          userId: userId.trim(),
-          userDisplayName: userDisplayName.trim(),
-          userAvatar: userAvatar || undefined,
-          content: content.trim(),
+          userId: authUser.id,
+          userDisplayName: (authUser.fullName || authUser.email.split('@')[0] || 'Member').slice(0, 80),
+          userAvatar: undefined,
+          content: rawContent.trim().slice(0, 2000),
           createdAt: new Date().toISOString()
         };
 
@@ -237,8 +198,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           .eq('id', contributionId);
 
         if (updateErr) {
-          console.error('[CommunityInteractAPI] Comment update error:', updateErr.message);
-          return res.status(500).json({ success: false, error: updateErr.message });
+          return res.status(500).json({ success: false, error: 'Failed to post comment.' });
         }
 
         return res.status(201).json({
@@ -253,7 +213,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     return res.status(405).json({ success: false, error: 'Method Not Allowed' });
-  } catch (err: any) {
+  } catch (err) {
     console.error('[CommunityInteractAPI] Fatal exception:', err);
     return res.status(500).json({ success: false, error: 'Internal Server Error' });
   }

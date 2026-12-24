@@ -7,6 +7,7 @@ import { supabase, isSupabaseConfigured } from './supabase';
 
 interface AuthContextType {
   user: UserProfile | null;
+  isAuthenticated: boolean;
   role: UserRole;
   isAdmin: boolean;
   isOwner: boolean;
@@ -106,14 +107,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   };
 
-  const switchRole = (role: UserRole) => {
-    if (!user) return;
-    const updated: UserProfile = { ...user, role };
+  const switchRole = (nextRole: UserRole) => {
+    const isProd = Boolean(typeof import.meta !== 'undefined' && import.meta.env?.PROD);
+    // Never allow client-side role elevation in production
+    if (isProd || !user) return;
+    const updated: UserProfile = { ...user, role: nextRole };
     setUser(updated);
     authService.setLocalSession(updated);
   };
 
   const role: UserRole = user?.role || 'PUBLIC_USER';
+  const isAuthenticated = Boolean(user);
   const isAdmin = role === 'ADMIN';
   const isOwner = role === 'BUSINESS_OWNER' || isAdmin;
 
@@ -121,6 +125,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <AuthContext.Provider
       value={{
         user,
+        isAuthenticated,
         role,
         isAdmin,
         isOwner,

@@ -117,9 +117,16 @@ export class EmailService {
     // 3. Dispatch to serverless endpoint /api/send-email (if in browser environment)
     if (typeof window !== 'undefined' && typeof fetch !== 'undefined') {
       try {
+        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        if (isSupabaseConfigured()) {
+          const { data: sessionData } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+          if (sessionData?.session?.access_token) {
+            headers['Authorization'] = `Bearer ${sessionData.session.access_token}`;
+          }
+        }
         const response = await fetch('/api/send-email', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify({
             eventType: req.eventType,
             recipient: cleanRecipient,

@@ -17,12 +17,28 @@ export const PricingPage: React.FC = () => {
   const { user } = useAuth();
   const [billingCycle, setBillingCycle] = useState<'MONTHLY' | 'ANNUAL'>('ANNUAL');
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [checkoutConfig, setCheckoutConfig] = useState<{
+    mode: 'VERIFICATION' | 'SUBSCRIPTION';
+    planTier?: 'VERIFIED_GROWTH' | 'REGIONAL_SCALE' | 'ENTERPRISE';
+    planName?: string;
+    displayAmountInr: number;
+  }>({
+    mode: 'VERIFICATION',
+    displayAmountInr: 499
+  });
   const [selectedBusiness, setSelectedBusiness] = useState<{
     id: string;
     name: string;
     slug?: string;
     contact?: { phone?: string; email?: string };
     ownerName?: string;
+    location?: {
+      locality?: string;
+      city?: string;
+      district?: string;
+      state?: string;
+      country?: string;
+    };
   }>({
     id: `biz_${Date.now()}`,
     name: '',
@@ -43,10 +59,41 @@ export const PricingPage: React.FC = () => {
       return;
     }
     setInputError(null);
+    setCheckoutConfig({ mode: 'VERIFICATION', displayAmountInr: 499 });
     setSelectedBusiness({
       id: `biz_${Date.now()}`,
       name: businessNameInput.trim(),
       slug: businessNameInput.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+      contact: {
+        phone: businessPhoneInput.trim() || undefined,
+        email: user?.email || undefined
+      },
+      ownerName: user?.fullName || '',
+      location: {
+        locality: 'Local Area',
+        city: 'Kolkata',
+        district: 'West Bengal',
+        state: 'West Bengal',
+        country: 'India'
+      }
+    });
+    setIsCheckoutOpen(true);
+  };
+
+  const handleStartSubscription = (tier: 'VERIFIED_GROWTH' | 'REGIONAL_SCALE' | 'ENTERPRISE') => {
+    const plan = CONFLUX_PLANS[tier];
+    const amount = billingCycle === 'ANNUAL' ? plan.annualAmountInr : plan.monthlyAmountInr;
+    const nameFallback = businessNameInput.trim() || user?.fullName || 'My Business';
+    setCheckoutConfig({
+      mode: 'SUBSCRIPTION',
+      planTier: tier,
+      planName: plan.name,
+      displayAmountInr: amount
+    });
+    setSelectedBusiness({
+      id: `biz_${Date.now()}`,
+      name: nameFallback,
+      slug: nameFallback.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
       contact: {
         phone: businessPhoneInput.trim() || undefined,
         email: user?.email || undefined
@@ -325,16 +372,7 @@ export const PricingPage: React.FC = () => {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => {
-                          const heroEl = document.getElementById('verification-hero');
-                          if (heroEl) {
-                            heroEl.scrollIntoView({ behavior: 'smooth' });
-                            const inputEl = heroEl.querySelector('input');
-                            if (inputEl) (inputEl as HTMLInputElement).focus();
-                          } else {
-                            handleStartVerification();
-                          }
-                        }}
+                        onClick={() => handleStartSubscription(tier as 'VERIFIED_GROWTH' | 'REGIONAL_SCALE')}
                         className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                           isPopular
                             ? 'bg-blue-700 hover:bg-blue-800 text-white shadow-md'
@@ -424,12 +462,17 @@ export const PricingPage: React.FC = () => {
 
       </div>
 
-      {/* Cashfree PG Verification Checkout Modal */}
+      {/* Cashfree PG Verification & Subscription Checkout Modal */}
       {selectedBusiness.name && (
         <VerificationCheckoutModal
           isOpen={isCheckoutOpen}
           onClose={() => setIsCheckoutOpen(false)}
           business={selectedBusiness}
+          checkoutMode={checkoutConfig.mode}
+          planTier={checkoutConfig.planTier}
+          planName={checkoutConfig.planName}
+          billingCycle={billingCycle}
+          displayAmountInr={checkoutConfig.displayAmountInr}
         />
       )}
     </main>

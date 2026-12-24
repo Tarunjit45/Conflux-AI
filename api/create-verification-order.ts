@@ -1,18 +1,20 @@
-// Conflux Platform — Server-Side Cashfree Verification Order Creator
-// Core Invariant: Secret credentials NEVER exposed to frontend; creates orders via official Cashfree PG API.
+// Conflux Platform — Server-Side Cashfree Order Creator (Verification Reviews & Paid Subscriptions)
+// Core Invariants:
+// 1. Secret credentials NEVER exposed to frontend.
+// 2. Prices are resolved exclusively from the server-side authoritative catalog (never trust client amounts).
+// 3. Reuses existing Vercel endpoint (keeps api/ at 12/12 Hobby function limit).
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createClient } from '@supabase/supabase-js';
+import {
+  setCorsHeaders,
+  resolveOrderPricing,
+  generateSecureOrderId,
+  getSupabaseServiceClient,
+  getSupabaseAnonClient
+} from '../lib/serverAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  // CORS Headers
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,POST');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
-  );
+  setCorsHeaders(req, res, 'OPTIONS,POST', 'Content-Type, Authorization');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -30,25 +32,47 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       businessName,
       customerName,
       customerEmail,
-      customerPhone
+      customerPhone,
+      orderType,
+      planTier,
+      billingCycle
     } = body || {};
 
-    if (!businessName || !businessSlug) {
-      return res.status(400).json({ success: false, error: 'Business name and slug are required.' });
+    if (!businessName || typeof businessName !== 'string' || businessName.trim().length < 2) {
+      return res.status(400).json({ success: false, error: 'Business name is required (min 2 characters).' });
     }
-    if (!customerEmail || !customerEmail.includes('@')) {
+    if (!businessSlug || typeof businessSlug !== 'string' || !businessSlug.trim()) {
+      return res.status(400).json({ success: false, error: 'Business slug is required.' });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const cleanEmail = String(customerEmail || '').trim().toLowerCase();
+    if (!emailRegex.test(cleanEmail)) {
       return res.status(400).json({ success: false, error: 'Valid customer email is required.' });
     }
 
-    const cleanPhone = (customerPhone || '9876543210').replace(/[^0-9]/g, '').slice(-10) || '9876543210';
-    const orderId = `cfx_verify_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
-    const amountInr = 499.00;
+    const cleanPhone = String(customerPhone || '').replace(/[^0-9]/g, '').slice(-10);
+    if (cleanPhone.length !== 10) {
+      return res.status(400).json({ success: false, error: 'Valid 10-digit mobile number is required.' });
+    }
+
+    const pricing = resolveOrderPricing({ orderType, planTier, billingCycle });
+    if (!pricing) {
+      return res.status(400).json({ success: false, error: 'Invalid orderType or planTier.' });
+    }
+
+    const orderPrefix = pricing.orderType === 'SUBSCRIPTION' ? 'cfx_sub' : 'cfx_verify';
+    const orderId = generateSecureOrderId(orderPrefix);
+    const amountInr = pricing.amountInr;
+    const cleanBusinessName = businessName.trim().slice(0, 150);
+    const cleanBusinessSlug = businessSlug.trim().toLowerCase().slice(0, 120);
+    const cleanCustomerName = String(customerName || 'Business Owner').trim().slice(0, 100);
 
     const appId = process.env.CASHFREE_APP_ID;
     const secretKey = process.env.CASHFREE_SECRET_KEY;
     const env = (process.env.CASHFREE_ENV || 'SANDBOX').toUpperCase();
     const apiVersion = process.env.CASHFREE_API_VERSION || '2023-08-01';
-    const appUrl = process.env.APP_URL || 'https://www.confluxai.in';
+    const appUrl = (process.env.APP_URL || 'https://www.confluxai.in').replace(/\/+$/, '');
 
     // Strict Production Check: Do not generate mock orders in PRODUCTION mode
     if (env === 'PRODUCTION' && (!appId || !secretKey)) {
@@ -59,20 +83,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     }
 
-    // Check for existing orders in Supabase to prevent duplicate applications
-    const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
-    let supabaseClient: any = null;
+    const supabaseClient = getSupabaseServiceClient() || getSupabaseAnonClient();
+    const isUuid = (val?: string | null) =>
+      Boolean(val && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(val));
 
-    if (supabaseUrl && supabaseKey) {
+    if (supabaseClient && pricing.orderType === 'VERIFICATION') {
       try {
-        supabaseClient = createClient(supabaseUrl, supabaseKey);
-
-        // 1. Conflict Check: An application is already paid, under review, or verified
+        // 1. Conflict Check: Prevent duplicate active verification applications
         const { data: activeOrders } = await supabaseClient
           .from('verification_orders')
           .select('order_id, verification_status, created_at')
-          .eq('business_slug', businessSlug)
+          .eq('business_slug', cleanBusinessSlug)
           .in('verification_status', ['PAID', 'UNDER_REVIEW', 'MORE_EVIDENCE_REQUIRED', 'VERIFIED'])
           .order('created_at', { ascending: false })
           .limit(1);
@@ -87,13 +108,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           });
         }
 
-        // 2. Reuse Check: A pending checkout was initiated within the last 15 minutes
+        // 2. Reuse pending verification checkout initiated within last 15 minutes
         const fifteenMinsAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();
         const { data: recentPending } = await supabaseClient
           .from('verification_orders')
-          .select('order_id, payment_session_id')
-          .eq('business_slug', businessSlug)
+          .select('order_id, payment_session_id, amount_inr')
+          .eq('business_slug', cleanBusinessSlug)
           .eq('verification_status', 'PAYMENT_PENDING')
+          .eq('amount_inr', amountInr)
           .gte('created_at', fifteenMinsAgo)
           .order('created_at', { ascending: false })
           .limit(1);
@@ -103,7 +125,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             success: true,
             orderId: recentPending[0].order_id,
             paymentSessionId: recentPending[0].payment_session_id,
-            amountInr: 499.00,
+            amountInr,
+            orderType: pricing.orderType,
+            planTier: pricing.planTier,
+            billingCycle: pricing.billingCycle,
             environment: env === 'PRODUCTION' ? 'PRODUCTION' : 'SANDBOX'
           });
         }
@@ -115,11 +140,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let paymentSessionId = `session_sandbox_${orderId}`;
     let cfOrderId: string | undefined = undefined;
 
-    // Call official Cashfree PG Orders API if credentials exist
+    // Call official Cashfree PG Orders API when credentials are configured
     if (appId && secretKey) {
-      const baseUrl = env === 'PRODUCTION'
-        ? 'https://api.cashfree.com/pg'
-        : 'https://sandbox.cashfree.com/pg';
+      const baseUrl =
+        env === 'PRODUCTION' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg';
 
       const cashfreePayload = {
         order_id: orderId,
@@ -127,15 +151,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         order_currency: 'INR',
         customer_details: {
           customer_id: `cust_${cleanPhone}`,
-          customer_name: customerName || 'Business Owner',
-          customer_email: customerEmail,
+          customer_name: cleanCustomerName,
+          customer_email: cleanEmail,
           customer_phone: cleanPhone
         },
         order_meta: {
-          return_url: `${appUrl}/verify/payment-return?order_id={order_id}`,
+          return_url: `${appUrl}/verify/payment-return?order_id={order_id}&type=${pricing.orderType.toLowerCase()}`,
           notify_url: `${appUrl}/api/cashfree-webhook`
         },
-        order_note: `Conflux Verified 1-Year Review Fee for ${businessName}`
+        order_note: `${pricing.label} for ${cleanBusinessName}`
       };
 
       const cfRes = await fetch(`${baseUrl}/orders`, {
@@ -154,7 +178,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         console.error('[Cashfree Error]', errText);
         return res.status(502).json({
           success: false,
-          error: `Cashfree order creation failed: ${errText}`
+          error: 'Cashfree order creation failed. Please try again shortly.'
         });
       }
 
@@ -163,25 +187,35 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       cfOrderId = String(cfData.cf_order_id || '');
     }
 
-    // Persist to Supabase if configured
-    if (supabaseUrl && supabaseKey) {
+    // Persist order + authoritative pricing metadata to Supabase
+    if (supabaseClient) {
       try {
-        const supabase = supabaseClient || createClient(supabaseUrl, supabaseKey);
-        await supabase.from('verification_orders').insert([{
-          order_id: orderId,
-          cf_order_id: cfOrderId,
-          business_id: businessId || null,
-          business_slug: businessSlug,
-          business_name: businessName,
-          customer_name: customerName || 'Business Owner',
-          customer_email: customerEmail,
-          customer_phone: cleanPhone,
-          amount_inr: amountInr,
-          currency: 'INR',
-          payment_status: 'PENDING',
-          verification_status: 'PAYMENT_PENDING',
-          payment_session_id: paymentSessionId
-        }]);
+        await supabaseClient.from('verification_orders').insert([
+          {
+            order_id: orderId,
+            cf_order_id: cfOrderId,
+            business_id: isUuid(businessId) ? businessId : null,
+            business_slug: cleanBusinessSlug,
+            business_name: cleanBusinessName,
+            customer_name: cleanCustomerName,
+            customer_email: cleanEmail,
+            customer_phone: cleanPhone,
+            amount_inr: amountInr,
+            currency: 'INR',
+            payment_status: 'PENDING',
+            verification_status: 'PAYMENT_PENDING',
+            payment_session_id: paymentSessionId,
+            evidence_payload: {
+              orderMeta: {
+                orderType: pricing.orderType,
+                planTier: pricing.planTier || null,
+                billingCycle: pricing.billingCycle,
+                durationDays: pricing.durationDays,
+                label: pricing.label
+              }
+            }
+          }
+        ]);
       } catch (dbErr) {
         console.warn('[Database Insert Warning]', dbErr);
       }
@@ -192,13 +226,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       orderId,
       paymentSessionId,
       amountInr,
+      orderType: pricing.orderType,
+      planTier: pricing.planTier,
+      billingCycle: pricing.billingCycle,
       environment: env === 'PRODUCTION' ? 'PRODUCTION' : 'SANDBOX'
     });
   } catch (err: any) {
-    console.error('[Create Verification Order Error]', err);
+    console.error('[Create Order Error]', err);
     return res.status(500).json({
       success: false,
-      error: err.message || 'Internal order creation error.'
+      error: 'Internal order creation error.'
     });
   }
 }

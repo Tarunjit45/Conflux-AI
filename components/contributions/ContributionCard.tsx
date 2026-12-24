@@ -196,7 +196,12 @@ export const ContributionCard: React.FC<ContributionCardProps> = ({
     // Return user directly to the discussion
     setShowComments(true);
     if (comments.length === 0) {
-      loadComments();
+      setIsLoadingComments(true);
+      localKnowledgeService
+        .getComments(contribution.id)
+        .then((loaded) => setComments(loaded))
+        .catch(() => {})
+        .finally(() => setIsLoadingComments(false));
     }
   };
 

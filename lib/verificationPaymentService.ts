@@ -324,11 +324,21 @@ export class VerificationPaymentService {
   }
 
   /**
-   * Create a verification order (₹499 for 1-year review)
+   * Create a verification review order (₹499) or paid subscription order (server-side authoritative pricing)
    */
   async createOrder(req: CreateVerificationOrderRequest): Promise<CreateVerificationOrderResponse> {
-    const orderId = `cfx_verify_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
+    const isSubscription = req.orderType === 'SUBSCRIPTION';
+    const orderPrefix = isSubscription ? 'cfx_sub' : 'cfx_verify';
+    const orderId = `${orderPrefix}_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
     const now = new Date().toISOString();
+
+    const fallbackAmount = (() => {
+      if (!isSubscription) return 499.0;
+      const annual = req.billingCycle !== 'MONTHLY';
+      if (req.planTier === 'REGIONAL_SCALE') return annual ? 34990 : 3499;
+      if (req.planTier === 'ENTERPRISE') return annual ? 99990 : 9999;
+      return annual ? 14990 : 1499;
+    })();
 
     const newOrder: VerificationOrder = {
       id: orderId,
@@ -339,7 +349,7 @@ export class VerificationPaymentService {
       customerName: req.customerName,
       customerEmail: req.customerEmail,
       customerPhone: req.customerPhone,
-      amountInr: 499.00,
+      amountInr: fallbackAmount,
       currency: 'INR',
       paymentStatus: 'PENDING',
       verificationStatus: 'PAYMENT_PENDING',
@@ -347,39 +357,45 @@ export class VerificationPaymentService {
       updatedAt: now
     };
 
-    // Check local store for active applications to prevent duplicate payment attempts
-    const localOrders = this.getLocalOrders();
-    const existingActive = localOrders.find(
-      o => o.businessSlug === req.businessSlug &&
-      ['PAID', 'UNDER_REVIEW', 'MORE_EVIDENCE_REQUIRED', 'VERIFIED'].includes(o.verificationStatus)
-    );
-    if (existingActive) {
-      return {
-        success: false,
-        error: `An active verification order is already in progress (${existingActive.verificationStatus}) for this business.`,
-        orderId: existingActive.orderId
-      };
+    // Only deduplicate verification orders locally (subscriptions can upgrade/renew anytime)
+    if (!isSubscription) {
+      const localOrders = this.getLocalOrders();
+      const existingActive = localOrders.find(
+        o => o.businessSlug === req.businessSlug &&
+        !o.orderId.startsWith('cfx_sub_') &&
+        ['PAID', 'UNDER_REVIEW', 'MORE_EVIDENCE_REQUIRED', 'VERIFIED'].includes(o.verificationStatus)
+      );
+      if (existingActive) {
+        return {
+          success: false,
+          error: `An active verification order is already in progress (${existingActive.verificationStatus}) for this business.`,
+          orderId: existingActive.orderId,
+          amountInr: fallbackAmount,
+          environment: 'SANDBOX'
+        };
+      }
+
+      // Reuse recent pending verification order (< 15 mins)
+      const fifteenMinsAgo = Date.now() - 15 * 60 * 1000;
+      const existingPending = localOrders.find(
+        o => o.businessSlug === req.businessSlug &&
+        !o.orderId.startsWith('cfx_sub_') &&
+        o.verificationStatus === 'PAYMENT_PENDING' &&
+        new Date(o.createdAt).getTime() >= fifteenMinsAgo &&
+        Boolean(o.paymentSessionId)
+      );
+      if (existingPending) {
+        return {
+          success: true,
+          orderId: existingPending.orderId,
+          paymentSessionId: existingPending.paymentSessionId,
+          amountInr: 499.00,
+          environment: 'SANDBOX'
+        };
+      }
     }
 
-    // Reuse recent pending order (< 15 mins) to prevent duplicate order generation
-    const fifteenMinsAgo = Date.now() - 15 * 60 * 1000;
-    const existingPending = localOrders.find(
-      o => o.businessSlug === req.businessSlug &&
-      o.verificationStatus === 'PAYMENT_PENDING' &&
-      new Date(o.createdAt).getTime() >= fifteenMinsAgo &&
-      Boolean(o.paymentSessionId)
-    );
-    if (existingPending) {
-      return {
-        success: true,
-        orderId: existingPending.orderId,
-        paymentSessionId: existingPending.paymentSessionId,
-        amountInr: 499.00,
-        environment: 'SANDBOX'
-      };
-    }
-
-    // 1. Try to call the serverless Cashfree backend endpoint
+    // 1. Call the serverless Cashfree backend endpoint (authoritative pricing)
     try {
       const response = await fetch('/api/create-verification-order', {
         method: 'POST',
@@ -392,12 +408,16 @@ export class VerificationPaymentService {
         if (result?.success && result.orderId) {
           newOrder.orderId = result.orderId;
           newOrder.paymentSessionId = result.paymentSessionId;
+          newOrder.amountInr = Number(result.amountInr) || fallbackAmount;
           this.saveLocalOrder(newOrder);
           return {
             success: true,
             orderId: result.orderId,
             paymentSessionId: result.paymentSessionId,
-            amountInr: 499.00,
+            amountInr: newOrder.amountInr,
+            orderType: result.orderType || (isSubscription ? 'SUBSCRIPTION' : 'VERIFICATION'),
+            planTier: result.planTier || req.planTier,
+            billingCycle: result.billingCycle || req.billingCycle,
             environment: result.environment || 'SANDBOX'
           };
         }
@@ -406,7 +426,9 @@ export class VerificationPaymentService {
         return {
           success: false,
           error: errResult?.error || 'An active verification order is already in progress.',
-          orderId: errResult?.orderId
+          orderId: errResult?.orderId || '',
+          amountInr: fallbackAmount,
+          environment: 'SANDBOX'
         };
       }
     } catch {

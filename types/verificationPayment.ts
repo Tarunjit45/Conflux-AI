@@ -87,6 +87,9 @@ export interface CreateVerificationOrderRequest {
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  orderType?: 'VERIFICATION' | 'SUBSCRIPTION';
+  planTier?: 'VERIFIED_GROWTH' | 'REGIONAL_SCALE' | 'ENTERPRISE';
+  billingCycle?: 'MONTHLY' | 'ANNUAL';
 }
 
 export interface CreateVerificationOrderResponse {
@@ -94,6 +97,9 @@ export interface CreateVerificationOrderResponse {
   orderId: string;
   paymentSessionId?: string;
   amountInr: number;
+  orderType?: 'VERIFICATION' | 'SUBSCRIPTION';
+  planTier?: string;
+  billingCycle?: 'MONTHLY' | 'ANNUAL';
   environment: 'SANDBOX' | 'PRODUCTION';
   error?: string;
 }

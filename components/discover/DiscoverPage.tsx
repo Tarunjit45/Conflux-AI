@@ -18,6 +18,7 @@ import { CreateContributionModal } from '../contributions/CreateContributionModa
 import type { BusinessSearchResult, CapabilityActionType, ConfluxBusiness } from '../../types/business';
 import type { LocalContribution } from '../../types/localKnowledge';
 import { WEST_BENGAL_DISTRICTS } from '../../data/locationsData';
+import { RevenueBanner } from '../common/RevenueBanner';
 
 interface CategoryShortcut {
   id: string;
@@ -887,6 +888,11 @@ export const DiscoverPage: React.FC = () => {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* ── AUTOMATED CONVERSION FUNNEL (FREE -> ₹499 -> ₹1,499/MO) ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <RevenueBanner context="discover" />
       </section>
 
       {/* ── LOCAL KNOWLEDGE MODALS ───────────────────────────────────── */}

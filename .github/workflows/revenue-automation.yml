@@ -1,0 +1,33 @@
+name: Daily Revenue & Retention Automation
+
+on:
+  schedule:
+    # Runs automatically every day at 09:00 IST (03:30 UTC) — ₹0 on GitHub Actions Free
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run without sending emails'
+        required: false
+        default: 'false'
+
+jobs:
+  automate-revenue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+
+      - name: Run revenue metrics, checkout recovery & renewal reminders
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM || 'Conflux AI <no-reply@confluxai.in>' }}
+          APP_URL: ${{ vars.APP_URL || 'https://www.confluxai.in' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: node scripts/revenue_automation.js

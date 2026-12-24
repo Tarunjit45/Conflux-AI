@@ -1,12 +1,11 @@
 // Conflux Platform — Machine / AI Agent Single Business Entity & Verification Dossier API
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { businessService } from '../../lib/businessService.ts';
+import { businessService } from '../../lib/businessService.js';
+import { verifyBearerUser, setCorsHeaders } from '../../lib/serverAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Api-Key');
+  setCorsHeaders(req, res, 'GET,OPTIONS', 'Content-Type, Authorization, X-Api-Key');
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') {
@@ -31,6 +30,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!biz) {
     return res.status(404).json({ success: false, error: `Business "${targetId}" not found in Conflux Graph.` });
+  }
+
+  // Only expose unpublished businesses to authenticated admins or owners
+  if (biz.status !== 'PUBLISHED') {
+    const authUser = await verifyBearerUser(req);
+    const canView =
+      authUser && (authUser.role === 'ADMIN' || (biz as any).ownerId === authUser.id);
+    if (!canView) {
+      return res.status(404).json({ success: false, error: `Business "${targetId}" not found in Conflux Graph.` });
+    }
   }
 
   const profileUrl = `https://confluxai.in/business/india/west-bengal/${biz.location.district}/${biz.location.city}/${biz.slug}`;

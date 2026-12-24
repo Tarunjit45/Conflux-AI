@@ -9,41 +9,57 @@
 import React, { useState, useEffect } from 'react';
 import {
   Building2, ShieldCheck, CheckCircle2, MessageSquare, Phone,
-  Eye, ArrowRight, ExternalLink, Clock, Plus, HelpCircle
+  Eye, ArrowRight, ExternalLink, Clock, Plus, HelpCircle, Zap, Crown
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../lib/authContext';
 import { businessService } from '../../lib/businessService';
+import { subscriptionService } from '../../lib/subscriptionService';
 import type { ConfluxBusiness } from '../../types/business';
+import type { BusinessSubscription } from '../../types/subscription';
 import { VerificationCheckoutModal } from '../verification/VerificationCheckoutModal';
 
 export const SimpleOwnerDashboard: React.FC = () => {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const [businesses, setBusinesses] = useState<ConfluxBusiness[]>([]);
+  const [activeSub, setActiveSub] = useState<BusinessSubscription | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isVerificationCheckoutOpen, setIsVerificationCheckoutOpen] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
-    // Load verified businesses associated with user or default sample
-    businessService.searchBusinesses({ verifiedOnly: false })
-      .then(res => {
-        if (isMounted) {
-          if (Array.isArray(res) && res.length > 0) {
-            setBusinesses(res.map(r => r.business).slice(0, 2));
-          }
-          setIsLoading(false);
+    // Load only businesses owned by the logged-in user (or all for ADMIN preview)
+    businessService.getAllBusinesses()
+      .then(async (all) => {
+        if (!isMounted) return;
+        const owned = isAdmin
+          ? all
+          : all.filter((b: any) =>
+              (user?.id && b.ownerId === user.id) ||
+              (user?.email &&
+                String(b.contact?.email || b.verificationBreakdown?.contactEmail || '')
+                  .toLowerCase() === user.email.toLowerCase())
+            );
+        setBusinesses(owned);
+        if (owned[0]?.id) {
+          const sub = await subscriptionService.getBusinessSubscription(owned[0].id, undefined, owned[0]);
+          if (isMounted) setActiveSub(sub);
         }
+        setIsLoading(false);
       })
       .catch(() => {
         if (isMounted) setIsLoading(false);
       });
 
     return () => { isMounted = false; };
-  }, [user]);
+  }, [user, isAdmin]);
 
   const activeBusiness = businesses[0];
   const isVerified = activeBusiness?.verificationStatus === 'SUPPORTED';
+  const isPaidPlan = Boolean(activeSub && activeSub.plan !== 'FREE' && activeSub.status === 'ACTIVE');
+  const daysLeft = activeSub?.expiresAt
+    ? Math.max(0, Math.ceil((new Date(activeSub.expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    : null;
 
   return (
     <div className="min-h-[85vh] bg-slate-50 py-10 sm:py-16 px-4 sm:px-6 lg:px-8 font-inter text-slate-900">
@@ -121,6 +137,7 @@ export const SimpleOwnerDashboard: React.FC = () => {
                 <Link
                   to={`/business/${activeBusiness.slug}`}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all"
                 >
                   <span>View Public Profile</span>
@@ -175,6 +192,48 @@ export const SimpleOwnerDashboard: React.FC = () => {
               </h3>
 
               <div className="space-y-3 pt-1">
+                {/* Automated Subscription Status / Upsell Card */}
+                {isPaidPlan ? (
+                  <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                    <div className="space-y-1">
+                      <div className="font-bold text-emerald-950 flex items-center gap-1.5">
+                        <Crown size={16} className="text-emerald-700 shrink-0" />
+                        <span>Active Plan: {activeSub?.plan.replace(/_/g, ' ')}</span>
+                      </div>
+                      <p className="text-emerald-900/90 text-[11px]">
+                        Direct lead forwarding, 1-tap WhatsApp CTAs, and analytics are active
+                        {daysLeft !== null ? ` • Renews in ${daysLeft} days.` : '.'}
+                      </p>
+                    </div>
+                    <Link
+                      to="/pricing"
+                      className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shrink-0 inline-flex items-center gap-1.5 self-start sm:self-auto"
+                    >
+                      <span>{daysLeft !== null && daysLeft <= 30 ? 'Renew Now' : 'Manage Plan'}</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                    <div className="space-y-1">
+                      <div className="font-bold text-indigo-950 flex items-center gap-1.5">
+                        <Zap size={16} className="text-indigo-700 shrink-0" />
+                        <span>Unlock Instant Leads — Verified Growth Partner (₹1,499/mo)</span>
+                      </div>
+                      <p className="text-indigo-900/90 text-[11px] leading-relaxed">
+                        Upgrade to activate instant WhatsApp &amp; email lead forwarding, customer activity telemetry, and priority CTAs. Auto-activated right after payment.
+                      </p>
+                    </div>
+                    <Link
+                      to="/pricing"
+                      className="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs shrink-0 inline-flex items-center gap-1.5 self-start sm:self-auto shadow-xs"
+                    >
+                      <span>Upgrade Plan</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                )}
+
                 {!isVerified && (
                   <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/80 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                     <div className="space-y-1">

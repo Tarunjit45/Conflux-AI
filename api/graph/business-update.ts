@@ -1,15 +1,16 @@
-// Conflux Platform — Machine / AI Agent & Admin Business Entity Update API
-// Bypasses PostgreSQL Row-Level Security using service role key when available,
-// committing storefront photos, media assets, and entity changes permanently to Supabase.
+// Conflux Platform — Protected Admin / Owner Business Entity Update API
+// Security Invariant: Strictly requires verified ADMIN JWT, CONFLUX_ADMIN_API_KEY, or matching business owner JWT.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createClient } from '@supabase/supabase-js';
-import { PRODUCTION_SUPABASE_URL, PRODUCTION_SUPABASE_ANON_KEY, normalizeSupabaseUrl } from '../../lib/supabase.ts';
+import {
+  setCorsHeaders,
+  getSupabaseServiceClient,
+  verifyBearerUser,
+  verifyInternalApiKey
+} from '../../lib/serverAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Api-Key');
+  setCorsHeaders(req, res, 'POST,OPTIONS', 'Content-Type, Authorization, X-Api-Key');
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') {
@@ -24,7 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     const { id, updates } = body || {};
 
-    if (!id || typeof id !== 'string') {
+    if (!id || typeof id !== 'string' || id.length > 120) {
       return res.status(400).json({ success: false, error: 'Missing or invalid business id.' });
     }
 
@@ -32,77 +33,119 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ success: false, error: 'Missing updates object.' });
     }
 
-    const rawEnvUrl =
-      process.env.SUPABASE_URL ||
-      process.env.VITE_SUPABASE_URL ||
-      PRODUCTION_SUPABASE_URL;
+    // 1. Authenticate caller (API key OR Supabase JWT)
+    const isInternalKey = verifyInternalApiKey(req);
+    const authUser = isInternalKey ? null : await verifyBearerUser(req);
+    const isAdmin = isInternalKey || Boolean(authUser && authUser.role === 'ADMIN');
 
-    const key =
-      process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      process.env.SUPABASE_SERVICE_KEY ||
-      process.env.VITE_SUPABASE_ANON_KEY ||
-      PRODUCTION_SUPABASE_ANON_KEY;
+    if (!isAdmin && !authUser) {
+      return res.status(401).json({ success: false, error: 'Authentication required.' });
+    }
 
-    const supabase = createClient(normalizeSupabaseUrl(rawEnvUrl), key);
+    const supabase = getSupabaseServiceClient();
+    if (!supabase) {
+      return res.status(500).json({ success: false, error: 'Server service role key is not configured.' });
+    }
 
-    const payload: any = { updated_at: new Date().toISOString() };
-    if (updates.name) payload.name = updates.name;
-    if (updates.legalName !== undefined) payload.legal_name = updates.legalName;
+    // 2. Locate target business safely using parameterized exact matching (no raw .or() interpolation)
+    const cleanId = id.trim();
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(cleanId);
+
+    let existingBiz: any = null;
+    if (isUuid) {
+      const { data } = await supabase.from('businesses').select('id, owner_id').eq('id', cleanId).maybeSingle();
+      existingBiz = data;
+    } else {
+      const { data: byCode } = await supabase
+        .from('businesses')
+        .select('id, owner_id')
+        .eq('conflux_business_id', cleanId)
+        .maybeSingle();
+      if (byCode) {
+        existingBiz = byCode;
+      } else {
+        const { data: bySlug } = await supabase
+          .from('businesses')
+          .select('id, owner_id')
+          .eq('slug', cleanId)
+          .maybeSingle();
+        existingBiz = bySlug;
+      }
+    }
+
+    if (!existingBiz) {
+      return res.status(404).json({ success: false, error: 'Business not found.' });
+    }
+
+    // 3. Enforce authorization: non-admin users may only update their own business
+    if (!isAdmin && existingBiz.owner_id !== authUser!.id) {
+      return res.status(403).json({ success: false, error: 'Forbidden: you do not own this business.' });
+    }
+
+    // 4. Build allowlisted update payload (verification/publishing status fields restricted to ADMIN only)
+    const payload: Record<string, any> = { updated_at: new Date().toISOString() };
+    if (updates.name) payload.name = String(updates.name).slice(0, 200);
+    if (updates.legalName !== undefined) payload.legal_name = String(updates.legalName).slice(0, 200);
     if (updates.businessType) payload.business_type = updates.businessType;
     if (updates.categoryId) payload.category_id = updates.categoryId;
     if (updates.categoryName) payload.category_name = updates.categoryName;
-    if (updates.services) payload.services = updates.services;
+    if (Array.isArray(updates.services)) payload.services = updates.services;
     if (updates.landmark !== undefined) payload.landmark = updates.landmark;
-    if (updates.description) payload.description = updates.description;
-    if (updates.shortSummary !== undefined) payload.short_summary = updates.shortSummary;
-    if (updates.status) {
-      payload.status = updates.status;
-      payload.is_indexable = updates.status === 'PUBLISHED';
-    }
-    if (updates.claimStatus) payload.claim_status = updates.claimStatus;
-    if (updates.verificationStatus) payload.verification_status = updates.verificationStatus;
-    if (updates.verificationLevel) payload.verification_level = updates.verificationLevel;
-    if (updates.confidenceScore !== undefined) payload.confidence_score = updates.confidenceScore;
-    if (updates.primaryRegistrar) payload.primary_registrar = updates.primaryRegistrar;
-    if (updates.evidenceSummary) payload.evidence_summary = updates.evidenceSummary;
-    if (updates.lastVerifiedAt) payload.last_verified_at = updates.lastVerifiedAt;
+    if (updates.description) payload.description = String(updates.description).slice(0, 5000);
+    if (updates.shortSummary !== undefined) payload.short_summary = String(updates.shortSummary).slice(0, 500);
 
-    const primaryImage = updates.storefrontPhotoUrl || (updates.media?.find((m: any) => m.mediaType === 'IMAGE' && m.status !== 'INACTIVE')?.url);
+    if (isAdmin) {
+      if (updates.status) {
+        payload.status = updates.status;
+        payload.is_indexable = updates.status === 'PUBLISHED';
+      }
+      if (updates.claimStatus) payload.claim_status = updates.claimStatus;
+      if (updates.verificationStatus) payload.verification_status = updates.verificationStatus;
+      if (updates.verificationLevel) payload.verification_level = updates.verificationLevel;
+      if (updates.confidenceScore !== undefined) payload.confidence_score = updates.confidenceScore;
+      if (updates.primaryRegistrar) payload.primary_registrar = updates.primaryRegistrar;
+      if (updates.evidenceSummary) payload.evidence_summary = updates.evidenceSummary;
+      if (updates.lastVerifiedAt) payload.last_verified_at = updates.lastVerifiedAt;
+    }
+
+    const primaryImage =
+      updates.storefrontPhotoUrl ||
+      updates.media?.find((m: any) => m.mediaType === 'IMAGE' && m.status !== 'INACTIVE')?.url;
     if (primaryImage) {
       payload.storefront_photo_url = primaryImage;
     }
 
-    // Pack media & links into verification_breakdown JSONB
-    payload.verification_breakdown = {
-      ...(updates.verificationBreakdown || {}),
-      ...(updates.media ? { media: updates.media } : {}),
-      ...(updates.socialLinks ? { socialLinks: updates.socialLinks } : {}),
-      ...(updates.sourceLinks ? { sourceLinks: updates.sourceLinks } : {})
-    };
-
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
-    let updateQuery = supabase.from('businesses').update(payload);
-    if (isUuid) {
-      updateQuery = updateQuery.eq('id', id);
-    } else {
-      updateQuery = updateQuery.or(`conflux_business_id.eq.${id},slug.eq.${id}`);
+    if (isAdmin && (updates.verificationBreakdown || updates.media || updates.socialLinks || updates.sourceLinks)) {
+      payload.verification_breakdown = {
+        ...(updates.verificationBreakdown || {}),
+        ...(updates.media ? { media: updates.media } : {}),
+        ...(updates.socialLinks ? { socialLinks: updates.socialLinks } : {}),
+        ...(updates.sourceLinks ? { sourceLinks: updates.sourceLinks } : {})
+      };
     }
 
-    const { data, error } = await updateQuery.select();
+    const { data, error } = await supabase
+      .from('businesses')
+      .update(payload)
+      .eq('id', existingBiz.id)
+      .select('id');
+
     if (error) {
       console.warn('[business-update] Supabase update warning:', error.message);
+      return res.status(500).json({ success: false, error: 'Database update failed.' });
     }
 
     return res.status(200).json({
       success: true,
-      id,
+      id: existingBiz.id,
       updated_rows: data?.length || 0,
       timestamp: new Date().toISOString()
     });
   } catch (err: any) {
+    console.error('[business-update] Error:', err);
     return res.status(500).json({
       success: false,
-      error: err.message || 'Internal server error while updating business entity.'
+      error: 'Internal server error while updating business entity.'
     });
   }
 }

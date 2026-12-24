@@ -435,24 +435,38 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
               </div>
             )}
 
-            {/* Next Steps CTA */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-              <div className="space-y-1 text-center sm:text-left">
+            {/* Next Steps CTA — Free → ₹499 Verified → ₹1,499/mo Growth */}
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+              <div className="space-y-1 text-center lg:text-left">
                 <h4 className="text-lg sm:text-xl font-bold font-orbitron">
-                  Ready to fix your local visibility and get verified?
+                  Turn this audit into daily customer leads
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-300">
-                  Submit your business profile or apply for the Conflux Verified Badge to start receiving customer leads.
+                  List free at ₹0, earn the official ✓ Conflux Verified seal (₹499/yr), or unlock instant WhatsApp lead forwarding (₹1,499/mo).
                 </p>
               </div>
 
-              <Link
-                to="/list-business"
-                className="px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-lg shrink-0 flex items-center gap-2 cursor-pointer"
-              >
-                <span>List &amp; Verify Business</span>
-                <ArrowRight size={15} />
-              </Link>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                <Link
+                  to="/pricing#verification-hero"
+                  className="px-5 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-lg flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Get Verified • ₹499</span>
+                  <ArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/pricing"
+                  className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Growth Plans</span>
+                </Link>
+                <Link
+                  to="/list-business"
+                  className="px-4 py-3.5 rounded-xl bg-white text-slate-950 hover:bg-slate-100 font-bold text-xs font-mono uppercase tracking-wider transition-all"
+                >
+                  List Free
+                </Link>
+              </div>
             </div>
 
           </motion.div>

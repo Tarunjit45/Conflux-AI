@@ -1,27 +1,30 @@
 // Conflux Platform — Order Status & Payment Verification Endpoint
-// Used upon user return from Cashfree hosted checkout to confirm order status immediately.
+// Confirms order status upon return from Cashfree checkout, activates subscriptions idempotently,
+// and redacts customer PII for unauthenticated callers.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createClient } from '@supabase/supabase-js';
+import {
+  setCorsHeaders,
+  getSupabaseServiceClient,
+  verifyBearerUser,
+  activateSubscriptionForOrder
+} from '../lib/serverAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  // CORS Headers
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
-  );
+  setCorsHeaders(req, res, 'GET,OPTIONS', 'Content-Type, Authorization');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
+  if (req.method !== 'GET') {
+    return res.status(405).json({ success: false, error: 'Method Not Allowed. Use GET.' });
+  }
+
   const { order_id } = req.query as { order_id?: string };
 
-  if (!order_id) {
-    return res.status(400).json({ success: false, error: 'Missing order_id' });
+  if (!order_id || typeof order_id !== 'string' || order_id.length > 100) {
+    return res.status(400).json({ success: false, error: 'Missing or invalid order_id' });
   }
 
   const appId = process.env.CASHFREE_APP_ID;
@@ -31,6 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   let isPaid = false;
   let cfPaymentId: string | undefined = undefined;
+  let paidAmount: number | undefined = undefined;
 
   // 1. Verify status with Cashfree API
   if (env === 'PRODUCTION') {
@@ -59,96 +63,139 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         if (orderData.order_status === 'PAID') {
           isPaid = true;
           cfPaymentId = String(orderData.cf_order_id || '');
+          paidAmount = Number(orderData.order_amount);
         }
-      } else {
-        const errText = await cfRes.text();
-        console.warn('[Cashfree Production Status Check Error]', errText);
       }
     } catch (err) {
       console.error('[Cashfree Production Status Check Exception]', err);
     }
-  } else {
-    // Sandbox / Local fallback environment
-    if (appId && secretKey && !order_id.startsWith('cfx_verify_sandbox')) {
-      try {
-        const cfRes = await fetch(`https://sandbox.cashfree.com/pg/orders/${encodeURIComponent(order_id)}`, {
-          method: 'GET',
-          headers: {
-            'x-client-id': appId,
-            'x-client-secret': secretKey,
-            'x-api-version': apiVersion,
-            'Content-Type': 'application/json'
-          }
-        });
-
-        if (cfRes.ok) {
-          const orderData = await cfRes.json();
-          if (orderData.order_status === 'PAID') {
-            isPaid = true;
-            cfPaymentId = String(orderData.cf_order_id || '');
-          }
+  } else if (appId && secretKey && !order_id.startsWith('cfx_verify_sandbox')) {
+    try {
+      const cfRes = await fetch(`https://sandbox.cashfree.com/pg/orders/${encodeURIComponent(order_id)}`, {
+        method: 'GET',
+        headers: {
+          'x-client-id': appId,
+          'x-client-secret': secretKey,
+          'x-api-version': apiVersion,
+          'Content-Type': 'application/json'
         }
-      } catch (err) {
-        console.warn('[Cashfree Sandbox Status Check Warning]', err);
+      });
+
+      if (cfRes.ok) {
+        const orderData = await cfRes.json();
+        if (orderData.order_status === 'PAID') {
+          isPaid = true;
+          cfPaymentId = String(orderData.cf_order_id || '');
+          paidAmount = Number(orderData.order_amount);
+        }
       }
-    } else {
-      // Offline/Local simulation only for sandbox
-      isPaid = true;
-      cfPaymentId = `TEST_PAY_${Date.now()}`;
+    } catch (err) {
+      console.warn('[Cashfree Sandbox Status Check Warning]', err);
     }
+  } else {
+    // Explicit offline sandbox simulation only when CASHFREE_ENV=SANDBOX and no keys exist
+    isPaid = true;
+    cfPaymentId = `TEST_PAY_${Date.now()}`;
   }
 
-  // 2. Update Supabase if paid
-  const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
-
+  // 2. Persist payment confirmation & auto-activate subscriptions via service role
+  const supabase = getSupabaseServiceClient();
   let orderRecord: any = null;
+  let subscriptionResult: any = null;
 
-  if (supabaseUrl && supabaseKey) {
+  if (supabase) {
     try {
-      const supabase = createClient(supabaseUrl, supabaseKey);
-
       const { data: existing } = await supabase
         .from('verification_orders')
         .select('*')
         .eq('order_id', order_id)
         .maybeSingle();
 
-      if (isPaid) {
-        const nextVerStatus = (existing && existing.verification_status && existing.verification_status !== 'PAYMENT_PENDING')
-          ? existing.verification_status
-          : 'PAID';
+      if (existing) {
+        const expectedAmount = Number(existing.amount_inr) || 0;
+        const amountValid =
+          paidAmount === undefined || !Number.isFinite(paidAmount) || paidAmount + 0.01 >= expectedAmount;
 
-        const { data, error } = await supabase
-          .from('verification_orders')
-          .update({
-            payment_status: 'PAID',
-            verification_status: nextVerStatus,
-            payment_reference: cfPaymentId || existing?.payment_reference,
-            updated_at: new Date().toISOString()
-          })
-          .eq('order_id', order_id)
-          .select()
-          .maybeSingle();
+        const isSubscription =
+          existing.evidence_payload?.orderMeta?.orderType === 'SUBSCRIPTION' ||
+          order_id.startsWith('cfx_sub_');
 
-        if (!error && data) {
-          orderRecord = data;
+        if (isPaid && amountValid) {
+          const nextVerStatus = isSubscription
+            ? 'VERIFIED'
+            : existing.verification_status && existing.verification_status !== 'PAYMENT_PENDING'
+              ? existing.verification_status
+              : 'PAID';
+
+          const { data } = await supabase
+            .from('verification_orders')
+            .update({
+              payment_status: 'PAID',
+              verification_status: nextVerStatus,
+              payment_reference: cfPaymentId || existing.payment_reference,
+              updated_at: new Date().toISOString()
+            })
+            .eq('order_id', order_id)
+            .select()
+            .maybeSingle();
+
+          orderRecord = data || existing;
+
+          if (isSubscription) {
+            subscriptionResult = await activateSubscriptionForOrder(
+              supabase,
+              orderRecord,
+              cfPaymentId || existing.payment_reference
+            );
+          }
         } else {
+          if (isPaid && !amountValid) {
+            isPaid = false;
+          }
           orderRecord = existing;
         }
-      } else {
-        orderRecord = existing;
       }
     } catch (dbErr) {
       console.warn('[Database Query Warning]', dbErr);
     }
   }
 
+  // Redact PII for unauthenticated callers; only admins or matching email owners see full contact fields
+  let sanitizedOrder: any = null;
+  if (orderRecord) {
+    const authUser = await verifyBearerUser(req);
+    const isAuthorizedOwner =
+      authUser &&
+      (authUser.role === 'ADMIN' ||
+        (orderRecord.customer_email &&
+          authUser.email === String(orderRecord.customer_email).toLowerCase()));
+
+    sanitizedOrder = {
+      orderId: orderRecord.order_id,
+      businessSlug: orderRecord.business_slug,
+      businessName: orderRecord.business_name,
+      amountInr: Number(orderRecord.amount_inr),
+      currency: orderRecord.currency,
+      paymentStatus: orderRecord.payment_status,
+      verificationStatus: orderRecord.verification_status,
+      orderMeta: orderRecord.evidence_payload?.orderMeta || null,
+      subscriptionActivated: Boolean(subscriptionResult?.activated),
+      ...(isAuthorizedOwner
+        ? {
+            customerName: orderRecord.customer_name,
+            customerEmail: orderRecord.customer_email,
+            customerPhone: orderRecord.customer_phone,
+            paymentReference: orderRecord.payment_reference
+          }
+        : {})
+    };
+  }
+
   return res.status(200).json({
     success: true,
     orderId: order_id,
     isPaid,
-    paymentReference: cfPaymentId,
-    order: orderRecord
+    paymentReference: isPaid ? cfPaymentId : undefined,
+    order: sanitizedOrder
   });
 }

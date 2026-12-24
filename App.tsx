@@ -469,7 +469,11 @@ const App: React.FC = () => {
           <Route path="/contribute" element={<ContributePage />} />
           <Route path="/my-local" element={<MyLocalConfluxPage />} />
           <Route path="/business" element={<ForBusinessPage />} />
-          <Route path="/business/dashboard" element={<SimpleOwnerDashboard />} />
+          <Route path="/business/dashboard" element={
+            <ProtectedRoute allowedRoles={['BUSINESS_OWNER', 'ADMIN']}>
+              <SimpleOwnerDashboard />
+            </ProtectedRoute>
+          } />
           <Route path="/business/audit" element={<VisibilityAuditPage />} />
           <Route path="/list-business" element={<BusinessSubmissionPage />} />
           <Route path="/submit-business" element={<BusinessSubmissionPage />} />
@@ -507,7 +511,7 @@ const App: React.FC = () => {
           <Route path="/locations/west-bengal/:districtSlug" element={<DistrictDirectoryPage />} />
           <Route path="/locations/west-bengal/:districtSlug/:citySlug" element={<LocationDetailPage />} />
           <Route path="/locations/west-bengal/:districtSlug/:citySlug/:subPage" element={<LocationDetailPage />} />
-          <Route path="/locations/west-bengal/:citySlug/:industrySlug" element={<IndustryLocationPage />} />
+          <Route path="/locations/west-bengal/industry/:citySlug/:industrySlug" element={<IndustryLocationPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
           <Route path="/verify" element={<VerifyPortal />} />
           <Route path="/verify/payment-return" element={<VerificationReturnPage />} />
