@@ -2698,8 +2698,8 @@ const staticPages = [
   },
   {
     path: '/business/audit',
-    title: 'Local Business Visibility & AI Readiness Audit | Conflux AI',
-    desc: 'Free evidence-based audit evaluating technical SEO, Schema.org LocalBusiness markup, statutory evidence depth, and AI-search readiness.',
+    title: 'Conflux AI Analyzer — Free Business Visibility Audit Tool',
+    desc: 'Use the free Conflux AI Analyzer to check your business visibility on Google Maps, SEO & ChatGPT/Gemini in 30 seconds. No signup required — instant score.',
     body: `
     <div id="root">
       <header style="padding: 20px; border-bottom: 1px solid #e2e8f0; font-family: 'Inter', sans-serif;">
