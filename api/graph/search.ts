@@ -86,6 +86,68 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       };
     });
 
+    // Merge verified public catalog baseline from CDN if Supabase does not yet hold those slugs
+    try {
+      const seenSlugs = new Set(list.map((b) => String(b.slug || '').toLowerCase()));
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 2500);
+      const staticRes = await fetch('https://www.confluxai.in/data/businesses.json', { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (staticRes.ok) {
+        const staticRows = await staticRes.json();
+        if (Array.isArray(staticRows)) {
+          for (const sb of staticRows) {
+            if (!sb || sb.status !== 'PUBLISHED') continue;
+            const slugKey = String(sb.slug || '').toLowerCase();
+            if (!slugKey || seenSlugs.has(slugKey)) continue;
+            seenSlugs.add(slugKey);
+            const loc = sb.location || {};
+            const cnt = sb.contact || {};
+            list.push({
+              conflux_business_id: sb.confluxBusinessId || sb.id,
+              slug: sb.slug,
+              name: sb.name,
+              legal_name: sb.legalName || sb.name,
+              description: sb.description || '',
+              category: {
+                id: sb.categoryId || 'general',
+                name: sb.categoryName || sb.categoryId || 'General'
+              },
+              services: Array.isArray(sb.services) ? sb.services : [],
+              landmark: sb.landmark || null,
+              location: {
+                district: loc.district || '',
+                city: loc.city || '',
+                locality: loc.locality || '',
+                address: loc.fullAddress || '',
+                coordinates: {
+                  latitude: loc.latitude || null,
+                  longitude: loc.longitude || null
+                }
+              },
+              contact: {
+                phone: cnt.phone || null,
+                whatsapp: cnt.whatsapp || null,
+                website: cnt.websiteUrl || null,
+                booking_url: cnt.bookingUrl || null
+              },
+              verification: {
+                status: sb.verificationStatus || 'UNVERIFIED',
+                confidence_score: Number(sb.confidenceScore) || 0,
+                primary_registrar: sb.primaryRegistrar || 'Unclaimed public listing',
+                evidence_summary: sb.evidenceSummary || '',
+                last_verified_at: sb.lastVerifiedAt || null
+              },
+              storefront_photo_url: sb.storefrontPhotoUrl || null,
+              canonical_profile_url: `https://confluxai.in/business/${sb.slug}`
+            });
+          }
+        }
+      }
+    } catch {
+      // Safe fallback: continue with Supabase rows only
+    }
+
     if (q && typeof q === 'string') {
       const needle = q.toLowerCase().trim();
       list = list.filter((b) =>

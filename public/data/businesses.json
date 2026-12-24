@@ -59,18 +59,74 @@
       "googleMapsUrl": "https://maps.google.com/?q=Gunendronath+Public+School+Birnagar+Nadia"
     },
     "operatingHours": [
-      { "dayOfWeek": 0, "opensAt": "09:00", "closesAt": "21:00", "isClosed": false },
-      { "dayOfWeek": 1, "opensAt": "09:00", "closesAt": "21:00", "isClosed": false },
-      { "dayOfWeek": 2, "opensAt": "09:00", "closesAt": "21:00", "isClosed": false },
-      { "dayOfWeek": 3, "opensAt": "09:00", "closesAt": "21:00", "isClosed": false },
-      { "dayOfWeek": 4, "opensAt": "09:00", "closesAt": "21:00", "isClosed": false },
-      { "dayOfWeek": 5, "opensAt": "09:00", "closesAt": "21:00", "isClosed": false },
-      { "dayOfWeek": 6, "opensAt": "09:00", "closesAt": "21:00", "isClosed": false }
+      {
+        "dayOfWeek": 0,
+        "opensAt": "09:00",
+        "closesAt": "21:00",
+        "isClosed": false
+      },
+      {
+        "dayOfWeek": 1,
+        "opensAt": "09:00",
+        "closesAt": "21:00",
+        "isClosed": false
+      },
+      {
+        "dayOfWeek": 2,
+        "opensAt": "09:00",
+        "closesAt": "21:00",
+        "isClosed": false
+      },
+      {
+        "dayOfWeek": 3,
+        "opensAt": "09:00",
+        "closesAt": "21:00",
+        "isClosed": false
+      },
+      {
+        "dayOfWeek": 4,
+        "opensAt": "09:00",
+        "closesAt": "21:00",
+        "isClosed": false
+      },
+      {
+        "dayOfWeek": 5,
+        "opensAt": "09:00",
+        "closesAt": "21:00",
+        "isClosed": false
+      },
+      {
+        "dayOfWeek": 6,
+        "opensAt": "09:00",
+        "closesAt": "21:00",
+        "isClosed": false
+      }
     ],
     "capabilities": [
-      { "id": "cap_a2z_call", "businessId": "e6a51e32-e20b-4830-b743-f8337cce2f2b", "actionType": "CALL", "isSupported": true, "phoneTarget": "+917908352864", "verificationStatus": "VERIFIED" },
-      { "id": "cap_a2z_wa", "businessId": "e6a51e32-e20b-4830-b743-f8337cce2f2b", "actionType": "WHATSAPP", "isSupported": true, "phoneTarget": "+917908352864", "verificationStatus": "VERIFIED" },
-      { "id": "cap_a2z_dir", "businessId": "e6a51e32-e20b-4830-b743-f8337cce2f2b", "actionType": "DIRECTIONS", "isSupported": true, "endpointUrl": "https://maps.google.com/?q=Gunendronath+Public+School+Birnagar+Nadia", "verificationStatus": "VERIFIED" }
+      {
+        "id": "cap_a2z_call",
+        "businessId": "e6a51e32-e20b-4830-b743-f8337cce2f2b",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "+917908352864",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "cap_a2z_wa",
+        "businessId": "e6a51e32-e20b-4830-b743-f8337cce2f2b",
+        "actionType": "WHATSAPP",
+        "isSupported": true,
+        "phoneTarget": "+917908352864",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "cap_a2z_dir",
+        "businessId": "e6a51e32-e20b-4830-b743-f8337cce2f2b",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://maps.google.com/?q=Gunendronath+Public+School+Birnagar+Nadia",
+        "verificationStatus": "VERIFIED"
+      }
     ],
     "onlineSources": {
       "facebookUrl": "https://www.facebook.com/p/A2Z-Supplement-100083318218146/",
@@ -129,5 +185,1079 @@
     "storefrontPhotoUrl": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd",
     "createdAt": "2026-09-04T00:00:00.000Z",
     "updatedAt": "2026-09-04T00:00:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000001",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-000011",
+    "slug": "suraksha-diagnostic-ranaghat",
+    "name": "Suraksha Diagnostic - Ranaghat",
+    "legalName": "Suraksha Diagnostic Limited",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Diagnostic Centre & Pathology Lab",
+    "services": [
+      "Pathology & Blood Tests",
+      "Digital X-Ray",
+      "Ultrasound (USG)",
+      "ECG & Cardiology",
+      "OPD Consultations"
+    ],
+    "landmark": "Beside Children's Park, near Ranaghat Junction",
+    "description": "Diagnostic and pathology centre in Ranaghat offering blood tests, radiology imaging (X-ray and ultrasound), cardiology diagnostics (ECG), and OPD consultations near Ranaghat Junction.",
+    "shortSummary": "Pathology, radiology & cardiology diagnostics at 5 P.C. Street, Ranaghat.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_suraksha-diagnostic-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000001",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "ranaghat",
+      "locality": "Choto Bazar, Ward No. 8",
+      "landmark": "Beside Children's Park, near Ranaghat Junction",
+      "postalCode": "741201",
+      "fullAddress": "5, P.C. Street, Ward No. 8, Choto Bazar (Beside Children's Park), Ranaghat, Nadia, West Bengal 741201",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_suraksha-diagnostic-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000001",
+      "websiteUrl": "https://www.surakshanet.com",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Suraksha%20Diagnostic%20-%20Ranaghat%205%2C%20P.C.%20Street%2C%20Ward%20No.%208%2C%20Choto%20Bazar%20(Beside%20Children's%20Park)%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_suraksha-diagnostic-ranaghat_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000001",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Suraksha%20Diagnostic%20-%20Ranaghat%205%2C%20P.C.%20Street%2C%20Ward%20No.%208%2C%20Choto%20Bazar%20(Beside%20Children's%20Park)%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_suraksha-diagnostic-ranaghat_web",
+        "businessId": "b1000001-2027-4000-8000-000000000001",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://www.surakshanet.com",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_suraksha-diagnostic-ranaghat",
+        "platform": "Official Website (surakshanet.com)",
+        "url": "https://www.surakshanet.com",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000002",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-000012",
+    "slug": "agilus-diagnostics-ranaghat",
+    "name": "Agilus Diagnostics - Subhash Avenue, Ranaghat",
+    "legalName": "Agilus Diagnostics Limited",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Diagnostic Centre & Pathology Lab",
+    "services": [
+      "Blood Tests & Pathology",
+      "Thyroid & Diabetes Panels",
+      "LFT & KFT Tests",
+      "Preventive Health Packages"
+    ],
+    "landmark": "Near Usha X-Ray",
+    "description": "Diagnostic pathology collection centre on Subhash Avenue in Ranaghat providing routine blood tests, thyroid and diabetes profiles, and preventive health checkup packages.",
+    "shortSummary": "Pathology testing & health checkup packages on Subhash Avenue, Ranaghat.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_agilus-diagnostics-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000002",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "ranaghat",
+      "locality": "Subhash Avenue",
+      "landmark": "Near Usha X-Ray",
+      "postalCode": "741201",
+      "fullAddress": "27, Subhash Avenue, Near Usha X-Ray, Ranaghat, Nadia, West Bengal 741201",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_agilus-diagnostics-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000002",
+      "websiteUrl": "https://agilusdiagnostics.com",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Subhash%20Avenue%2C%20Ranaghat%2027%2C%20Subhash%20Avenue%2C%20Near%20Usha%20X-Ray%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_agilus-diagnostics-ranaghat_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000002",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Subhash%20Avenue%2C%20Ranaghat%2027%2C%20Subhash%20Avenue%2C%20Near%20Usha%20X-Ray%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_agilus-diagnostics-ranaghat_web",
+        "businessId": "b1000001-2027-4000-8000-000000000002",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://agilusdiagnostics.com",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_agilus-diagnostics-ranaghat",
+        "platform": "Official Website (agilusdiagnostics.com)",
+        "url": "https://agilusdiagnostics.com",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000003",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-000013",
+    "slug": "dr-lal-pathlabs-anulia-ranaghat",
+    "name": "Dr. Lal PathLabs - Anulia, Ranaghat",
+    "legalName": "Dr. Lal PathLabs Limited",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Diagnostic Centre & Pathology Lab",
+    "services": [
+      "Clinical Pathology",
+      "Blood & Urine Tests",
+      "Swasthfit Health Packages",
+      "Sample Collection"
+    ],
+    "landmark": "Near Ranaghat Hospital Gate",
+    "description": "Dr. Lal PathLabs Patient Service Centre near Ranaghat Hospital Gate in Anulia providing clinical pathology panels, preventive Swasthfit packages, and routine sample collection.",
+    "shortSummary": "Patient Service Centre near Ranaghat Hospital Gate, Anulia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_dr-lal-pathlabs-anulia-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000003",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "ranaghat",
+      "locality": "Anulia",
+      "landmark": "Near Ranaghat Hospital Gate",
+      "postalCode": "741255",
+      "fullAddress": "Shop No. 17, Anulia, Jagpur Road, Near Ranaghat Hospital Gate, Ranaghat, Nadia, West Bengal 741255",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_dr-lal-pathlabs-anulia-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000003",
+      "websiteUrl": "https://www.lalpathlabs.com",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20Lal%20PathLabs%20-%20Anulia%2C%20Ranaghat%20Shop%20No.%2017%2C%20Anulia%2C%20Jagpur%20Road%2C%20Near%20Ranaghat%20Hospital%20Gate%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741255"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_dr-lal-pathlabs-anulia-ranaghat_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000003",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20Lal%20PathLabs%20-%20Anulia%2C%20Ranaghat%20Shop%20No.%2017%2C%20Anulia%2C%20Jagpur%20Road%2C%20Near%20Ranaghat%20Hospital%20Gate%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741255",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_dr-lal-pathlabs-anulia-ranaghat_web",
+        "businessId": "b1000001-2027-4000-8000-000000000003",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://www.lalpathlabs.com",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_dr-lal-pathlabs-anulia-ranaghat",
+        "platform": "Official Website (lalpathlabs.com)",
+        "url": "https://www.lalpathlabs.com",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000004",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-000014",
+    "slug": "manorama-hospitex-ranaghat",
+    "name": "Manorama Hospitex (Manorama Ultrascan)",
+    "legalName": "Manorama Hospitex Pvt. Ltd.",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Hospital & Diagnostic Imaging",
+    "services": [
+      "Ultrasound & Diagnostic Imaging",
+      "Pathology Services",
+      "Multi-Specialty Care",
+      "Hospital-Grade Scans"
+    ],
+    "landmark": "Along NH-12 Beharampur Road",
+    "description": "Multi-specialty hospital and diagnostic facility on Beharampur Road (NH-12) in Ranaghat, grown out of Manorama Ultrascan, offering diagnostic imaging and pathology support.",
+    "shortSummary": "Multi-specialty hospital & diagnostic imaging on NH-12, Ranaghat.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_manorama-hospitex-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000004",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "ranaghat",
+      "locality": "Beharampur Road (NH-12)",
+      "landmark": "Along NH-12 Beharampur Road",
+      "postalCode": "741201",
+      "fullAddress": "172A, Beharampur Road (NH-12), P.O. & P.S. Ranaghat, Nadia, West Bengal 741201",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_manorama-hospitex-ranaghat",
+      "businessId": "b1000001-2027-4000-8000-000000000004",
+      "websiteUrl": "https://manoramahospitex.org",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Manorama%20Hospitex%20(Manorama%20Ultrascan)%20172A%2C%20Beharampur%20Road%20(NH-12)%2C%20P.O.%20%26%20P.S.%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_manorama-hospitex-ranaghat_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000004",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Manorama%20Hospitex%20(Manorama%20Ultrascan)%20172A%2C%20Beharampur%20Road%20(NH-12)%2C%20P.O.%20%26%20P.S.%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_manorama-hospitex-ranaghat_web",
+        "businessId": "b1000001-2027-4000-8000-000000000004",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://manoramahospitex.org",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_manorama-hospitex-ranaghat",
+        "platform": "Official Website (manoramahospitex.org)",
+        "url": "https://manoramahospitex.org",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000005",
+    "confluxBusinessId": "CFX-IN-WB-UD-000001",
+    "slug": "hotel-gitanjali-raiganj",
+    "name": "Hotel Gitanjali",
+    "legalName": "Hotel Gitanjali",
+    "businessType": "HOSPITALITY",
+    "categoryId": "tourism-hospitality",
+    "categoryName": "Hotel & Restaurant",
+    "services": [
+      "Guest Rooms",
+      "Family Stays",
+      "Business Traveler Lodging",
+      "In-House Dining"
+    ],
+    "landmark": "Behind Public Bus Stand, Bhagat Singh Market",
+    "description": "Central Raiganj hotel behind the Public Bus Stand on Netaji Subhash Road in Ukilpara, serving families, business visitors, and transit travelers.",
+    "shortSummary": "Central hotel behind Public Bus Stand on N.S. Road, Raiganj.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_hotel-gitanjali-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000005",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "uttar-dinajpur",
+      "city": "raiganj",
+      "locality": "Ukilpara / Millan Para",
+      "landmark": "Behind Public Bus Stand, Bhagat Singh Market",
+      "postalCode": "733134",
+      "fullAddress": "Millan Para, Netaji Subhash Road, Behind Public Bus Stand, Bhagat Singh Market, Ukilpara, Raiganj, Uttar Dinajpur, West Bengal 733134",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_hotel-gitanjali-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000005",
+      "websiteUrl": "https://hotelgitanjali.in",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Gitanjali%20Millan%20Para%2C%20Netaji%20Subhash%20Road%2C%20Behind%20Public%20Bus%20Stand%2C%20Bhagat%20Singh%20Market%2C%20Ukilpara%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_hotel-gitanjali-raiganj_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000005",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Gitanjali%20Millan%20Para%2C%20Netaji%20Subhash%20Road%2C%20Behind%20Public%20Bus%20Stand%2C%20Bhagat%20Singh%20Market%2C%20Ukilpara%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_hotel-gitanjali-raiganj_web",
+        "businessId": "b1000001-2027-4000-8000-000000000005",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://hotelgitanjali.in",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_hotel-gitanjali-raiganj",
+        "platform": "Official Website (hotelgitanjali.in)",
+        "url": "https://hotelgitanjali.in",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000006",
+    "confluxBusinessId": "CFX-IN-WB-UD-000002",
+    "slug": "hotel-klb-grand-raiganj",
+    "name": "Hotel KLB Grand",
+    "legalName": "Hotel KLB Grand",
+    "businessType": "HOSPITALITY",
+    "categoryId": "tourism-hospitality",
+    "categoryName": "Hotel & Hospitality",
+    "services": [
+      "Modern Hotel Rooms",
+      "Family & Corporate Stays",
+      "Central Town Access"
+    ],
+    "landmark": "4th Floor, Above Pantaloons",
+    "description": "Modern hotel located on the 4th floor of PRM Marketcity on Netaji Subhas Road in Raiganj, situated above Pantaloons for convenient shopping and town access.",
+    "shortSummary": "Hotel at PRM Marketcity, Netaji Subhas Road, Raiganj.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_hotel-klb-grand-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000006",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "uttar-dinajpur",
+      "city": "raiganj",
+      "locality": "PRM Marketcity, N.S. Road",
+      "landmark": "4th Floor, Above Pantaloons",
+      "postalCode": "733134",
+      "fullAddress": "4th Floor, PRM Marketcity, Netaji Subhas Road (Above Pantaloons), Raiganj, Uttar Dinajpur, West Bengal 733134",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_hotel-klb-grand-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000006",
+      "websiteUrl": "https://hotelklbgrand.com",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20KLB%20Grand%204th%20Floor%2C%20PRM%20Marketcity%2C%20Netaji%20Subhas%20Road%20(Above%20Pantaloons)%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_hotel-klb-grand-raiganj_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000006",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20KLB%20Grand%204th%20Floor%2C%20PRM%20Marketcity%2C%20Netaji%20Subhas%20Road%20(Above%20Pantaloons)%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_hotel-klb-grand-raiganj_web",
+        "businessId": "b1000001-2027-4000-8000-000000000006",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://hotelklbgrand.com",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_hotel-klb-grand-raiganj",
+        "platform": "Official Website (hotelklbgrand.com)",
+        "url": "https://hotelklbgrand.com",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000007",
+    "confluxBusinessId": "CFX-IN-WB-UD-000003",
+    "slug": "hotel-bengal-kutir-raiganj",
+    "name": "Hotel Bengal Kutir",
+    "legalName": "Hotel Bengal Kutir",
+    "businessType": "HOSPITALITY",
+    "categoryId": "tourism-hospitality",
+    "categoryName": "Hotel & Lodging",
+    "services": [
+      "Budget & Mid-Range Rooms",
+      "Family Stays",
+      "Short Transit Lodging"
+    ],
+    "landmark": "Hospital Road",
+    "description": "Accommodation property on Hospital Road in Ukilpara, Raiganj offering clean lodging with direct access to central town facilities and local markets.",
+    "shortSummary": "Lodging on Hospital Road, Ukilpara, Raiganj.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_hotel-bengal-kutir-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000007",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "uttar-dinajpur",
+      "city": "raiganj",
+      "locality": "Ukilpara",
+      "landmark": "Hospital Road",
+      "postalCode": "733134",
+      "fullAddress": "Hospital Road, Ukilpara, Raiganj, Uttar Dinajpur, West Bengal 733134",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_hotel-bengal-kutir-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000007",
+      "websiteUrl": "https://bengalkutir.com",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Bengal%20Kutir%20Hospital%20Road%2C%20Ukilpara%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_hotel-bengal-kutir-raiganj_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000007",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Bengal%20Kutir%20Hospital%20Road%2C%20Ukilpara%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_hotel-bengal-kutir-raiganj_web",
+        "businessId": "b1000001-2027-4000-8000-000000000007",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://bengalkutir.com",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_hotel-bengal-kutir-raiganj",
+        "platform": "Official Website (bengalkutir.com)",
+        "url": "https://bengalkutir.com",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000008",
+    "confluxBusinessId": "CFX-IN-WB-UD-000004",
+    "slug": "mamatas-inn-raiganj",
+    "name": "Mamatas Inn",
+    "legalName": "Hotel Mamata's / Mamatas Inn",
+    "businessType": "HOSPITALITY",
+    "categoryId": "tourism-hospitality",
+    "categoryName": "Hotel & Lodging",
+    "services": [
+      "Guest Rooms",
+      "Business Stays",
+      "Transit Accommodation"
+    ],
+    "landmark": "Above Raymonds Showroom",
+    "description": "Town hotel on Netaji Subhas Road in Sudarshanpur, Raiganj situated above Raymonds Showroom, serving travelers and local visitors.",
+    "shortSummary": "Hotel on Netaji Subhas Road, Sudarshanpur, Raiganj.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_mamatas-inn-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000008",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "uttar-dinajpur",
+      "city": "raiganj",
+      "locality": "Sudarshanpur, Ward No. 2",
+      "landmark": "Above Raymonds Showroom",
+      "postalCode": "733134",
+      "fullAddress": "Netaji Subhas Road, Ward No. 2 (Above Raymonds Showroom), Sudarshanpur, Raiganj, Uttar Dinajpur, West Bengal 733134",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_mamatas-inn-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000008",
+      "websiteUrl": "https://hotelmamatas.com",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mamatas%20Inn%20Netaji%20Subhas%20Road%2C%20Ward%20No.%202%20(Above%20Raymonds%20Showroom)%2C%20Sudarshanpur%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_mamatas-inn-raiganj_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000008",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Mamatas%20Inn%20Netaji%20Subhas%20Road%2C%20Ward%20No.%202%20(Above%20Raymonds%20Showroom)%2C%20Sudarshanpur%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_mamatas-inn-raiganj_web",
+        "businessId": "b1000001-2027-4000-8000-000000000008",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://hotelmamatas.com",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_mamatas-inn-raiganj",
+        "platform": "Official Website (hotelmamatas.com)",
+        "url": "https://hotelmamatas.com",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000009",
+    "confluxBusinessId": "CFX-IN-WB-UD-000005",
+    "slug": "hotel-galaxy-inn-raiganj",
+    "name": "Hotel Galaxy Inn",
+    "legalName": "Hotel Galaxy Inn",
+    "businessType": "HOSPITALITY",
+    "categoryId": "tourism-hospitality",
+    "categoryName": "Hotel & Lodging",
+    "services": [
+      "Transit Rooms",
+      "Business Lodging",
+      "Station-Side Access"
+    ],
+    "landmark": "Beside Raiganj Railway Station",
+    "description": "Functional hotel located beside Raiganj Railway Station on Thana Road in Ukilpara, convenient for early-morning and late-night train arrivals.",
+    "shortSummary": "Station-side hotel on Thana Road, Ukilpara, Raiganj.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_hotel-galaxy-inn-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000009",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "uttar-dinajpur",
+      "city": "raiganj",
+      "locality": "Ukilpara, Ward No. 14",
+      "landmark": "Beside Raiganj Railway Station",
+      "postalCode": "733134",
+      "fullAddress": "Holding No. 839/134A, Thana Road, Ukilpara, Ward No. 14, Near Raiganj Railway Station, Raiganj, Uttar Dinajpur, West Bengal 733134",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_hotel-galaxy-inn-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000009",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Galaxy%20Inn%20Holding%20No.%20839%2F134A%2C%20Thana%20Road%2C%20Ukilpara%2C%20Ward%20No.%2014%2C%20Near%20Raiganj%20Railway%20Station%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_hotel-galaxy-inn-raiganj_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000009",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Galaxy%20Inn%20Holding%20No.%20839%2F134A%2C%20Thana%20Road%2C%20Ukilpara%2C%20Ward%20No.%2014%2C%20Near%20Raiganj%20Railway%20Station%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_hotel-galaxy-inn-raiganj",
+        "platform": "Public Travel Directory Listings",
+        "url": "https://www.google.com/maps/search/?api=1&query=Hotel%20Galaxy%20Inn%20Holding%20No.%20839%2F134A%2C%20Thana%20Road%2C%20Ukilpara%2C%20Ward%20No.%2014%2C%20Near%20Raiganj%20Railway%20Station%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000010",
+    "confluxBusinessId": "CFX-IN-WB-UD-000006",
+    "slug": "hotel-vinayak-raiganj",
+    "name": "Hotel Vinayak",
+    "legalName": "Hotel Vinayak",
+    "businessType": "HOSPITALITY",
+    "categoryId": "food-hospitality",
+    "categoryName": "Hotel & Family Restaurant",
+    "services": [
+      "Multi-Cuisine Dining",
+      "Bengali Thali",
+      "Family Meals",
+      "Guest Lodging"
+    ],
+    "landmark": "Opposite Public Bus Stand",
+    "description": "Hotel and family dining spot located on M.G. Road opposite the Public Bus Stand in Raiganj, frequented by visitors and local families.",
+    "shortSummary": "Hotel & dining opposite Public Bus Stand, M.G. Road, Raiganj.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_hotel-vinayak-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000010",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "uttar-dinajpur",
+      "city": "raiganj",
+      "locality": "M.G. Road / N.S. Road",
+      "landmark": "Opposite Public Bus Stand",
+      "postalCode": "733134",
+      "fullAddress": "M.G. Road, Opposite Public Bus Stand, Raiganj, Uttar Dinajpur, West Bengal 733134",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_hotel-vinayak-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000010",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Vinayak%20M.G.%20Road%2C%20Opposite%20Public%20Bus%20Stand%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_hotel-vinayak-raiganj_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000010",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Vinayak%20M.G.%20Road%2C%20Opposite%20Public%20Bus%20Stand%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_hotel-vinayak-raiganj",
+        "platform": "Public Travel Directory Listings",
+        "url": "https://www.google.com/maps/search/?api=1&query=Hotel%20Vinayak%20M.G.%20Road%2C%20Opposite%20Public%20Bus%20Stand%2C%20Raiganj%2C%20Uttar%20Dinajpur%2C%20West%20Bengal%20733134",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000011",
+    "confluxBusinessId": "CFX-IN-WB-UD-000007",
+    "slug": "biswas-hotel-restaurant-tungidighi-raiganj",
+    "name": "Biswas Hotel and Restaurant (NH-12)",
+    "legalName": "Biswas Hotel and Restaurant",
+    "businessType": "HOSPITALITY",
+    "categoryId": "food-hospitality",
+    "categoryName": "Highway Restaurant & Dining Stop",
+    "services": [
+      "Family Highway Dining",
+      "Traveler Refreshments",
+      "NH-12 Stopover",
+      "Parking"
+    ],
+    "landmark": "Tunibhita Bus Stand, NH-12",
+    "description": "Well-known NH-12 highway dining and refreshment stop at Tunibhita Bus Stand in Tungidighi near Raiganj, popular with long-distance travelers. Confirm overnight room availability directly before planning a stay.",
+    "shortSummary": "NH-12 highway dining stop at Tunibhita Bus Stand, Tungidighi.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_biswas-hotel-restaurant-tungidighi-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000011",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "uttar-dinajpur",
+      "city": "raiganj",
+      "locality": "Tungidighi",
+      "landmark": "Tunibhita Bus Stand, NH-12",
+      "fullAddress": "Tunibhita Bus Stand, NH-12, Tungidighi, Uttar Dinajpur, West Bengal",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_biswas-hotel-restaurant-tungidighi-raiganj",
+      "businessId": "b1000001-2027-4000-8000-000000000011",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Biswas%20Hotel%20and%20Restaurant%20(NH-12)%20Tunibhita%20Bus%20Stand%2C%20NH-12%2C%20Tungidighi%2C%20Uttar%20Dinajpur%2C%20West%20Bengal"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_biswas-hotel-restaurant-tungidighi-raiganj_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000011",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Biswas%20Hotel%20and%20Restaurant%20(NH-12)%20Tunibhita%20Bus%20Stand%2C%20NH-12%2C%20Tungidighi%2C%20Uttar%20Dinajpur%2C%20West%20Bengal",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_biswas-hotel-restaurant-tungidighi-raiganj",
+        "platform": "Public Highway & Local Directory Records",
+        "url": "https://www.google.com/maps/search/?api=1&query=Biswas%20Hotel%20and%20Restaurant%20(NH-12)%20Tunibhita%20Bus%20Stand%2C%20NH-12%2C%20Tungidighi%2C%20Uttar%20Dinajpur%2C%20West%20Bengal",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000012",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-000015",
+    "slug": "smile-care-implant-dental-care-krishnanagar",
+    "name": "Smile Care Implant Dental Care",
+    "legalName": "Smile Care Implant Dental Care",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Dental Clinic & Implant Centre",
+    "services": [
+      "Dental Implants",
+      "3D CBCT Imaging",
+      "Laser Dentistry",
+      "General Dental Care"
+    ],
+    "landmark": "Near Krishnanagar RTO Office / Sentrum Mall",
+    "description": "Dental clinic near the Krishnanagar RTO Office / Sentrum Mall area offering dental implants, 3D CBCT imaging, and laser dentistry.",
+    "shortSummary": "Dental implants & laser dentistry near Sentrum Mall, Krishnanagar.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_smile-care-implant-dental-care-krishnanagar",
+      "businessId": "b1000001-2027-4000-8000-000000000012",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "RTO Office / Sentrum Mall Area",
+      "landmark": "Near Krishnanagar RTO Office / Sentrum Mall",
+      "fullAddress": "Near Krishnanagar RTO Office / Sentrum Mall, Krishnanagar, Nadia, West Bengal",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_smile-care-implant-dental-care-krishnanagar",
+      "businessId": "b1000001-2027-4000-8000-000000000012",
+      "websiteUrl": "https://smilecareimplantdentalcare.in",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Smile%20Care%20Implant%20Dental%20Care%20Near%20Krishnanagar%20RTO%20Office%20%2F%20Sentrum%20Mall%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_smile-care-implant-dental-care-krishnanagar_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000012",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Smile%20Care%20Implant%20Dental%20Care%20Near%20Krishnanagar%20RTO%20Office%20%2F%20Sentrum%20Mall%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_smile-care-implant-dental-care-krishnanagar_web",
+        "businessId": "b1000001-2027-4000-8000-000000000012",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://smilecareimplantdentalcare.in",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_smile-care-implant-dental-care-krishnanagar",
+        "platform": "Official Website (smilecareimplantdentalcare.in)",
+        "url": "https://smilecareimplantdentalcare.in",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000013",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-000016",
+    "slug": "maa-dental-care-lab-krishnanagar",
+    "name": "Maa Dental Care and Lab",
+    "legalName": "Maa Dental Care and Lab",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Dental Clinic & Lab",
+    "services": [
+      "Family Dental Care",
+      "Restorative Dentistry",
+      "Orthodontics",
+      "In-House Dental Lab"
+    ],
+    "landmark": "Hemanta Sarker Complex, Krishnanagar Bus Stand",
+    "description": "Family dental practice and lab at Hemanta Sarker Complex near Krishnanagar Bus Stand offering general, restorative, and orthodontic dental treatments.",
+    "shortSummary": "Family dental clinic & lab at Radhanagar, Krishnanagar.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_maa-dental-care-lab-krishnanagar",
+      "businessId": "b1000001-2027-4000-8000-000000000013",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "Radhanagar",
+      "landmark": "Hemanta Sarker Complex, Krishnanagar Bus Stand",
+      "postalCode": "741103",
+      "fullAddress": "Hemanta Sarker Complex, Dr. Sachin Sen Road, Radhanagar, Krishnanagar, Nadia, West Bengal 741103",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_maa-dental-care-lab-krishnanagar",
+      "businessId": "b1000001-2027-4000-8000-000000000013",
+      "websiteUrl": "https://maadentalcareandlab.in",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Maa%20Dental%20Care%20and%20Lab%20Hemanta%20Sarker%20Complex%2C%20Dr.%20Sachin%20Sen%20Road%2C%20Radhanagar%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741103"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_maa-dental-care-lab-krishnanagar_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000013",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Maa%20Dental%20Care%20and%20Lab%20Hemanta%20Sarker%20Complex%2C%20Dr.%20Sachin%20Sen%20Road%2C%20Radhanagar%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741103",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_maa-dental-care-lab-krishnanagar_web",
+        "businessId": "b1000001-2027-4000-8000-000000000013",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://maadentalcareandlab.in",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_maa-dental-care-lab-krishnanagar",
+        "platform": "Official Website (maadentalcareandlab.in)",
+        "url": "https://maadentalcareandlab.in",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
+  },
+  {
+    "id": "b1000001-2027-4000-8000-000000000014",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-000017",
+    "slug": "dr-chakraborty-dental-clinic-krishnanagar",
+    "name": "Dr. Chakraborty's Dental Clinic",
+    "legalName": "Dr. Chakraborty's Dental Clinic",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Dental Clinic",
+    "services": [
+      "Root Canal Treatment (RCT)",
+      "Orthodontics",
+      "Laser Dentistry",
+      "General Dental Surgery"
+    ],
+    "landmark": "Ganguly Bagan",
+    "description": "Dental clinic in Ganguly Bagan / Chunaripara Lane, Krishnanagar led by Dr. Utpal Chakraborty providing root canal treatments, orthodontics, and laser dentistry.",
+    "shortSummary": "Root canal, orthodontics & dental care in Ganguly Bagan, Krishnanagar.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Public directory listing compiled from publicly available official information. Not yet claimed or verified by the business owner. Confirm hours, services, and phone numbers directly before visiting.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_dr-chakraborty-dental-clinic-krishnanagar",
+      "businessId": "b1000001-2027-4000-8000-000000000014",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "Ganguly Bagan / Chunaripara Lane",
+      "landmark": "Ganguly Bagan",
+      "postalCode": "741101",
+      "fullAddress": "Ganguly Bagan, Chunaripara Lane, Krishnanagar, Nadia, West Bengal 741101",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_dr-chakraborty-dental-clinic-krishnanagar",
+      "businessId": "b1000001-2027-4000-8000-000000000014",
+      "websiteUrl": "https://drchakrabortydentalclinic.com",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20Chakraborty's%20Dental%20Clinic%20Ganguly%20Bagan%2C%20Chunaripara%20Lane%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_dr-chakraborty-dental-clinic-krishnanagar_dir",
+        "businessId": "b1000001-2027-4000-8000-000000000014",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20Chakraborty's%20Dental%20Clinic%20Ganguly%20Bagan%2C%20Chunaripara%20Lane%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_dr-chakraborty-dental-clinic-krishnanagar_web",
+        "businessId": "b1000001-2027-4000-8000-000000000014",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://drchakrabortydentalclinic.com",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_dr-chakraborty-dental-clinic-krishnanagar",
+        "platform": "Official Website (drchakrabortydentalclinic.com)",
+        "url": "https://drchakrabortydentalclinic.com",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Unclaimed public listing — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-24T14:45:00.000Z",
+    "updatedAt": "2026-12-24T14:45:00.000Z"
   }
 ]

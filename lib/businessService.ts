@@ -16,6 +16,9 @@ import { generateConfluxBusinessId, slugifyBusinessName } from './businessId.ts'
 import { verificationService } from './verify/verificationService.ts';
 import { enrichmentService } from './enrichmentService.ts';
 import { emailService } from './emailService.ts';
+import staticBusinessesJson from '../public/data/businesses.json';
+
+const STATIC_PUBLIC_BUSINESSES: ConfluxBusiness[] = (staticBusinessesJson as unknown as ConfluxBusiness[]) || [];
 
 // Test/Development Memory Cache
 let memoryStore: ConfluxBusiness[] = [];
@@ -366,11 +369,18 @@ export class BusinessService {
       }
     }
 
-    // Merge in-memory published records that are not already in list
-    const existingIds = new Set(list.map(b => b.id).concat(list.map(b => b.confluxBusinessId)));
+    // Merge in-memory published records & curated public directory baseline (live Supabase always wins on conflict)
+    const existingIds = new Set(list.map(b => b.id).concat(list.map(b => b.slug?.toLowerCase() || '')).concat(list.map(b => b.confluxBusinessId)));
     memoryStore.filter(b => b.status === 'PUBLISHED').forEach(mb => {
-      if (!existingIds.has(mb.id) && !existingIds.has(mb.confluxBusinessId)) {
+      if (!existingIds.has(mb.id) && !existingIds.has(mb.slug?.toLowerCase() || '') && !existingIds.has(mb.confluxBusinessId)) {
         list.push(mb);
+        existingIds.add(mb.id);
+        if (mb.slug) existingIds.add(mb.slug.toLowerCase());
+      }
+    });
+    STATIC_PUBLIC_BUSINESSES.filter(b => b.status === 'PUBLISHED').forEach(sb => {
+      if (!existingIds.has(sb.id) && !existingIds.has(sb.slug?.toLowerCase() || '') && !existingIds.has(sb.confluxBusinessId)) {
+        list.push(applyAdminOverride(sb));
       }
     });
 
@@ -496,6 +506,10 @@ export class BusinessService {
       b.id === id || 
       (b.confluxBusinessId && b.confluxBusinessId.toLowerCase() === id.toLowerCase()) || 
       (b.slug && b.slug.toLowerCase() === id.toLowerCase())
+    ) || STATIC_PUBLIC_BUSINESSES.find(b =>
+      b.id === id ||
+      (b.confluxBusinessId && b.confluxBusinessId.toLowerCase() === id.toLowerCase()) ||
+      (b.slug && b.slug.toLowerCase() === id.toLowerCase())
     );
     return match ? applyAdminOverride(match) : null;
   }
@@ -519,7 +533,9 @@ export class BusinessService {
         console.warn('[BusinessService.getBusinessBySlug] Database query warning:', err?.message || err);
       }
     }
-    const match = memoryStore.find(b => b.slug.toLowerCase() === slug.toLowerCase());
+    const match =
+      memoryStore.find(b => b.slug.toLowerCase() === slug.toLowerCase()) ||
+      STATIC_PUBLIC_BUSINESSES.find(b => b.slug.toLowerCase() === slug.toLowerCase());
     return match ? applyAdminOverride(match) : null;
   }
 
