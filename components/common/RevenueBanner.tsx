@@ -13,7 +13,8 @@ interface RevenueBannerProps {
   adSlotId?: string;
 }
 
-const ADSENSE_CLIENT = 'ca-pub-4617106768436329';
+const ADSENSE_CLIENT = 'ca-pub-1692976316797198';
+const DEFAULT_AD_SLOT = '4776879919';
 
 export const RevenueBanner: React.FC<RevenueBannerProps> = ({
   context = 'article',
@@ -24,7 +25,7 @@ export const RevenueBanner: React.FC<RevenueBannerProps> = ({
     typeof import.meta !== 'undefined' && (import.meta as any).env
       ? (import.meta as any).env.VITE_ADSENSE_SLOT_ID || ''
       : '';
-  const resolvedSlotId = (adSlotId || envSlotId || '').trim();
+  const resolvedSlotId = (adSlotId || envSlotId || DEFAULT_AD_SLOT).trim();
   const isValidSlot = /^\d+$/.test(resolvedSlotId);
 
   useEffect(() => {

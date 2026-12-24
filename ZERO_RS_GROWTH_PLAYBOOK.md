@@ -5,7 +5,7 @@ Built specifically to run at **₹0 fixed cost** using free tiers already in you
 - **Database & Auth:** Supabase Free
 - **Daily/Weekly Automation:** GitHub Actions Free (`revenue-automation.yml` + `seo-autofresh.yml`)
 - **Payments:** Cashfree PG (₹0 setup/monthly; percentage fee only after you earn)
-- **Ad Revenue:** Google AdSense (`ca-pub-4617106768436329` + newly added `public/ads.txt`)
+- **Ad Revenue:** Google AdSense (`ca-pub-1692976316797198`, slot `4776879919` + `public/ads.txt`)
 - **Email Recovery & Renewals:** Resend Free (3,000 emails/month)
 
 ## The Automated Loop (Zero Daily Work)
