@@ -218,7 +218,7 @@ writePage(
   blogListHtml
 );
 
-// ── 2. PRE-RENDER ALL 62 ARTICLES (/blog/:slug) ───────────────
+// ── 2. PRE-RENDER ALL ARTICLES (/blog/:slug) ─────────────────
 let articleCount = 0;
 
 articles.forEach(article => {
@@ -3404,7 +3404,7 @@ publishedBusinesses.forEach(biz => {
 const businessCount = businessSnapshotCount;
 
 console.log(`[Prerender] Successfully generated:
-  - 1 /blog index catalog (62 articles)
+  - 1 /blog index catalog (${articles.length} articles)
   - ${articleCount} individual /blog/:slug articles
   - ${serviceCount} service pages (including aliases)
   - 2 statewide hub pages (/locations and /locations/west-bengal)

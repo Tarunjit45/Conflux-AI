@@ -670,6 +670,11 @@ const ArticleDetail: React.FC = () => {
                             </section>
                         )}
 
+                        {/* Mobile & Desktop Peak-Intent Conversion + AdSense Slot (right after FAQs) */}
+                        <div className="my-10">
+                            <RevenueBanner context="article" />
+                        </div>
+
                         {/* Remote-First Transparency Notice */}
                         <div className="my-10 p-6 rounded-2xl bg-blue-50/60 border border-blue-100 flex items-start gap-4">
                             <ShieldCheck className="text-blue-600 shrink-0 mt-1" size={24} />
@@ -737,7 +742,7 @@ const ArticleDetail: React.FC = () => {
                                         to="/blog" 
                                         className="text-xs font-black text-blue-600 hover:text-blue-800 uppercase tracking-widest flex items-center gap-1"
                                     >
-                                        All 39+ Articles <ChevronRight size={14} />
+                                        All {STATIC_ARTICLES.length} Guides <ChevronRight size={14} />
                                     </Link>
                                 </div>
 
@@ -749,8 +754,8 @@ const ArticleDetail: React.FC = () => {
                                             className="group flex flex-col p-6 rounded-3xl bg-slate-50 border border-slate-200 hover:border-blue-500 hover:bg-white hover:shadow-xl hover:shadow-blue-500/10 transition-all"
                                         >
                                             <div className="flex items-center gap-2 mb-3">
-                                                <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[9px] font-black uppercase tracking-widest">
-                                                    {item.language === 'bn' ? '🇧🇩 বাংলা' : '🇬🇧 EN'}
+                                                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">
+                                                    {item.language === 'bn' ? 'বাংলা' : 'English'}
                                                 </span>
                                                 <span className="text-[10px] font-bold text-slate-400 ml-auto">
                                                     {new Date(item.publishedAt || Date.now()).toLocaleDateString()}
@@ -774,27 +779,44 @@ const ArticleDetail: React.FC = () => {
                             </section>
                         )}
 
-                        {/* CTA Section */}
-                        <section className="mt-12 p-8 md:p-12 rounded-[3rem] bg-gradient-to-br from-blue-600 to-indigo-900 text-white relative overflow-hidden shadow-2xl shadow-blue-500/30">
-                            <div className="relative z-10">
-                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-black tracking-widest uppercase mb-6">
-                                    <Zap size={14} className="text-yellow-400" /> Remote AI Solutions
+                        {/* CTA Section — Local Business Owner Conversion */}
+                        <section className="mt-12 p-7 sm:p-10 rounded-3xl bg-gradient-to-b from-slate-950 via-[#0b132b] to-slate-950 text-white relative overflow-hidden border border-slate-800 shadow-[0_20px_50px_rgba(15,23,42,0.18)]">
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-600/15 blur-3xl"
+                            />
+                            <div className="relative z-10 space-y-5">
+                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-emerald-300">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                                    Free Directory &amp; Featured Placement
                                 </span>
-                                <h3 className="text-3xl md:text-4xl font-black tracking-tight mb-6">
-                                    Ready to Grow Your Business? <br />
-                                    <span className="text-blue-200">Talk to Conflux AI Today.</span>
+                                <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight">
+                                    Want your business listed at the top of this guide?
                                 </h3>
-                                <p className="text-blue-100 font-medium text-base md:text-lg mb-8 max-w-xl leading-relaxed">
-                                    We transform complex workflows into streamlined competitive advantages using custom AI agents, WhatsApp Business bots, and sub-second web platforms.
+                                <p className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                                    Add your verified address, phone, and WhatsApp link at ₹0 — or ask about pinned featured placement and the ✓ Conflux Verified review badge (₹499/yr).
                                 </p>
-                                <div className="flex flex-col sm:flex-row gap-4">
-                                    <a 
-                                        href="/#contact" 
-                                        onClick={handleContactClick}
-                                        className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-blue-900 rounded-2xl font-black uppercase tracking-widest text-sm hover:scale-[1.02] transition-all shadow-xl"
+                                <div className="flex flex-wrap gap-3 pt-1">
+                                    <Link
+                                        to="/list-business"
+                                        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-blue-50 text-slate-950 rounded-full font-semibold text-xs sm:text-sm transition-colors shadow-sm"
                                     >
-                                        Request Digital Consultation
-                                        <ExternalLink size={16} />
+                                        List / Claim Free
+                                        <ChevronRight size={15} />
+                                    </Link>
+                                    <Link
+                                        to="/pricing"
+                                        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/15 text-white border border-white/20 rounded-full font-semibold text-xs sm:text-sm transition-colors"
+                                    >
+                                        See Featured Plans
+                                        <ExternalLink size={14} />
+                                    </Link>
+                                    <a
+                                        href="/#contact"
+                                        onClick={handleContactClick}
+                                        className="inline-flex items-center justify-center gap-2 px-5 py-3 text-slate-300 hover:text-white rounded-full font-medium text-xs sm:text-sm transition-colors"
+                                    >
+                                        Contact Team &rarr;
                                     </a>
                                 </div>
                             </div>
@@ -900,27 +922,23 @@ const ArticleDetail: React.FC = () => {
                                 </div>
                             )}
 
-                            {/* Connected Conflux Services */}
-                            <RevenueBanner context="article" />
-                            <div className="p-6 rounded-3xl bg-slate-900 text-white space-y-4">
-                                <h4 className="font-black uppercase tracking-widest text-xs text-blue-400 flex items-center gap-1.5">
-                                    <Zap size={14} /> Relevant Digital Solutions
+                            {/* Quick Local Owner Card (Desktop Sidebar) */}
+                            <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+                                <h4 className="font-bold text-slate-950 text-sm tracking-[-0.01em] flex items-center gap-2">
+                                    <Building2 size={16} className="text-blue-700" /> Own a local business?
                                 </h4>
-                                <p className="text-xs text-slate-300">
-                                    Work remotely with Conflux AI to digitize your local business workflows.
+                                <p className="text-xs text-slate-600 leading-relaxed">
+                                    Get discovered free on Conflux AI with direct Call &amp; WhatsApp links, or run a quick visibility check.
                                 </p>
                                 <div className="space-y-2">
-                                    <Link to="/services/whatsapp-automation" className="block p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition-colors">
-                                        • WhatsApp Business Automation →
+                                    <Link to="/list-business" className="block w-full text-center py-2.5 px-4 rounded-full bg-slate-950 hover:bg-blue-700 text-white text-xs font-semibold transition-colors">
+                                        List / Claim Free
                                     </Link>
-                                    <Link to="/services/website-development" className="block p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition-colors">
-                                        • High-Performance Web Platforms →
+                                    <Link to="/business/audit" className="block w-full text-center py-2.5 px-4 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold transition-colors">
+                                        Free Visibility Audit
                                     </Link>
-                                    <Link to="/services/seo-geo" className="block p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition-colors">
-                                        • SEO &amp; GEO Search Optimization →
-                                    </Link>
-                                    <Link to="/services/ai-automation" className="block p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition-colors">
-                                        • Enterprise AI Automation →
+                                    <Link to="/pricing" className="block w-full text-center py-1.5 text-[11px] font-medium text-blue-700 hover:underline">
+                                        View Featured &amp; Verified Plans &rarr;
                                     </Link>
                                 </div>
                             </div>
