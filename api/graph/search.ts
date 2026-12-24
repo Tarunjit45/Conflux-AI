@@ -1,5 +1,5 @@
 // Conflux Platform — Machine / AI Agent Graph Discovery API (Vercel Node ESM Safe)
-// Queries public.businesses directly via Supabase (zero transitive browser/.ts imports).
+// Queries public.businesses directly without fragile PostgREST FK joins.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
@@ -32,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const { data: rows, error } = await supabase
       .from('businesses')
       .select(
-        'id, conflux_business_id, slug, name, legal_name, category_id, category_name, services, landmark, description, short_summary, status, verification_status, verification_level, confidence_score, primary_registrar, evidence_summary, last_verified_at, storefront_photo_url, business_locations(district, city, locality, full_address, postal_code, latitude, longitude), business_contacts(phone, whatsapp, website_url, booking_url)'
+        'id, conflux_business_id, slug, name, legal_name, category_id, category_name, services, landmark, description, short_summary, status, verification_status, verification_level, confidence_score, primary_registrar, evidence_summary, last_verified_at, storefront_photo_url, verification_breakdown'
       )
       .eq('status', 'PUBLISHED')
       .limit(200);
@@ -43,8 +43,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     let list = (rows || []).map((row: any) => {
-      const loc = Array.isArray(row.business_locations) ? row.business_locations[0] : row.business_locations || {};
-      const cnt = Array.isArray(row.business_contacts) ? row.business_contacts[0] : row.business_contacts || {};
+      const vb = row.verification_breakdown && typeof row.verification_breakdown === 'object' ? row.verification_breakdown : {};
+      const loc = vb.location || {};
+      const cnt = vb.contact || {};
       return {
         conflux_business_id: row.conflux_business_id || row.id,
         slug: row.slug,
@@ -58,20 +59,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         services: Array.isArray(row.services) ? row.services : [],
         landmark: row.landmark || null,
         location: {
-          district: loc.district || '',
-          city: loc.city || '',
-          locality: loc.locality || '',
-          address: loc.full_address || '',
+          district: loc.district || vb.district || '',
+          city: loc.city || vb.city || '',
+          locality: loc.locality || vb.locality || '',
+          address: loc.fullAddress || vb.fullAddress || '',
           coordinates: {
             latitude: loc.latitude || null,
             longitude: loc.longitude || null
           }
         },
         contact: {
-          phone: cnt.phone || null,
-          whatsapp: cnt.whatsapp || null,
-          website: cnt.website_url || null,
-          booking_url: cnt.booking_url || null
+          phone: cnt.phone || vb.phone || null,
+          whatsapp: cnt.whatsapp || vb.whatsapp || null,
+          website: cnt.websiteUrl || vb.websiteUrl || null,
+          booking_url: cnt.bookingUrl || vb.bookingUrl || null
         },
         verification: {
           status: row.verification_status || 'UNVERIFIED',
@@ -80,6 +81,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           evidence_summary: row.evidence_summary || '',
           last_verified_at: row.last_verified_at || null
         },
+        storefront_photo_url: row.storefront_photo_url || null,
         canonical_profile_url: `https://confluxai.in/business/${row.slug}`
       };
     });
