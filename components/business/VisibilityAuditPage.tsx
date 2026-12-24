@@ -35,7 +35,7 @@ export const VisibilityAuditPage: React.FC = () => {
             </span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            See instantly how your business performs across Google Maps, local SEO, statutory trust signals, and AI search engines like ChatGPT &amp; Gemini.
+            An honest baseline readiness checklist covering Google Maps, local SEO, trust signals, and AI search — scored strictly from your inputs, with zero fake rankings.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500">

@@ -38,20 +38,17 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
     e.preventDefault();
     if (!businessName || !location) return;
 
-    setIsAuditing(true);
-    setTimeout(() => {
-      const generatedReport = runVisibilityAudit({
-        businessName,
-        location,
-        websiteUrl: websiteUrl || undefined,
-        category: category || undefined
-      });
-      setReport(generatedReport);
-      setIsAuditing(false);
-      if (onAuditComplete) {
-        onAuditComplete(generatedReport);
-      }
-    }, 700);
+    const generatedReport = runVisibilityAudit({
+      businessName,
+      location,
+      websiteUrl: websiteUrl || undefined,
+      category: category || undefined
+    });
+    setReport(generatedReport);
+    setIsAuditing(false);
+    if (onAuditComplete) {
+      onAuditComplete(generatedReport);
+    }
   };
 
   const getStatusBadge = (status: AuditCheckItem['status']) => {
@@ -86,16 +83,17 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
   return (
     <div className="w-full font-inter">
       {/* Form Card */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
+      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_12px_36px_rgba(15,23,42,0.06)] p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold uppercase tracking-wider">
-            <Sparkles size={13} className="text-blue-600" /> Local Visibility &amp; AI Readiness Audit
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-medium">
+            <Sparkles size={13} className="text-blue-700" />
+            <span>Baseline Readiness Checklist &bull; Free &amp; Instant</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black font-orbitron text-slate-900 tracking-tight">
-            Check My Business Visibility
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950">
+            Check your visibility readiness
           </h2>
           <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-            Evaluate your technical SEO, local search signals, business identity consistency, AI-search readiness, and contact pathways based on measurable criteria.
+            A transparent self-assessment based strictly on the details you enter below — no live website crawling, fake rankings, or invented traffic numbers.
           </p>
         </div>
 
@@ -180,32 +178,23 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
             <button
               type="submit"
               disabled={isAuditing}
-              className="w-full py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm tracking-wide shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 rounded-full bg-slate-950 hover:bg-blue-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
             >
-              {isAuditing ? (
-                <>
-                  <RefreshCw className="animate-spin" size={18} />
-                  Evaluating Signals &amp; Technical Footprint...
-                </>
-              ) : (
-                <>
-                  <Search size={18} />
-                  Run Free Visibility &amp; Trust Audit
-                </>
-              )}
+              <Search size={16} />
+              <span>Generate Readiness Checklist</span>
             </button>
           </div>
         </form>
 
-        <div className="flex flex-wrap items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 gap-2">
+        <div className="flex flex-wrap items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100 gap-2">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck size={14} className="text-emerald-600" /> Evidence-based evaluation
+            <ShieldCheck size={14} className="text-emerald-600" /> Based strictly on your inputs
           </span>
           <span className="flex items-center gap-1.5">
-            <Lock size={14} className="text-blue-600" /> Zero synthetic data &bull; 100% confidential
+            <Lock size={14} className="text-blue-700" /> Zero fake rankings or traffic
           </span>
           <span className="flex items-center gap-1.5">
-            <Bot size={14} className="text-purple-600" /> Google &amp; AI-search ready
+            <Bot size={14} className="text-slate-600" /> Manual live review available on request
           </span>
         </div>
       </div>
@@ -219,19 +208,28 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
             className="mt-8 bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 sm:p-10 space-y-8"
           >
             {/* Header Score Card */}
-            <div className="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white space-y-6">
+            <div className="bg-gradient-to-b from-slate-950 via-[#0b132b] to-slate-950 rounded-3xl p-6 sm:p-8 text-white space-y-6 border border-slate-800">
+              <div className="p-3 rounded-xl bg-white/10 border border-white/15 text-[11px] text-slate-200 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span>
+                  <strong className="text-white">Baseline Readiness Checklist:</strong> Scored strictly from the details you entered (no live site crawl or fake rankings).
+                </span>
+                <Link to="/contact" className="text-blue-300 hover:text-white font-semibold underline underline-offset-2 shrink-0">
+                  Request manual live review &rarr;
+                </Link>
+              </div>
+
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-mono font-bold text-blue-400 uppercase tracking-widest">
-                    Audit Report #{report.id}
+                  <span className="text-[11px] font-mono font-semibold text-blue-300 uppercase tracking-wider">
+                    Checklist #{report.id}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-black font-orbitron tracking-tight text-white">
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-white">
                     {report.businessName}
                   </h3>
-                  <div className="flex items-center gap-2 text-xs text-slate-300">
-                    <MapPin size={13} className="text-blue-400" /> {report.location}
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                    <span className="inline-flex items-center gap-1"><MapPin size={13} className="text-blue-400" /> {report.location}</span>
                     {report.websiteUrl && (
-                      <span className="flex items-center gap-1 text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-slate-400">
                         &bull; <Globe size={13} /> {report.websiteUrl}
                       </span>
                     )}
@@ -239,12 +237,12 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
                 </div>
 
                 {/* Score Gauge */}
-                <div className="flex items-center gap-4 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 sm:px-6 shrink-0">
+                <div className="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 sm:px-6 shrink-0">
                   <div className="text-right">
-                    <div className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">Overall Score</div>
-                    <div className="text-xs font-bold text-blue-400 font-orbitron">{report.statusGrade.replace(/_/g, ' ')}</div>
+                    <div className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">Baseline Score</div>
+                    <div className="text-xs font-semibold text-blue-300">{report.statusGrade.replace(/_/g, ' ')}</div>
                   </div>
-                  <div className={`text-4xl font-black font-orbitron ${
+                  <div className={`text-4xl font-bold tracking-tight tabular-nums ${
                     report.overallScore >= 75 ? 'text-emerald-400' : report.overallScore >= 50 ? 'text-amber-400' : 'text-rose-400'
                   }`}>
                     {report.overallScore}<span className="text-lg text-slate-500 font-normal">/100</span>
@@ -253,26 +251,26 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
               </div>
 
               {/* 5 Pillar Category Scores */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-4 border-t border-slate-800">
-                <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">Technical SEO</div>
-                  <div className="text-lg font-bold font-orbitron text-white">{report.categoryScores.technicalSeo}%</div>
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-4 border-t border-white/10">
+                <div className="bg-white/5 p-3 rounded-xl border border-white/10 space-y-1">
+                  <div className="text-[10px] font-medium uppercase text-slate-400">Technical SEO</div>
+                  <div className="text-lg font-bold tracking-tight tabular-nums text-white">{report.categoryScores.technicalSeo}%</div>
                 </div>
-                <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">Local Signals</div>
-                  <div className="text-lg font-bold font-orbitron text-white">{report.categoryScores.localSignals}%</div>
+                <div className="bg-white/5 p-3 rounded-xl border border-white/10 space-y-1">
+                  <div className="text-[10px] font-medium uppercase text-slate-400">Local Signals</div>
+                  <div className="text-lg font-bold tracking-tight tabular-nums text-white">{report.categoryScores.localSignals}%</div>
                 </div>
-                <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">Identity Evidence</div>
-                  <div className="text-lg font-bold font-orbitron text-white">{report.categoryScores.identityConsistency}%</div>
+                <div className="bg-white/5 p-3 rounded-xl border border-white/10 space-y-1">
+                  <div className="text-[10px] font-medium uppercase text-slate-400">Identity Evidence</div>
+                  <div className="text-lg font-bold tracking-tight tabular-nums text-white">{report.categoryScores.identityConsistency}%</div>
                 </div>
-                <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">AI Readiness</div>
-                  <div className="text-lg font-bold font-orbitron text-white">{report.categoryScores.aiReadiness}%</div>
+                <div className="bg-white/5 p-3 rounded-xl border border-white/10 space-y-1">
+                  <div className="text-[10px] font-medium uppercase text-slate-400">AI Readiness</div>
+                  <div className="text-lg font-bold tracking-tight tabular-nums text-white">{report.categoryScores.aiReadiness}%</div>
                 </div>
-                <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-1 col-span-2 sm:col-span-1">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">Conversion Paths</div>
-                  <div className="text-lg font-bold font-orbitron text-white">{report.categoryScores.conversionPaths}%</div>
+                <div className="bg-white/5 p-3 rounded-xl border border-white/10 space-y-1 col-span-2 sm:col-span-1">
+                  <div className="text-[10px] font-medium uppercase text-slate-400">Conversion Paths</div>
+                  <div className="text-lg font-bold tracking-tight tabular-nums text-white">{report.categoryScores.conversionPaths}%</div>
                 </div>
               </div>
             </div>
@@ -308,7 +306,7 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Problems Found */}
                   <div className="p-6 rounded-2xl bg-rose-50/60 border border-rose-100 space-y-3">
-                    <div className="flex items-center gap-2 text-rose-950 font-bold font-orbitron text-sm">
+                    <div className="flex items-center gap-2 text-rose-950 font-bold tracking-[-0.01em] text-sm">
                       <XCircle size={16} className="text-rose-600" /> Problems Identified
                     </div>
                     <ul className="space-y-2">
@@ -323,7 +321,7 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
 
                   {/* Recommended Fixes */}
                   <div className="p-6 rounded-2xl bg-emerald-50/60 border border-emerald-100 space-y-3">
-                    <div className="flex items-center gap-2 text-emerald-950 font-bold font-orbitron text-sm">
+                    <div className="flex items-center gap-2 text-emerald-950 font-bold tracking-[-0.01em] text-sm">
                       <CheckCircle2 size={16} className="text-emerald-600" /> Recommended Action Items
                     </div>
                     <ul className="space-y-2">
@@ -389,8 +387,8 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* What Conflux Implements */}
                   <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                    <div className="text-sm font-bold font-orbitron text-slate-900 flex items-center gap-2">
-                      <Compass size={16} className="text-blue-600" /> What Conflux Will Implement
+                    <div className="text-sm font-bold tracking-[-0.01em] text-slate-900 flex items-center gap-2">
+                      <Compass size={16} className="text-blue-700" /> What Conflux Will Implement
                     </div>
                     <ul className="space-y-2.5">
                       {report.whatConfluxWillImplement.map((item, i) => (
@@ -404,7 +402,7 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
 
                   {/* What Will Be Measured */}
                   <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                    <div className="text-sm font-bold font-orbitron text-slate-900 flex items-center gap-2">
+                    <div className="text-sm font-bold tracking-[-0.01em] text-slate-900 flex items-center gap-2">
                       <BarChart3 size={16} className="text-emerald-600" /> What Will Be Measured
                     </div>
                     <ul className="space-y-2.5">
@@ -436,35 +434,35 @@ export const VisibilityAuditTool: React.FC<VisibilityAuditToolProps> = ({
             )}
 
             {/* Next Steps CTA — Free → ₹499 Verified → ₹1,499/mo Growth */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-950 via-[#0b132b] to-slate-950 text-white flex flex-col lg:flex-row items-center justify-between gap-6 border border-slate-800 shadow-[0_16px_40px_rgba(15,23,42,0.18)]">
               <div className="space-y-1 text-center lg:text-left">
-                <h4 className="text-lg sm:text-xl font-bold font-orbitron">
-                  Turn this audit into daily customer leads
+                <h4 className="text-lg sm:text-xl font-bold tracking-[-0.02em]">
+                  Turn this checklist into real local visibility
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-300">
-                  List free at ₹0, earn the official ✓ Conflux Verified seal (₹499/yr), or unlock instant WhatsApp lead forwarding (₹1,499/mo).
+                  List free at ₹0, apply for ✓ Conflux Verified (₹499/yr), or ask for a manual website &amp; Google Maps review.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
                 <Link
-                  to="/pricing#verification-hero"
-                  className="px-5 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-lg flex items-center gap-2 cursor-pointer"
+                  to="/list-business"
+                  className="px-5 py-3 rounded-full bg-white text-slate-950 hover:bg-blue-50 font-semibold text-xs transition-colors inline-flex items-center gap-1.5"
                 >
-                  <span>Get Verified • ₹499</span>
+                  <span>List Free</span>
                   <ArrowRight size={14} />
                 </Link>
                 <Link
-                  to="/pricing"
-                  className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
+                  to="/pricing#verification-hero"
+                  className="px-5 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-colors inline-flex items-center gap-1.5"
                 >
-                  <span>Growth Plans</span>
+                  <span>Get Verified &bull; ₹499</span>
                 </Link>
                 <Link
-                  to="/list-business"
-                  className="px-4 py-3.5 rounded-xl bg-white text-slate-950 hover:bg-slate-100 font-bold text-xs font-mono uppercase tracking-wider transition-all"
+                  to="/contact"
+                  className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-xs transition-colors"
                 >
-                  List Free
+                  Manual Review
                 </Link>
               </div>
             </div>
