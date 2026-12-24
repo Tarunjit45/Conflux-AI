@@ -1,396 +1,347 @@
-// Conflux Platform — Local Trust & Discovery Platform Homepage
+// Conflux AI — Premium, Focused Editorial Homepage
+// Clear visual hierarchy: Hero -> Featured 2027 Guides -> 3-Step Trust Flow -> Pricing Spotlight -> District Coverage -> Final CTA.
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Hero } from './components/Hero.tsx';
 import {
-  ShieldCheck, ArrowRight, CheckCircle2,
-  Building2, Phone, MessageSquare, MapPin, Store, Compass,
-  Clock, Lock, AlertCircle
+  ShieldCheck,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  MapPin,
+  BarChart3,
+  Zap,
+  FileCheck2
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { businessService } from './lib/businessService';
-import type { ConfluxBusiness } from './types/business';
+
+const FEATURED_GUIDES = [
+  {
+    district: 'Raiganj',
+    category: 'Restaurants',
+    dot: 'bg-amber-500',
+    title: '10 Best Restaurants in Raiganj (2027)',
+    desc: 'Mohanbati, Siliguri More & Station Road — family dining, Bengali thali, pure veg & budget tips.',
+    to: '/blog/best-restaurants-in-raiganj-food-price-location-guide'
+  },
+  {
+    district: 'Ranaghat',
+    category: 'Diagnostics',
+    dot: 'bg-emerald-500',
+    title: 'Best Diagnostic Centres in Ranaghat (2027)',
+    desc: 'Suraksha, Agilus, Dr. Lal PathLabs, Lupin, Monorama Ultrascan & home blood collection.',
+    to: '/blog/best-diagnostic-centres-pathology-labs-ranaghat-2027'
+  },
+  {
+    district: 'Raiganj',
+    category: 'Hotels & Stays',
+    dot: 'bg-blue-500',
+    title: 'Best Hotels & Lodges in Raiganj (2027)',
+    desc: 'Hotel Gitanjali, KLB Grand, Mamatas Inn, Tourist Lodge & NH-12 highway dining stop.',
+    to: '/blog/best-hotels-lodges-raiganj-2027'
+  },
+  {
+    district: 'Krishnanagar',
+    category: 'Dental Care',
+    dot: 'bg-cyan-500',
+    title: 'Best Dental Clinics in Krishnanagar (2027)',
+    desc: 'Implants, root canal treatment (RCT), braces, gum surgery & family dental clinics.',
+    to: '/blog/best-dental-clinics-krishnanagar-2027'
+  },
+  {
+    district: 'Kalyani',
+    category: 'Coaching',
+    dot: 'bg-indigo-500',
+    title: 'Best Coaching Centres in Kalyani (2027)',
+    desc: 'Top NEET, JEE, WBJEE & WBCS institutes across Ghoshpara, Station & Diagonal Road.',
+    to: '/blog/best-coaching-centres-kalyani-2027'
+  },
+  {
+    district: 'Shantipur & Phulia',
+    category: 'Handloom Sarees',
+    dot: 'bg-rose-500',
+    title: 'Best Saree Shops in Shantipur & Phulia (2027)',
+    desc: 'Authentic Tant & Jamdani showrooms, weaver lanes & smart wholesale buying tips.',
+    to: '/blog/best-saree-shops-handloom-shantipur-phulia-2027'
+  }
+];
 
 const POPULAR_DISTRICTS = [
-  { name: 'Nadia', slug: 'nadia', count: 'Ranaghat, Krishnanagar, Kalyani' },
-  { name: 'Kolkata', slug: 'kolkata', count: 'Central, Salt Lake, South' },
-  { name: 'North 24 Parganas', slug: 'north-24-parganas', count: 'Barasat, Barrackpore, Habra' },
-  { name: 'South 24 Parganas', slug: 'south-24-parganas', count: 'Baruipur, Sonarpur, Diamond Harbour' },
-  { name: 'Hooghly', slug: 'hooghly', count: 'Chinsurah, Serampore, Chandannagar' },
-  { name: 'Howrah', slug: 'howrah', count: 'Howrah City, Bally, Uluberia' },
+  { name: 'Nadia', slug: 'nadia', towns: 'Ranaghat · Krishnanagar · Kalyani' },
+  { name: 'Kolkata', slug: 'kolkata', towns: 'Central · Salt Lake · South' },
+  { name: 'Uttar Dinajpur', slug: 'uttar-dinajpur', towns: 'Raiganj · Islampur · Kaliaganj' },
+  { name: 'North 24 Parganas', slug: 'north-24-parganas', towns: 'Barasat · Barrackpore · Habra' },
+  { name: 'Hooghly', slug: 'hooghly', towns: 'Chinsurah · Serampore · Chandannagar' },
+  { name: 'Howrah', slug: 'howrah', towns: 'Howrah City · Bally · Uluberia' }
+];
+
+const HOW_IT_WORKS = [
+  {
+    step: '01',
+    icon: BarChart3,
+    title: 'Run a Free 30-Second Audit',
+    desc: 'Check what customers see on Google Maps, organic search, and AI answers — zero signup needed.'
+  },
+  {
+    step: '02',
+    icon: FileCheck2,
+    title: 'Verify Real Credentials',
+    desc: 'Optional independent review against GSTIN, Trade License, Udyam, or MCA records for lasting trust.'
+  },
+  {
+    step: '03',
+    icon: Zap,
+    title: 'Get Direct Customer Leads',
+    desc: 'Turn local searchers into direct WhatsApp messages and phone calls — zero middleman commissions.'
+  }
 ];
 
 const LandingPage: React.FC = () => {
-  const [featuredBusinesses, setFeaturedBusinesses] = useState<ConfluxBusiness[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    let isMounted = true;
-    businessService.searchBusinesses({ verifiedOnly: true })
-      .then(results => {
-        if (isMounted) {
-          if (Array.isArray(results)) {
-            setFeaturedBusinesses(results.slice(0, 3).map(r => r?.business).filter(Boolean));
-          }
-          setIsLoading(false);
-        }
-      })
-      .catch(() => {
-        if (isMounted) setIsLoading(false);
-      });
-
-    return () => { isMounted = false; };
-  }, []);
-
   return (
-    <main className="relative z-10 w-full overflow-hidden bg-white font-inter text-slate-900">
-      {/* SECTION 1: Consumer Search-First Hero */}
-      <section id="home" className="relative bg-white">
-        <Hero />
-      </section>
+    <main className="relative z-10 w-full overflow-hidden bg-white font-inter text-slate-950">
+      {/* 1. Calm Editorial Hero */}
+      <Hero />
 
-      {/* SECTION 2: Verified Local Businesses Highlights */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      {/* 2. Featured 2027 Local Guides (Best Asset Front & Center) */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-slate-50/70 border-y border-slate-200/70">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider block">
-                Local Discoveries
+              <span className="text-xs font-semibold text-blue-700 uppercase tracking-[0.16em]">
+                2027 Local Guides
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-950 font-inter mt-1">
-                Verified Businesses in West Bengal
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+                Most Popular West Bengal Guides
               </h2>
-            </div>
-            <Link
-              to="/discover"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 self-start sm:self-auto"
-            >
-              <span>Explore full directory</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {isLoading ? (
-              <div className="col-span-full p-8 text-center bg-white rounded-2xl border border-slate-200">
-                <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-blue-700 border-r-transparent mb-2" />
-                <p className="text-xs text-slate-500 font-medium">Finding verified businesses...</p>
-              </div>
-            ) : featuredBusinesses.length > 0 ? (
-              featuredBusinesses.map((biz) => {
-                const isOpen = businessService.isBusinessOpenNow(biz.operatingHours);
-                return (
-                  <div
-                    key={biz.id}
-                    className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-300 transition-all flex flex-col justify-between space-y-4"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold border border-emerald-200">
-                          <ShieldCheck size={12} className="text-emerald-600" /> Conflux Verified
-                        </span>
-                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${isOpen ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
-                          {isOpen ? '● Open Now' : 'Closed'}
-                        </span>
-                      </div>
-
-                      <h3 className="text-base font-bold text-slate-900 leading-snug">
-                        <Link to={`/business/${biz.slug}`} className="hover:text-blue-700 transition-colors">
-                          {biz.name}
-                        </Link>
-                      </h3>
-
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                        <MapPin size={12} className="text-blue-600 shrink-0" />
-                        <span className="truncate">{biz.location.locality || biz.location.city}, {biz.location.district}</span>
-                      </div>
-
-                      <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                        {biz.shortSummary || biz.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                      {biz.contact.whatsapp && (
-                        <a
-                          href={`https://wa.me/${biz.contact.whatsapp.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(biz.name)},%20I%20found%20your%20business%20on%20Conflux%20AI.`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all min-h-[40px]"
-                        >
-                          <MessageSquare size={13} /> WhatsApp
-                        </a>
-                      )}
-                      {biz.contact.phone && (
-                        <a
-                          href={`tel:${biz.contact.phone}`}
-                          className="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors min-h-[40px]"
-                        >
-                          <Phone size={13} /> Call
-                        </a>
-                      )}
-                      <Link
-                        to={`/business/${biz.slug}`}
-                        className="p-2 rounded-xl text-slate-400 hover:text-blue-700 hover:bg-blue-50 transition-colors min-h-[40px] flex items-center justify-center"
-                        title="View profile"
-                      >
-                        <ArrowRight size={16} />
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              <div className="col-span-full p-8 text-center bg-white rounded-2xl border border-slate-200">
-                <Store size={28} className="mx-auto text-slate-400 mb-2" />
-                <p className="text-xs text-slate-600">Discover verified local businesses across West Bengal.</p>
-                <Link to="/discover" className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline">
-                  Browse full directory &rarr;
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION: Popular 2027 West Bengal Guides (Direct Internal Link Equity + High CTR) */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider block">
-                Popular 2027 Local Guides
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-950 font-inter mt-1">
-                67 Verified Town &amp; Business Guides Across West Bengal
-              </h2>
+              <p className="mt-1.5 text-sm text-slate-600 max-w-xl">
+                Clean, independent comparisons written for real people deciding where to eat, stay, study, or visit.
+              </p>
             </div>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-blue-700 transition-colors shrink-0"
             >
-              <span>Browse all 67 guides</span>
-              <ArrowRight size={14} />
+              <span>All 67 guides</span>
+              <ArrowRight size={15} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              {
-                tag: 'Uttar Dinajpur • Raiganj',
-                title: '10 Best Restaurants in Raiganj (2027)',
-                desc: 'Mohanbati, Siliguri More & Station Road — family dining, Bengali thali, pure veg & prices.',
-                to: '/blog/best-restaurants-in-raiganj-food-price-location-guide'
-              },
-              {
-                tag: 'Nadia • Ranaghat',
-                title: 'Best Diagnostic Centres in Ranaghat (2027)',
-                desc: 'Suraksha, Agilus, Dr. Lal PathLabs, Lupin, Monorama Ultrascan & home collection tips.',
-                to: '/blog/best-diagnostic-centres-pathology-labs-ranaghat-2027'
-              },
-              {
-                tag: 'Uttar Dinajpur • Raiganj',
-                title: 'Best Hotels & Lodges in Raiganj (2027)',
-                desc: 'Hotel Gitanjali, KLB Grand, Mamatas Inn, Tourist Lodge & NH-12 Biswas Hotel stop.',
-                to: '/blog/best-hotels-lodges-raiganj-2027'
-              },
-              {
-                tag: 'Nadia • Krishnanagar',
-                title: 'Best Dental Clinics in Krishnanagar (2027)',
-                desc: 'Implants, RCT, braces, gum care & family dental clinics across Krishnanagar.',
-                to: '/blog/best-dental-clinics-krishnanagar-2027'
-              },
-              {
-                tag: 'Nadia • Kalyani',
-                title: 'Best Coaching Centres in Kalyani (2027)',
-                desc: 'Top NEET, JEE, WBJEE & WBCS institutes across Ghoshpara, Station & Diagonal Road.',
-                to: '/blog/best-coaching-centres-kalyani-2027'
-              },
-              {
-                tag: 'Nadia • Shantipur & Phulia',
-                title: 'Best Saree Shops in Shantipur & Phulia (2027)',
-                desc: 'Authentic Tant & Jamdani showrooms, weaver lanes & wholesale buyer tips.',
-                to: '/blog/best-saree-shops-handloom-shantipur-phulia-2027'
-              }
-            ].map((g) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {FEATURED_GUIDES.map((g) => (
               <Link
                 key={g.to}
                 to={g.to}
-                className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all flex flex-col justify-between space-y-3 group"
+                className="group p-6 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
               >
-                <div className="space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md inline-block">
-                    {g.tag}
-                  </span>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                      <span className={`w-2 h-2 rounded-full ${g.dot}`} />
+                      {g.category}
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-400">{g.district}</span>
+                  </div>
+                  <h3 className="text-[17px] font-bold tracking-tight text-slate-950 group-hover:text-blue-700 transition-colors leading-snug">
                     {g.title}
                   </h3>
-                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  <p className="mt-2.5 text-[13px] text-slate-600 leading-relaxed line-clamp-2">
                     {g.desc}
                   </p>
                 </div>
-                <span className="text-xs font-bold text-blue-700 inline-flex items-center gap-1">
-                  Read 2027 guide &rarr;
-                </span>
+
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                  <span>Read guide</span>
+                  <ArrowUpRight
+                    size={15}
+                    className="text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: How Conflux Builds Trust */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-white border-b border-slate-100">
-        <div className="max-w-4xl mx-auto space-y-8 text-center">
-          <div className="space-y-2">
-            <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
-              Verification Standards
+      {/* 3. How It Works (3 Calm Steps) */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <span className="text-xs font-semibold text-blue-700 uppercase tracking-[0.16em]">
+              For Local Businesses
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 font-inter">
-              How Conflux Builds Trust
+            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+              Simple, honest visibility in 3 steps.
             </h2>
-            <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-              We separate verified facts from marketing claims so you can connect with local businesses in confidence.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-left pt-2">
-            <div className="p-6 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs font-mono">
-                01
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 font-inter">Official Registries</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Checked against primary government sources including MCA master data, GSTIN, MSME Udyam, and Trade Licenses.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs font-mono">
-                02
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 font-inter">Ground Truth</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Physical premises, contact points, and operating hours are verified with local checks and evidence before verification is granted.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs font-mono">
-                03
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 font-inter">Zero Sponsored Bias</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Businesses cannot buy higher search rank or purchase trust badges. Evidence and accuracy decide visibility.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {HOW_IT_WORKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.step} className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center shadow-sm">
+                      <Icon size={18} />
+                    </div>
+                    <span className="text-xs font-mono font-semibold text-slate-400">
+                      STEP {item.step}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold tracking-tight text-slate-950">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* SECTION: Dedicated Conflux Verified Section */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto rounded-3xl bg-slate-50/70 border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8 font-inter">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200/80">
-            <div className="space-y-2 max-w-xl">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                <ShieldCheck size={14} className="text-emerald-600" />
-                Evidence-Based Trust
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
-                Conflux Verified — Independent evidence review for businesses.
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Earn public customer trust through independent, manual corroboration of statutory records, physical premises, and active contact lines.
-              </p>
-            </div>
+      {/* 4. Dark Editorial Pricing & Trust Spotlight */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-slate-950 via-[#0b132b] to-slate-950 text-white relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-blue-600/20 blur-[120px] rounded-full"
+        />
 
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 text-center shrink-0 space-y-2 shadow-sm min-w-[200px]">
-              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Assessment Fee</div>
-              <div className="flex items-baseline justify-center gap-1">
-                <span className="text-3xl font-black text-slate-950">₹499</span>
-                <span className="text-xs font-semibold text-slate-500">/ first year</span>
+        <div className="relative max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-blue-200 text-xs font-semibold mb-4">
+              <ShieldCheck size={14} className="text-emerald-400" />
+              Transparent Pricing &bull; Zero Hidden Fees
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Start free. Upgrade only when you&rsquo;re ready.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-300">
+              Every local business can be listed free forever. Paid options stay strictly separate from search ranking fairness.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            {/* Tier 1: Free */}
+            <div className="p-7 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Directory Free
+                </div>
+                <div className="mt-3 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold tracking-tight">₹0</span>
+                  <span className="text-xs text-slate-400">forever</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-slate-300">
+                  {['Public indexed profile', 'Address & opening hours', 'Direct inquiry form'].map((f) => (
+                    <li key={f} className="flex items-center gap-2.5">
+                      <Check size={15} className="text-emerald-400 shrink-0" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <Link
-                to="/verify"
-                className="inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-md shadow-blue-700/20 transition-all cursor-pointer min-h-[42px]"
+                to="/list-business"
+                className="mt-8 w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-center text-sm font-semibold transition-colors"
               >
-                <span>Apply for Verification</span>
-                <ArrowRight size={14} />
+                List Business Free
+              </Link>
+            </div>
+
+            {/* Tier 2: Verified (Highlighted) */}
+            <div className="p-7 rounded-2xl bg-gradient-to-b from-blue-600/25 to-indigo-950/60 border border-blue-400/50 shadow-[0_20px_50px_rgba(37,99,235,0.22)] flex flex-col justify-between relative">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-200">
+                    Conflux Verified
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-bold uppercase">
+                    Popular
+                  </span>
+                </div>
+                <div className="mt-3 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold tracking-tight">₹499</span>
+                  <span className="text-xs text-blue-200">/ first year review</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-slate-100">
+                  {[
+                    'Manual GSTIN / Trade License audit',
+                    'Official ✓ Verified badge (1 year)',
+                    '14-day extra evidence window'
+                  ].map((f) => (
+                    <li key={f} className="flex items-center gap-2.5">
+                      <Check size={15} className="text-emerald-300 shrink-0" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                to="/pricing#verification-hero"
+                className="mt-8 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-center text-sm font-semibold text-white shadow-lg transition-colors"
+              >
+                Apply for Verification &rarr;
+              </Link>
+            </div>
+
+            {/* Tier 3: Growth */}
+            <div className="p-7 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Verified Growth
+                </div>
+                <div className="mt-3 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold tracking-tight">₹1,499</span>
+                  <span className="text-xs text-slate-400">/ month</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-slate-300">
+                  {[
+                    'Instant WhatsApp & email lead routing',
+                    '1-tap WhatsApp & Call CTAs',
+                    'Live activity & leads dashboard'
+                  ].map((f) => (
+                    <li key={f} className="flex items-center gap-2.5">
+                      <Check size={15} className="text-emerald-400 shrink-0" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                to="/pricing"
+                className="mt-8 w-full py-3 rounded-xl bg-white text-slate-950 hover:bg-slate-100 text-center text-sm font-semibold transition-colors"
+              >
+                See All Plans
               </Link>
             </div>
           </div>
 
-          {/* Transparent Explanations Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-700">
-            <div className="space-y-1.5 p-4 rounded-2xl bg-white border border-slate-200/80">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                What is checked
-              </div>
-              <p className="text-slate-600 leading-relaxed">
-                Statutory registration standing against official portals (GSTIN, MCA, MSME Udyam, municipal Trade License), physical premises address, and active telephone/WhatsApp reachability.
-              </p>
-            </div>
-
-            <div className="space-y-1.5 p-4 rounded-2xl bg-white border border-slate-200/80">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                What is required
-              </div>
-              <p className="text-slate-600 leading-relaxed">
-                Official statutory registration number or document (GSTIN, Trade License, FSSAI, or MCA CIN) plus visual storefront photo corroborating physical locality.
-              </p>
-            </div>
-
-            <div className="space-y-1.5 p-4 rounded-2xl bg-white border border-slate-200/80">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <Clock size={15} className="text-blue-600 shrink-0" />
-                Review turnaround time
-              </div>
-              <p className="text-slate-600 leading-relaxed">
-                1–3 business days. Every submission undergoes manual evaluation by our local audit team; if more evidence is needed, you have 14 days to provide details at no extra charge.
-              </p>
-            </div>
-
-            <div className="space-y-1.5 p-4 rounded-2xl bg-white border border-slate-200/80">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <Lock size={15} className="text-amber-600 shrink-0" />
-                Assessment fee, not guaranteed approval
-              </div>
-              <p className="text-slate-600 leading-relaxed">
-                Payment strictly covers the manual investigative assessment. Payment does NOT guarantee approval, and verification status NEVER buys search rankings or sponsored placement.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-2 text-[11px] text-slate-500 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>Conflux is an independent trust directory and is not an agency or government department.</span>
-            <Link to="/verify/methodology" className="font-bold text-blue-700 hover:underline">
-              Read Verification Methodology &rarr;
+          <p className="mt-8 text-center text-xs text-slate-400">
+            ₹499 is an independent review fee — payment does not guarantee approval or buy search ranking.{' '}
+            <Link to="/verify/methodology" className="text-blue-300 hover:underline font-medium">
+              Read methodology &rarr;
             </Link>
-          </div>
+          </p>
         </div>
       </section>
 
-      {/* SECTION 4: Explore Your Area */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      {/* 5. Explore West Bengal Districts */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-10 bg-white border-b border-slate-100">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
             <div>
-              <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider block">
-                Regional Coverage
+              <span className="text-xs font-semibold text-blue-700 uppercase tracking-[0.16em]">
+                Coverage
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-950 font-inter mt-1">
-                Explore Your Area
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+                Explore by District
               </h2>
             </div>
             <Link
               to="/locations"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-blue-700 transition-colors"
             >
-              <span>All locations</span>
-              <ArrowRight size={14} />
+              <span>All 23 districts</span>
+              <ArrowRight size={15} />
             </Link>
           </div>
 
@@ -399,50 +350,47 @@ const LandingPage: React.FC = () => {
               <Link
                 key={dist.slug}
                 to={`/locations/west-bengal/${dist.slug}`}
-                className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all group flex items-start justify-between"
+                className="group px-5 py-4 rounded-xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-sm transition-all flex items-center justify-between gap-3"
               >
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
                     {dist.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 line-clamp-1">
-                    {dist.count}
-                  </p>
+                  </div>
+                  <div className="text-xs text-slate-500 truncate mt-0.5">{dist.towns}</div>
                 </div>
-                <Compass size={18} className="text-slate-400 group-hover:text-blue-600 transition-colors shrink-0 mt-0.5" />
+                <MapPin
+                  size={16}
+                  className="text-slate-400 group-hover:text-blue-600 transition-colors shrink-0"
+                />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 5: For Business Owners */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-slate-900 text-white">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-          <div className="space-y-2 max-w-xl">
-            <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider block">
-              For Local Business Owners
-            </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-white font-inter">
-              Get your business discovered, trusted, and contacted.
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              List your business, verify your statutory credentials, and make it easy for local customers to reach you directly via WhatsApp and phone.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
+      {/* 6. Clean Final CTA */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-10 bg-slate-50/70">
+        <div className="max-w-4xl mx-auto text-center space-y-5">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950">
+            See how your business looks online — free.
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
+            Takes 30 seconds. No signup, no spam, no card required.
+          </p>
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              to="/list-business"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all text-center min-h-[44px] flex items-center justify-center shadow-md shadow-blue-900/30"
+              to="/business/audit"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-slate-950 hover:bg-blue-700 text-white text-sm font-semibold shadow-md transition-all min-h-[48px]"
             >
-              List Business Free
+              <BarChart3 size={16} />
+              <span>Run Free Business Audit</span>
+              <ArrowRight size={15} />
             </Link>
             <Link
-              to="/business"
-              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all text-center min-h-[44px] flex items-center justify-center"
+              to="/list-business"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-sm font-semibold transition-all min-h-[48px]"
             >
-              Learn More &rarr;
+              List Your Business Free
             </Link>
           </div>
         </div>

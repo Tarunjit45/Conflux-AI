@@ -1,159 +1,120 @@
-// Conflux Platform — Guided 2-Step Consumer Discovery Hero
+// Conflux AI — Calm, High-Contrast Editorial Hero
+// One unmistakable message + two clear paths + real verified proof metrics.
 
-import React, { useState } from 'react';
-import {
-  Search, ShieldCheck, ArrowRight, MapPin, CheckCircle2
-} from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
-
-const QUICK_CATEGORIES = [
-  { label: '🏥 Ranaghat Labs', path: '/blog/best-diagnostic-centres-pathology-labs-ranaghat-2027' },
-  { label: '🍽️ Raiganj Food', path: '/blog/best-restaurants-in-raiganj-food-price-location-guide' },
-  { label: '🏨 Raiganj Hotels', path: '/blog/best-hotels-lodges-raiganj-2027' },
-  { label: '🦷 Krishnanagar Dental', path: '/blog/best-dental-clinics-krishnanagar-2027' },
-  { label: '🎓 Kalyani Coaching', path: '/blog/best-coaching-centres-kalyani-2027' },
-  { label: '🧵 Shantipur Sarees', path: '/blog/best-saree-shops-handloom-shantipur-phulia-2027' }
-];
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, BarChart3, BookOpen, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Hero: React.FC = () => {
-  const [whatQuery, setWhatQuery] = useState('');
-  const [whereQuery, setWhereQuery] = useState('');
-  const navigate = useNavigate();
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    const what = whatQuery.trim();
-    const where = whereQuery.trim();
-
-    if (what) params.set('what', what);
-    if (where) params.set('where', where);
-
-    const queryString = params.toString();
-    navigate(queryString ? `/discover?${queryString}` : '/discover');
-  };
-
-  const handleCategoryClick = (categoryQuery: string) => {
-    const params = new URLSearchParams();
-    params.set('what', categoryQuery);
-    if (whereQuery.trim()) {
-      params.set('where', whereQuery.trim());
-    }
-    navigate(`/discover?${params.toString()}`);
-  };
-
   return (
-    <section className="relative bg-white text-slate-900 pt-24 sm:pt-28 pb-10 sm:pb-16 px-4 sm:px-6 lg:px-12 overflow-hidden font-inter border-b border-slate-100">
-      {/* Background Subtle Gradient */}
-      <div className="absolute top-0 right-0 w-full md:w-1/2 h-full bg-slate-50/50 -z-10" />
-      <div className="absolute top-12 right-10 w-72 h-72 bg-blue-50/40 rounded-full blur-3xl -z-10 pointer-events-none" />
+    <section className="relative bg-white text-slate-950 pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-10 overflow-hidden font-inter">
+      {/* Subtle architectural grid & soft ambient light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(29,78,216,0.09), transparent 70%), linear-gradient(to right, rgba(15,23,42,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 56px 56px, 56px 56px',
+          maskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)'
+        }}
+      />
 
-      <div className="max-w-4xl mx-auto w-full text-center space-y-6">
-        
-        {/* Trust Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-800 text-xs font-semibold tracking-wide">
-          <ShieldCheck className="w-4 h-4 text-blue-600" />
-          <span>Local Information &amp; Trust Network</span>
-        </div>
-
-        {/* Primary Headline & Supporting Copy */}
-        <div className="space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight max-w-3xl mx-auto font-inter">
-            Discover local businesses you can trust.
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Find local businesses, check the evidence, and connect directly with verified proprietors.
-          </p>
-        </div>
-
-        {/* ── GUIDED 2-STEP SEARCH BAR ── */}
-        <form 
-          onSubmit={handleSearch}
-          className="max-w-3xl mx-auto p-2 sm:p-2.5 rounded-2xl bg-white shadow-lg shadow-slate-200/80 border border-slate-200 text-slate-900 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+      <div className="max-w-4xl mx-auto text-center">
+        {/* Quiet Trust Eyebrow */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-medium mb-7 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
         >
-          {/* Step 1: What */}
-          <div className="relative flex items-center flex-1 pl-3 pr-2 py-1 bg-slate-50/70 sm:bg-transparent rounded-xl sm:rounded-none">
-            <Search className="text-blue-600 shrink-0 mr-2.5" size={18} />
-            <input
-              type="text"
-              value={whatQuery}
-              onChange={(e) => setWhatQuery(e.target.value)}
-              placeholder="What are you looking for?"
-              className="w-full bg-transparent text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none py-2"
-              autoComplete="off"
-            />
-          </div>
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span>2027 Edition &bull; West Bengal&rsquo;s Local Trust Network</span>
+        </motion.div>
 
-          <div className="hidden sm:block w-px h-8 bg-slate-200 my-auto" />
+        {/* Bold Editorial Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.05 }}
+          className="text-4xl sm:text-6xl font-extrabold tracking-[-0.035em] leading-[1.06] text-slate-950 max-w-3xl mx-auto"
+        >
+          Find trusted local businesses.{' '}
+          <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            Get found on Google &amp; AI.
+          </span>
+        </motion.h1>
 
-          {/* Step 2: Where */}
-          <div className="relative flex items-center flex-1 pl-3 pr-2 py-1 bg-slate-50/70 sm:bg-transparent rounded-xl sm:rounded-none">
-            <MapPin className="text-slate-400 shrink-0 mr-2.5" size={18} />
-            <input
-              type="text"
-              value={whereQuery}
-              onChange={(e) => setWhereQuery(e.target.value)}
-              placeholder="Where?"
-              className="w-full bg-transparent text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none py-2"
-              autoComplete="off"
-            />
-          </div>
+        {/* Single Clear Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.12 }}
+          className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal"
+        >
+          Researched 2027 guides across West Bengal&rsquo;s towns — plus a free 30-second audit to see how your business shows up on Google Maps, ChatGPT, and Gemini.
+        </motion.p>
 
-          {/* Submit Action: Search */}
-          <button
-            type="submit"
-            aria-label="Search local businesses"
-            className="px-7 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-sm shadow-md shadow-blue-700/20 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer min-h-[44px]"
+        {/* Exactly TWO Clear Primary Paths */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.18 }}
+          className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3"
+        >
+          <Link
+            to="/blog"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-slate-950 hover:bg-blue-700 text-white text-sm font-semibold shadow-[0_8px_24px_rgba(15,23,42,0.18)] hover:shadow-[0_10px_28px_rgba(29,78,216,0.28)] transition-all min-h-[48px]"
           >
-            <span>Search</span>
+            <BookOpen size={16} />
+            <span>Explore 2027 Guides</span>
             <ArrowRight size={15} />
-          </button>
-        </form>
+          </Link>
 
-        {/* Direct Links to Rich 2027 Guides (No Empty Search Pages) */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          {QUICK_CATEGORIES.map((cat) => (
-            <Link
-              key={cat.label}
-              to={cat.path}
-              className="px-3.5 py-1.5 rounded-full bg-slate-100/90 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 border border-slate-200/80 text-slate-700 text-xs font-medium transition-all cursor-pointer min-h-[36px] flex items-center"
-            >
-              {cat.label}
-            </Link>
-          ))}
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-2 text-xs font-medium text-slate-500">
-          <span className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-emerald-600" /> 67 West Bengal 2027 guides
-          </span>
-          <span className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-emerald-600" /> Direct WhatsApp &amp; Call
-          </span>
-          <span className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-emerald-600" /> Zero sponsored bias
-          </span>
-        </div>
-
-        {/* Business Owner Pathway / Primary CTR Actions */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-500">
           <Link
             to="/business/audit"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-black text-white font-bold transition-all shadow-sm"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-300/90 hover:border-slate-400 text-sm font-semibold shadow-sm transition-all min-h-[48px]"
           >
+            <BarChart3 size={16} className="text-blue-700" />
             <span>Free 30s Business Audit</span>
-            <ArrowRight size={13} />
           </Link>
-          <Link
-            to="/list-business"
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-blue-700 hover:text-blue-800 font-bold transition-all border border-slate-200/80"
-          >
-            <span>List Your Business — Free</span>
-            <ArrowRight size={13} />
-          </Link>
-        </div>
+        </motion.div>
 
+        {/* Real Proof Strip (No Fake Stats) */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.28 }}
+          className="mt-12 pt-8 border-t border-slate-100 max-w-2xl mx-auto grid grid-cols-3 gap-4 sm:gap-8"
+        >
+          <div>
+            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">67</div>
+            <div className="text-xs text-slate-500 mt-0.5 font-medium">Local 2027 Guides</div>
+          </div>
+          <div className="border-x border-slate-100">
+            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">23</div>
+            <div className="text-xs text-slate-500 mt-0.5 font-medium">WB Districts</div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">₹0</div>
+            <div className="text-xs text-slate-500 mt-0.5 font-medium">To List or Audit</div>
+          </div>
+        </motion.div>
+
+        {/* Subtle Reassurance */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500">
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 size={13} className="text-emerald-600" /> Independent editorial guides
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 size={13} className="text-emerald-600" /> Zero sponsored ranking bias
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 size={13} className="text-emerald-600" /> Direct WhatsApp &amp; phone links
+          </span>
+        </div>
       </div>
     </section>
   );
