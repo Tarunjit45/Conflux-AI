@@ -1196,32 +1196,43 @@ export const AdminBusinessDashboard: React.FC = () => {
       <div className="text-slate-900 pb-20 pt-5 sm:pt-8">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* Private Admin Header Bar */}
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 p-5 sm:p-7 rounded-2xl bg-slate-950 text-white border border-slate-800 shadow-xl shadow-slate-900/10">
-          <div>
-            <div className="flex items-center gap-2 text-[11px] font-bold text-cyan-300 uppercase tracking-[0.16em] mb-2 font-mono">
-              <Lock size={14} /> Private operations workspace
+        <div className="relative overflow-hidden flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 p-6 sm:p-8 rounded-3xl bg-white text-slate-950 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-70"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse 55% 80% at 95% 0%, rgba(29,78,216,0.07), transparent 70%), linear-gradient(to right, rgba(15,23,42,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.025) 1px, transparent 1px)",
+              backgroundSize: "100% 100%, 48px 48px, 48px 48px",
+            }}
+          />
+          <div className="relative">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/90 text-[11px] font-medium text-slate-600 mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>Private Operations Workspace</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold font-orbitron text-white tracking-tight">
-              Business operations
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-[-0.03em]">
+              Business Operations
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl">
-              Review intake, ownership, community signals, and canonical entities from one controlled workspace.
+            <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
+              Review intake, ownership claims, community signals, and verified entities from one calm workspace.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
             <Link
               to="/list-business"
               target="_blank"
-              className="inline-flex justify-center items-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm transition-all border border-white/10"
+              rel="noopener noreferrer"
+              className="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs border border-slate-300 transition-colors"
             >
-              <ExternalLink size={16} /> Open Public Submission Form
+              <ExternalLink size={14} /> Public Form
             </Link>
             <button
               onClick={handleOpenCreate}
-              className="inline-flex justify-center items-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-cyan-400/20 transition-all cursor-pointer"
+              className="inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition-colors cursor-pointer"
             >
-              <Plus size={16} /> Manual Add
+              <Plus size={15} /> Add Business
             </button>
           </div>
         </div>
@@ -1229,47 +1240,47 @@ export const AdminBusinessDashboard: React.FC = () => {
         {/* Operational overview */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Operational overview">
           {[
-            { label: "Total entities", value: businesses.length, detail: `${publishedBusinesses} published`, icon: Building2, tone: "text-blue-600 bg-blue-50" },
-            { label: "Verified entities", value: verifiedBusinesses, detail: `${businesses.length - verifiedBusinesses} need review`, icon: ShieldCheck, tone: "text-emerald-600 bg-emerald-50" },
-            { label: "Needs attention", value: attentionCount, detail: `${pendingApps.length} apps • ${pendingVerificationRequests.length} citizens`, icon: AlertCircle, tone: "text-amber-600 bg-amber-50" },
-            { label: "Contributions", value: contributions.length, detail: `${pendingContribs.length} awaiting moderation`, icon: MessageCircle, tone: "text-violet-600 bg-violet-50" },
+            { label: "Total entities", value: businesses.length, detail: `${publishedBusinesses} published`, icon: Building2, tone: "text-blue-700 bg-blue-50 border-blue-100" },
+            { label: "Verified entities", value: verifiedBusinesses, detail: `${businesses.length - verifiedBusinesses} need review`, icon: ShieldCheck, tone: "text-emerald-700 bg-emerald-50 border-emerald-100" },
+            { label: "Needs attention", value: attentionCount, detail: `${pendingApps.length} apps · ${pendingVerificationRequests.length} citizens`, icon: AlertCircle, tone: "text-amber-700 bg-amber-50 border-amber-100" },
+            { label: "Contributions", value: contributions.length, detail: `${pendingContribs.length} awaiting moderation`, icon: MessageCircle, tone: "text-indigo-700 bg-indigo-50 border-indigo-100" },
           ].map(({ label, value, detail, icon: Icon, tone }) => (
-            <div key={label} className="min-w-0 rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div key={label} className="min-w-0 rounded-2xl bg-white border border-slate-200/80 p-4 sm:p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
               <div className="flex items-start justify-between gap-2">
-                <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-bold text-slate-500">{label}</span>
-                <span className={`rounded-lg p-2 ${tone}`}><Icon size={16} /></span>
+                <span className="text-[11px] font-medium text-slate-500">{label}</span>
+                <span className={`rounded-xl p-2 border ${tone}`}><Icon size={15} /></span>
               </div>
-              <div className="mt-3 text-2xl sm:text-3xl font-bold font-orbitron text-slate-950">{isLoading ? "--" : value}</div>
+              <div className="mt-3 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-slate-950 tabular-nums">{isLoading ? "—" : value}</div>
               <div className="mt-1 text-[11px] sm:text-xs text-slate-500 truncate">{detail}</div>
             </div>
           ))}
         </section>
 
         {/* View Switcher Tabs */}
-        <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-slate-200/80 w-full overflow-x-auto overscroll-x-contain">
+        <div className="flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/70 w-full overflow-x-auto overscroll-x-contain">
           <button
             onClick={() => setActiveTab("ENTITIES")}
-              className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "ENTITIES"
-                ? "bg-white text-slate-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-slate-950 shadow-sm"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <Building2 size={15} /> Business Entities ({businesses.length})
+            <Building2 size={14} /> Entities ({businesses.length})
           </button>
 
           <button
             onClick={() => setActiveTab("VERIFICATION_QUEUE")}
-            className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "VERIFICATION_QUEUE"
                 ? "bg-white text-emerald-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <ShieldCheck size={15} className="text-emerald-600" />
+            <ShieldCheck size={14} className="text-emerald-600" />
             <span>Verification Queue</span>
             {pendingPaidVerifications.length > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
+              <span className="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold tabular-nums">
                 {pendingPaidVerifications.length}
               </span>
             )}
@@ -1277,71 +1288,70 @@ export const AdminBusinessDashboard: React.FC = () => {
 
           <button
             onClick={() => setActiveTab("APPLICATIONS")}
-              className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "APPLICATIONS"
                 ? "bg-white text-blue-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <FileText size={15} /> Applications ({pendingApps.length} Pending)
+            <FileText size={14} /> Applications ({pendingApps.length})
           </button>
 
           <button
             onClick={() => setActiveTab("CLAIMS")}
-              className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "CLAIMS"
                 ? "bg-white text-amber-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <UserCheck size={15} /> Owner Claims ({pendingClaims.length})
+            <UserCheck size={14} /> Owner Claims ({pendingClaims.length})
           </button>
 
           <button
             onClick={() => setActiveTab("CONTRIBUTIONS")}
-              className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "CONTRIBUTIONS"
-                ? "bg-white text-purple-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-slate-950 shadow-sm"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <MessageCircle size={15} /> User Contributions (
-            {pendingContribs.length} Pending)
+            <MessageCircle size={14} /> Contributions ({pendingContribs.length})
           </button>
 
           <button
             onClick={() => setActiveTab("RANAGHAT_HUB")}
-            className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "RANAGHAT_HUB"
                 ? "bg-white text-indigo-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <MapPin size={15} /> Ranaghat Hub ({pendingVerificationRequests.length + pendingRanaghatJobs.length} Pending)
+            <MapPin size={14} /> Ranaghat Hub ({pendingVerificationRequests.length + pendingRanaghatJobs.length})
           </button>
 
           <button
             onClick={() => setActiveTab("MEASUREMENT")}
-              className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "MEASUREMENT"
                 ? "bg-white text-blue-700 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <BarChart3 size={15} /> Telemetry &amp; Metrics
+            <BarChart3 size={14} /> Metrics
           </button>
 
           <button
             onClick={() => setActiveTab("EMAIL_LOGS")}
-            className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "EMAIL_LOGS"
                 ? "bg-white text-indigo-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            <Mail size={15} className="text-indigo-600" />
-            <span>Email Audit Logs</span>
-            <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold">
+            <Mail size={14} className="text-indigo-600" />
+            <span>Email Logs</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold tabular-nums">
               {emailLogs.length}
             </span>
           </button>
@@ -1363,18 +1373,18 @@ export const AdminBusinessDashboard: React.FC = () => {
         {activeTab === "ENTITIES" && (
           <div className="space-y-6">
             {/* Filters & Search Controls */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="relative">
                 <Search
                   className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-                  size={18}
+                  size={16}
                 />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by name, ID, city..."
-                  className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 font-medium"
                 />
               </div>
 
@@ -1382,7 +1392,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 <select
                   value={selectedDistrict}
                   onChange={(e) => setSelectedDistrict(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm font-medium focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 cursor-pointer"
                 >
                   <option value="all">
                     All Districts ({WEST_BENGAL_DISTRICTS.length})
@@ -1399,7 +1409,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm font-medium focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 cursor-pointer"
                 >
                   <option value="all">All Publishing Statuses</option>
                   <option value="PUBLISHED">Published Only</option>
@@ -1412,7 +1422,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 <select
                   value={selectedVerStatus}
                   onChange={(e) => setSelectedVerStatus(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm font-medium focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 cursor-pointer"
                 >
                   <option value="all">All Verification Statuses</option>
                   <option value="SUPPORTED">Verified (Supported)</option>
@@ -1425,16 +1435,16 @@ export const AdminBusinessDashboard: React.FC = () => {
             </div>
 
             {/* Business Graph Table */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
               <div className="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h2 className="text-lg font-bold font-orbitron text-slate-900">
+                <h2 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-slate-950">
                   Businesses in Graph ({filtered.length})
                 </h2>
                 <button
                   onClick={loadData}
-                  className="text-xs font-bold text-slate-500 hover:text-blue-600 flex items-center gap-1.5 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-colors cursor-pointer"
                 >
-                  <RefreshCw size={14} /> Refresh Graph
+                  <RefreshCw size={13} /> Refresh
                 </button>
               </div>
 
@@ -1633,7 +1643,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                       Launch Fee Model
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold font-orbitron text-slate-900 tracking-tight">
+                  <h3 className="text-xl font-bold tracking-[-0.02em] text-slate-900 tracking-tight">
                     Conflux Verified Review Queue ({verificationOrders.length})
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed max-w-3xl">
@@ -2075,7 +2085,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                 <div>
-                  <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                  <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                     Business Submission Intake Queue ({applications.length})
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2403,7 +2413,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                 <div>
-                  <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                  <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                     Pending Ownership Claims Review ({pendingClaims.length})
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2537,7 +2547,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             {contribSubTab === "LOCAL_KNOWLEDGE" && (
               <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                  <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                     Local Ground Truth Signals ({localKnowledgeContribs.length})
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2634,7 +2644,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             {contribSubTab === "DEMAND_REQUESTS" && (
               <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                  <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                     Business Demand Requests ("Can't Find This Business") ({businessRequests.length})
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2743,7 +2753,7 @@ export const AdminBusinessDashboard: React.FC = () => {
               <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                   <div>
-                    <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                    <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                       Community Reviews &amp; Knowledge Contributions (
                       {contributions.length})
                     </h3>
@@ -2894,7 +2904,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             {/* Individual Business Customer Value Inspector */}
             <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h3 className="text-sm font-bold font-orbitron text-slate-900 flex items-center gap-2">
+                <h3 className="text-sm font-bold tracking-[-0.02em] text-slate-900 flex items-center gap-2">
                   <BarChart3 size={16} className="text-blue-600" /> Individual Business Activity &amp; Leads Docket
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -2928,7 +2938,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                   <span>Onboarded</span>
                   <Building2 size={16} className="text-blue-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-bold font-orbitron text-slate-900">
+                <div className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900">
                   {measurementReport.businessesOnboarded.total}
                 </div>
                 <div className="text-[11px] text-slate-500 flex gap-1.5 flex-wrap">
@@ -2948,7 +2958,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                   <span>Verified</span>
                   <ShieldCheck size={16} className="text-emerald-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-bold font-orbitron text-slate-900">
+                <div className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900">
                   {measurementReport.verifiedBusinesses.totalVerified}
                 </div>
                 <div className="text-[11px] text-slate-500 flex gap-1.5 flex-wrap">
@@ -2968,7 +2978,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                   <span>Owner Claims</span>
                   <UserCheck size={16} className="text-amber-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-bold font-orbitron text-slate-900">
+                <div className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900">
                   {measurementReport.claims?.total || 0}
                 </div>
                 <div className="text-[11px] text-slate-500 flex gap-1.5 flex-wrap">
@@ -2988,7 +2998,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                   <span>Connects</span>
                   <MousePointer size={16} className="text-purple-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-bold font-orbitron text-slate-900">
+                <div className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900">
                   {measurementReport.connectActions.total}
                 </div>
                 <div className="text-[11px] text-slate-500">
@@ -3004,7 +3014,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                   <span>Inbound Leads</span>
                   <Send size={16} className="text-indigo-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-bold font-orbitron text-slate-900">
+                <div className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900">
                   {measurementReport.leads.total}
                 </div>
                 <div className="text-[11px] text-emerald-700 font-bold">
@@ -3016,7 +3026,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             {/* Real Recorded Telemetry Events Stream */}
             <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h3 className="text-base font-bold font-orbitron text-slate-900 flex items-center gap-2">
+                <h3 className="text-base font-bold tracking-[-0.02em] text-slate-900 flex items-center gap-2">
                   <Activity size={18} className="text-blue-600" /> Real
                   Telemetry Event Stream (
                   {measurementReport.recentEvents.length})
@@ -3086,7 +3096,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                     Ranaghat Central Operations
                   </span>
                 </div>
-                <h2 className="text-2xl font-bold font-orbitron">
+                <h2 className="text-2xl font-bold tracking-[-0.02em]">
                   Ranaghat Community Hub Command Center
                 </h2>
                 <p className="text-xs text-slate-300 max-w-2xl mt-1">
@@ -3117,7 +3127,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block font-bold">Verified Residents</span>
-                <span className="text-2xl font-black font-orbitron text-blue-600 mt-1 block">
+                <span className="text-2xl font-black tracking-[-0.02em] text-blue-600 mt-1 block">
                   {ranaghatVoices.filter(v => v.isVerifiedResident).length}
                 </span>
                 <span className="text-[10px] text-slate-400 mt-0.5 block">{ranaghatVoices.length} total contributors</span>
@@ -3125,7 +3135,7 @@ export const AdminBusinessDashboard: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block font-bold">Resident Requests</span>
-                <span className="text-2xl font-black font-orbitron text-amber-600 mt-1 block">
+                <span className="text-2xl font-black tracking-[-0.02em] text-amber-600 mt-1 block">
                   {pendingVerificationRequests.length}
                 </span>
                 <span className="text-[10px] text-slate-400 mt-0.5 block">awaiting human review</span>
@@ -3133,7 +3143,7 @@ export const AdminBusinessDashboard: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block font-bold">Active / Verified Jobs</span>
-                <span className="text-2xl font-black font-orbitron text-emerald-600 mt-1 block">
+                <span className="text-2xl font-black tracking-[-0.02em] text-emerald-600 mt-1 block">
                   {ranaghatJobs.filter(j => j.status === 'VERIFIED' || j.status === 'ACTIVE').length}
                 </span>
                 <span className="text-[10px] text-slate-400 mt-0.5 block">{ranaghatJobs.length} total vacancies</span>
@@ -3141,7 +3151,7 @@ export const AdminBusinessDashboard: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block font-bold">Pending Job Review</span>
-                <span className="text-2xl font-black font-orbitron text-purple-600 mt-1 block">
+                <span className="text-2xl font-black tracking-[-0.02em] text-purple-600 mt-1 block">
                   {pendingRanaghatJobs.length}
                 </span>
                 <span className="text-[10px] text-slate-400 mt-0.5 block">need verification</span>
@@ -3149,7 +3159,7 @@ export const AdminBusinessDashboard: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block font-bold">Live Local Signals</span>
-                <span className="text-2xl font-black font-orbitron text-slate-900 mt-1 block">
+                <span className="text-2xl font-black tracking-[-0.02em] text-slate-900 mt-1 block">
                   {localKnowledgeContribs.filter(c => c.locality === 'ranaghat').length}
                 </span>
                 <span className="text-[10px] text-emerald-600 font-bold mt-0.5 block">
@@ -3218,7 +3228,7 @@ export const AdminBusinessDashboard: React.FC = () => {
               <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                   <div>
-                    <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                    <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                       Resident Verification Queue ({verificationRequests.length})
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -3377,7 +3387,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 {/* Contributor Profiles & Media Provenance Moderation */}
                 <div className="pt-6 border-t border-slate-200 space-y-4">
                   <div>
-                    <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                    <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                       Local Contributor Profiles &amp; Media Provenance ({allLocalProfiles.length})
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -3494,7 +3504,7 @@ export const AdminBusinessDashboard: React.FC = () => {
               <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                   <div>
-                    <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                    <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                       Ranaghat Employment Postings ({ranaghatJobs.length})
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -3613,7 +3623,7 @@ export const AdminBusinessDashboard: React.FC = () => {
             {ranaghatSubTab === "LIVE_LOCAL" && (
               <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-5">
                 <div className="pb-3 border-b border-slate-100">
-                  <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                  <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                     Live Ground Truth Signals in Ranaghat ({localKnowledgeContribs.filter(c => c.locality === 'ranaghat').length})
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -3699,7 +3709,7 @@ export const AdminBusinessDashboard: React.FC = () => {
               <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <h3 className="text-lg font-bold font-orbitron text-slate-900">
+                    <h3 className="text-lg font-bold tracking-[-0.02em] text-slate-900">
                       Ranaghat Community Telemetry &amp; Interaction Stream
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -3714,19 +3724,19 @@ export const AdminBusinessDashboard: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
                     <span className="text-xs text-slate-500 font-medium block">Total Contributors</span>
-                    <span className="text-2xl font-black font-orbitron text-slate-900 mt-1 block">
+                    <span className="text-2xl font-black tracking-[-0.02em] text-slate-900 mt-1 block">
                       {ranaghatVoices.length}
                     </span>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
                     <span className="text-xs text-slate-500 font-medium block">Community Confirmations</span>
-                    <span className="text-2xl font-black font-orbitron text-emerald-600 mt-1 block">
+                    <span className="text-2xl font-black tracking-[-0.02em] text-emerald-600 mt-1 block">
                       {localKnowledgeContribs.filter(c => c.locality === 'ranaghat').reduce((acc, c) => acc + (c.confirmationsCount || 0), 0)}
                     </span>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
                     <span className="text-xs text-slate-500 font-medium block">Neighbors Helped</span>
-                    <span className="text-2xl font-black font-orbitron text-blue-600 mt-1 block">
+                    <span className="text-2xl font-black tracking-[-0.02em] text-blue-600 mt-1 block">
                       {ranaghatVoices.reduce((acc, v) => acc + (v.stats.peopleHelpedCount || 0), 0)}
                     </span>
                   </div>
@@ -3820,9 +3830,9 @@ export const AdminBusinessDashboard: React.FC = () => {
                   {emailLogs.filter(l => l.status === 'SENT').length}
                 </span>
               </div>
-              <div className="p-4 rounded-2xl bg-cyan-50/60 border border-cyan-200 shadow-2xs">
-                <span className="block text-[11px] font-bold uppercase text-cyan-800">Sandbox / Dev</span>
-                <span className="text-xl font-black text-cyan-700 font-mono mt-1 block">
+              <div className="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80 shadow-2xs">
+                <span className="block text-[11px] font-bold uppercase text-sky-800">Sandbox / Dev</span>
+                <span className="text-xl font-black text-sky-700 font-mono mt-1 block">
                   {emailLogs.filter(l => l.status === 'SANDBOX').length}
                 </span>
               </div>
@@ -3930,7 +3940,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                             log.status === 'SENT'
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                               : log.status === 'SANDBOX'
-                              ? 'bg-cyan-50 text-cyan-800 border-cyan-200'
+                              ? 'bg-cyan-50 text-sky-800 border-cyan-200'
                               : log.status === 'FAILED'
                               ? 'bg-rose-50 text-rose-800 border-rose-200'
                               : 'bg-amber-50 text-amber-800 border-amber-200';
@@ -4010,7 +4020,7 @@ export const AdminBusinessDashboard: React.FC = () => {
               className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-2xl max-w-3xl w-full p-5 sm:p-8 my-8 max-h-[90vh] overflow-y-auto space-y-6"
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <h3 className="text-xl font-bold font-orbitron text-slate-900">
+                <h3 className="text-xl font-bold tracking-[-0.02em] text-slate-900">
                   {editingBusiness
                     ? `Edit Business (${editingBusiness.confluxBusinessId})`
                     : "Register New Business"}
@@ -4261,7 +4271,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 <div className="pt-4 border-t border-slate-200 space-y-4">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div>
-                      <h4 className="text-sm font-bold font-orbitron text-slate-900 flex items-center gap-2">
+                      <h4 className="text-sm font-bold tracking-[-0.02em] text-slate-900 flex items-center gap-2">
                         <Image size={16} className="text-blue-600" /> Real Business Media (Photos &amp; Videos)
                       </h4>
                       <p className="text-xs text-slate-500 mt-0.5">
@@ -4519,7 +4529,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 <div className="pt-4 border-t border-slate-200 space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold font-orbitron text-slate-900 flex items-center gap-2">
+                      <h4 className="text-sm font-bold tracking-[-0.02em] text-slate-900 flex items-center gap-2">
                         <Share2 size={16} className="text-indigo-600" /> Social &amp; Official Profile Links
                       </h4>
                       <p className="text-xs text-slate-500 mt-0.5">
@@ -4619,7 +4629,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 <div className="pt-4 border-t border-slate-200 space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold font-orbitron text-slate-900 flex items-center gap-2">
+                      <h4 className="text-sm font-bold tracking-[-0.02em] text-slate-900 flex items-center gap-2">
                         <Globe size={16} className="text-emerald-600" /> Public Source Links &amp; Evidence References
                       </h4>
                       <p className="text-xs text-slate-500 mt-0.5">
@@ -4814,7 +4824,7 @@ export const AdminBusinessDashboard: React.FC = () => {
               className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full p-5 sm:p-8 space-y-6"
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div className="flex items-center gap-2 text-slate-900 font-bold text-lg font-orbitron">
+                <div className="flex items-center gap-2 text-slate-900 font-bold text-lg tracking-[-0.02em]">
                   <ShieldCheck size={22} className="text-blue-600" /> Verify
                   Claim via Conflux Verify
                 </div>
@@ -4902,7 +4912,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                       <span className="p-2 rounded-xl bg-blue-50 text-blue-600">
                         <Sparkles size={20} />
                       </span>
-                      <h3 className="text-lg sm:text-xl font-bold font-orbitron text-slate-900">
+                      <h3 className="text-lg sm:text-xl font-bold tracking-[-0.02em] text-slate-900">
                         SEO + GEO Optimization Dossier
                       </h3>
                     </div>
@@ -4934,7 +4944,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                         <AlertCircle size={24} className="text-amber-600 shrink-0" />
                       )}
                       <div>
-                        <div className="font-bold text-sm font-orbitron">
+                        <div className="font-bold text-sm tracking-[-0.02em]">
                           {isIndexable ? 'Search & AI Indexable (Verified Authority)' : 'Quality Guardrail Active (Non-Indexable)'}
                         </div>
                         <div className="text-xs opacity-90">
@@ -4984,7 +4994,7 @@ export const AdminBusinessDashboard: React.FC = () => {
 
                 {/* Core Search & GEO Metadata */}
                 <div className="space-y-4">
-                  <h4 className="text-xs font-bold font-orbitron uppercase text-slate-700 tracking-wider flex items-center gap-2">
+                  <h4 className="text-xs font-bold tracking-[-0.02em] uppercase text-slate-700 tracking-wider flex items-center gap-2">
                     <Globe size={14} className="text-blue-600" /> Core Search Engine & AI Retrieval Metadata
                   </h4>
 
@@ -5034,7 +5044,7 @@ export const AdminBusinessDashboard: React.FC = () => {
 
                 {/* Query & Search Intent Mapping */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold font-orbitron uppercase text-slate-700 tracking-wider flex items-center gap-2">
+                  <h4 className="text-xs font-bold tracking-[-0.02em] uppercase text-slate-700 tracking-wider flex items-center gap-2">
                     <Search size={14} className="text-blue-600" /> Grounded Search Intent & AI Query Mapping ({opt.queryIntents.length})
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -5057,7 +5067,7 @@ export const AdminBusinessDashboard: React.FC = () => {
                 {/* Factual Direct Answers (FAQs) Parity */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold font-orbitron uppercase text-slate-700 tracking-wider flex items-center gap-2">
+                    <h4 className="text-xs font-bold tracking-[-0.02em] uppercase text-slate-700 tracking-wider flex items-center gap-2">
                       <HelpCircle size={14} className="text-blue-600" /> Factual FAQs & Direct Answers ({opt.faqItems.length})
                     </h4>
                     <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-bold">
@@ -5084,7 +5094,7 @@ export const AdminBusinessDashboard: React.FC = () => {
 
                 {/* Geographic Corridor & Internal Links */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold font-orbitron uppercase text-slate-700 tracking-wider flex items-center gap-2">
+                  <h4 className="text-xs font-bold tracking-[-0.02em] uppercase text-slate-700 tracking-wider flex items-center gap-2">
                     <MapPin size={14} className="text-blue-600" /> Geographic Hierarchy & Internal Links
                   </h4>
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">

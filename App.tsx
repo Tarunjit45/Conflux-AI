@@ -460,7 +460,7 @@ const App: React.FC = () => {
           style={{ scaleX, transformOrigin: 'left', background: 'linear-gradient(90deg, #1d4ed8, #2563eb, #3b82f6)' }}
         />
 
-        <Navbar customLogo={siteLogo} />
+        {!isAdminRoute && <Navbar customLogo={siteLogo} />}
 
         <ErrorBoundary>
           <Routes>
@@ -542,7 +542,7 @@ const App: React.FC = () => {
         </Routes>
         </ErrorBoundary>
 
-        <Footer siteLogo={siteLogo} />
+        {!isAdminRoute && <Footer siteLogo={siteLogo} />}
 
         {/* Manual Logo Upload Control — Restricted to Admin portal only */}
         {isAdminRoute && (
