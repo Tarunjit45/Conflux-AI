@@ -122,6 +122,17 @@ export const NadiaHealthcareHub: React.FC = () => {
     });
   }, [specialtyFilter, docCityFilter]);
 
+  const doctorTownCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    NADIA_DOCTORS.forEach((d) => {
+      const uniqueCities = new Set(d.chambers.map((c) => c.city));
+      uniqueCities.forEach((c) => {
+        map[c] = (map[c] || 0) + 1;
+      });
+    });
+    return Object.entries(map).sort((a, b) => b[1] - a[1]);
+  }, []);
+
   const towns = useMemo(() => {
     const set = new Set<string>();
     ALL_NADIA_HEALTHCARE.forEach((b) => {
@@ -460,11 +471,22 @@ export const NadiaHealthcareHub: React.FC = () => {
               aria-label="Filter doctors by town"
               className="px-3.5 py-2 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-800 cursor-pointer self-start md:self-auto"
             >
-              <option value="ALL">{lang === 'en' ? 'All Towns' : 'সব শহর'}</option>
-              <option value="kalyani">Kalyani</option>
-              <option value="ranaghat">Ranaghat</option>
+              <option value="ALL">
+                {lang === 'en' ? `All Towns (${NADIA_DOCTORS.length})` : `সব শহর (${NADIA_DOCTORS.length})`}
+              </option>
+              {doctorTownCounts.map(([city, count]) => (
+                <option key={city} value={city}>
+                  {city.charAt(0).toUpperCase() + city.slice(1)} ({count})
+                </option>
+              ))}
             </select>
           </div>
+
+          <p className="text-[11px] text-slate-500">
+            {lang === 'en'
+              ? 'Covered from official websites today: Kalyani, Nabadwip, Chakdaha, Ranaghat & Krishnanagar. Official doctor rosters for Santipur, Tehatta, Karimpur, Haringhata, Birnagar & Bagula are not yet published here (we never add unverified doctor names).'
+              : 'বর্তমানে অফিসিয়াল ওয়েবসাইট থেকে যাচাইকৃত শহর: কল্যাণী, নবদ্বীপ, চাকদহ, রানাঘাট ও কৃষ্ণনগর। শান্তিপুর, তেহট্ট, করিমপুর, হরিণঘাটা, বীরনগর ও বগুলার তথ্য যাচাইয়ের পর যোগ করা হবে।'}
+          </p>
 
           {/* Specialty Chips */}
           <div className="flex flex-wrap gap-2">

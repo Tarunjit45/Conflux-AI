@@ -27,7 +27,8 @@ export interface NadiaDoctor {
     | 'dermatology'
     | 'ophthalmology'
     | 'dental'
-    | 'urology-or-surgery';
+    | 'urology-or-surgery'
+    | 'nephrology';
   specialtyName: string;
   specialtyNameBn: string;
   qualifications: string;
@@ -47,7 +48,8 @@ export const DOCTOR_SPECIALTIES = [
   { slug: 'dermatology', en: 'Dermatology', bn: 'চর্মরোগ' },
   { slug: 'ophthalmology', en: 'Ophthalmology', bn: 'চক্ষু' },
   { slug: 'dental', en: 'Dental', bn: 'দন্ত চিকিৎসা' },
-  { slug: 'urology-or-surgery', en: 'Urology / Surgery', bn: 'ইউরোলজি ও শল্য' }
+  { slug: 'urology-or-surgery', en: 'Urology / Surgery', bn: 'ইউরোলজি ও শল্য' },
+  { slug: 'nephrology', en: 'Nephrology', bn: 'কিডনি রোগ' }
 ] as const;
 
 export const NADIA_DOCTORS: NadiaDoctor[] = [
@@ -896,6 +898,341 @@ export const NADIA_DOCTORS: NadiaDoctor[] = [
         bookingPhone: '+91 81005 60994',
         sourceName: 'MMNH Doctors Directory',
         sourceUrl: 'https://mmnh.in/meet-our-doctors/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+
+  // ── KRISHNANAGAR (Official Clinic Websites) ──
+  {
+    id: 'doc-utpal-chakraborty',
+    name: 'Dr. Utpal Chakraborty',
+    initials: 'UC',
+    specialtySlug: 'dental',
+    specialtyName: 'Dental',
+    specialtyNameBn: 'দন্ত চিকিৎসক',
+    qualifications: 'BDS (Dr. R. Ahmed Dental College)',
+    designation: 'Senior Dental Surgeon',
+    chambers: [
+      {
+        hospital: "Dr. Chakraborty's Dental Clinic",
+        city: 'krishnanagar',
+        opdSchedule: '10:00 AM – 7:00 PM (By appointment)',
+        bookingPhone: '+91 99330 92055',
+        sourceName: 'Official Clinic Website',
+        sourceUrl: 'https://drchakrabortydentalclinic.com/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-swapan-kumar-biswas',
+    name: 'Dr. Swapan Kumar Biswas',
+    initials: 'SB',
+    specialtySlug: 'dental',
+    specialtyName: 'Dental',
+    specialtyNameBn: 'দন্ত চিকিৎসক',
+    qualifications: 'Dental Practitioner (confirm exact degrees directly)',
+    designation: 'Dental Clinic & Lab',
+    chambers: [
+      {
+        hospital: 'Maa Dental Care and Lab',
+        city: 'krishnanagar',
+        opdSchedule: 'Daily, 8:00 AM – 10:00 PM',
+        bookingPhone: '+91 90540 32337',
+        sourceName: 'Official Clinic Website',
+        sourceUrl: 'https://maadentalcareandlab.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+
+  // ── NABADWIP & CHAKDAHA (Official Hospital Websites: nabadeepalok.in & chpnh.in) ──
+  {
+    id: 'doc-subhrangshu-paul',
+    name: 'Dr. Subhrangshu Paul',
+    initials: 'SP',
+    specialtySlug: 'general-medicine',
+    specialtyName: 'General Medicine',
+    specialtyNameBn: 'জেনারেল মেডিসিন বিশেষজ্ঞ',
+    qualifications: 'MBBS, FCCS',
+    designation: 'General Physician',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-pramatha-nath-dutta',
+    name: 'Dr. Pramatha Nath Dutta',
+    initials: 'PD',
+    specialtySlug: 'urology-or-surgery',
+    specialtyName: 'Urology / Surgery',
+    specialtyNameBn: 'সাধারণ শল্য চিকিৎসক',
+    qualifications: 'General Surgery (confirm degrees directly)',
+    designation: 'Associate Professor; General Surgery',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-sujan-kumar-mandal',
+    name: 'Dr. Sujan Kumar Mandal',
+    initials: 'SM',
+    specialtySlug: 'urology-or-surgery',
+    specialtyName: 'Urology / Surgery',
+    specialtyNameBn: 'সাধারণ শল্য চিকিৎসক',
+    qualifications: 'MBBS, MS',
+    designation: 'General Surgeon',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-bakul-chand-sk',
+    name: 'Dr. Bakul Chand Sk',
+    initials: 'BS',
+    specialtySlug: 'urology-or-surgery',
+    specialtyName: 'Urology / Surgery',
+    specialtyNameBn: 'সাধারণ শল্য চিকিৎসক',
+    qualifications: 'MBBS, MS',
+    designation: 'General Surgeon',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-palash-roy',
+    name: 'Dr. Palash Roy',
+    initials: 'PR',
+    specialtySlug: 'gynecology',
+    specialtyName: 'Gynecology',
+    specialtyNameBn: 'স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ',
+    qualifications: 'MBBS, DGO',
+    designation: 'Gynecologist & Surgeon',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      },
+      {
+        hospital: 'Charu Health Point Nursing Home',
+        city: 'chakdaha',
+        bookingPhone: '8101961544',
+        sourceName: 'Charu Health Point Official Website',
+        sourceUrl: 'https://chpnh.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-ramiz-islam',
+    name: 'Dr. Ramiz Islam',
+    initials: 'RI',
+    specialtySlug: 'nephrology',
+    specialtyName: 'Nephrology',
+    specialtyNameBn: 'কিডনি রোগ বিশেষজ্ঞ',
+    qualifications: 'Nephrologist (confirm exact degrees directly)',
+    designation: 'Consultant Nephrologist; Asst. Professor',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-d-kumar-purakait',
+    name: 'Dr. D. Kumar Purakait',
+    initials: 'DP',
+    specialtySlug: 'gynecology',
+    specialtyName: 'Gynecology',
+    specialtyNameBn: 'স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ',
+    qualifications: 'MS',
+    designation: 'Gynecologist',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-sk-basarat-mahammad',
+    name: 'Dr. Sk. Basarat Mahammad',
+    initials: 'SM',
+    specialtySlug: 'gynecology',
+    specialtyName: 'Gynecology',
+    specialtyNameBn: 'স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ',
+    qualifications: 'MBBS, MS',
+    designation: 'Gynecologist',
+    chambers: [
+      {
+        hospital: 'Nabadeepalok Nursing Home',
+        city: 'nabadwip',
+        bookingPhone: '9874931835',
+        sourceName: 'Nabadeepalok Official Website',
+        sourceUrl: 'https://nabadeepalok.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+
+  // ── CHAKDAHA (Official Website: chpnh.in — Charu Health Point Nursing Home) ──
+  {
+    id: 'doc-avijit-mitra',
+    name: 'Dr. Avijit Mitra',
+    initials: 'AM',
+    specialtySlug: 'urology-or-surgery',
+    specialtyName: 'Urology / Surgery',
+    specialtyNameBn: 'শিশু ও সাধারণ শল্য চিকিৎসক',
+    qualifications: 'MBBS (Hons), DNB, M.Ch',
+    designation: 'Pediatric Surgery & General Surgery',
+    chambers: [
+      {
+        hospital: 'Charu Health Point Nursing Home',
+        city: 'chakdaha',
+        bookingPhone: '8101961544',
+        sourceName: 'Charu Health Point Official Website',
+        sourceUrl: 'https://chpnh.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-santi-kumar-sarkar',
+    name: 'Dr. Santi Kumar Sarkar',
+    initials: 'SS',
+    specialtySlug: 'pediatrics',
+    specialtyName: 'Pediatrics',
+    specialtyNameBn: 'শিশু রোগ বিশেষজ্ঞ',
+    qualifications: 'MBBS, MD (Paediatrics)',
+    designation: 'Pediatrics & Neonatology',
+    chambers: [
+      {
+        hospital: 'Charu Health Point Nursing Home',
+        city: 'chakdaha',
+        bookingPhone: '8101961544',
+        sourceName: 'Charu Health Point Official Website',
+        sourceUrl: 'https://chpnh.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-siddhartha-shankar-paul',
+    name: 'Dr. Siddhartha Shankar Paul',
+    initials: 'SP',
+    specialtySlug: 'orthopedics',
+    specialtyName: 'Orthopedics',
+    specialtyNameBn: 'অস্থি ও সন্ধি বিশেষজ্ঞ',
+    qualifications: 'MBBS, MS (Ortho)',
+    designation: 'Orthopedic Surgeon',
+    chambers: [
+      {
+        hospital: 'Charu Health Point Nursing Home',
+        city: 'chakdaha',
+        bookingPhone: '8101961544',
+        sourceName: 'Charu Health Point Official Website',
+        sourceUrl: 'https://chpnh.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-soumyajit-ghosh',
+    name: 'Dr. Soumyajit Ghosh',
+    initials: 'SG',
+    specialtySlug: 'general-medicine',
+    specialtyName: 'General Medicine',
+    specialtyNameBn: 'জেনারেল মেডিসিন বিশেষজ্ঞ',
+    qualifications: 'MBBS, MD (Medicine)',
+    designation: 'General Physician',
+    chambers: [
+      {
+        hospital: 'Charu Health Point Nursing Home',
+        city: 'chakdaha',
+        bookingPhone: '8101961544',
+        sourceName: 'Charu Health Point Official Website',
+        sourceUrl: 'https://chpnh.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-partho-ghosh',
+    name: 'Dr. Partho Ghosh',
+    initials: 'PG',
+    specialtySlug: 'gynecology',
+    specialtyName: 'Gynecology',
+    specialtyNameBn: 'স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ',
+    qualifications: 'MS (Gyno)',
+    designation: 'Gynecology Specialist',
+    chambers: [
+      {
+        hospital: 'Charu Health Point Nursing Home',
+        city: 'chakdaha',
+        bookingPhone: '8101961544',
+        sourceName: 'Charu Health Point Official Website',
+        sourceUrl: 'https://chpnh.in/'
+      }
+    ],
+    verifiedOn: '2026-12-25'
+  },
+  {
+    id: 'doc-aakash-nag',
+    name: 'Dr. Aakash Nag',
+    initials: 'AN',
+    specialtySlug: 'general-medicine',
+    specialtyName: 'General Medicine',
+    specialtyNameBn: 'জেনারেল মেডিসিন বিশেষজ্ঞ',
+    qualifications: 'MBBS, MCGP, CMU',
+    designation: 'General Physician',
+    chambers: [
+      {
+        hospital: 'Charu Health Point Nursing Home',
+        city: 'chakdaha',
+        bookingPhone: '8101961544',
+        sourceName: 'Charu Health Point Official Website',
+        sourceUrl: 'https://chpnh.in/'
       }
     ],
     verifiedOn: '2026-12-25'
