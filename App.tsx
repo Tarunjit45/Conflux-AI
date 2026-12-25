@@ -50,12 +50,17 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { UserOnboardingFlow } from './components/auth/UserOnboardingFlow';
 import { ContributePage } from './components/contribute/ContributePage';
 import { PricingPage } from './components/pricing/PricingPage';
+import { FreeToolsPage } from './components/tools/FreeToolsPage';
 import { BottomNav } from './components/navigation/BottomNav';
 import { AuthProvider } from './lib/authContext';
 import { trackPageView } from './lib/analytics';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 const routeMeta: Record<string, { title: string; description: string }> = {
+  '/tools': {
+    title: 'Free Local Tools: WhatsApp QR, GST/EMI & 2027 WB Holidays | Conflux AI',
+    description: 'Free everyday tools for West Bengal shopkeepers and citizens: WhatsApp link & printable QR generator, GST/margin/EMI calculator, and 2027 West Bengal bank holiday checker.'
+  },
   '/pricing': {
     title: 'Pricing & Plans | Conflux AI - Verified Trust & Growth Subscriptions',
     description: 'Transparent pricing for local business owners. Apply for the ₹499 Conflux Verified trust badge or accelerate lead conversion with commercial growth plans.'
@@ -478,6 +483,7 @@ const App: React.FC = () => {
           <Route path="/list-business" element={<BusinessSubmissionPage />} />
           <Route path="/submit-business" element={<BusinessSubmissionPage />} />
           <Route path="/apply" element={<BusinessSubmissionPage />} />
+          <Route path="/tools" element={<FreeToolsPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/subscription" element={<PricingPage />} />
           <Route path="/business/india/west-bengal/:district/:city/:slug" element={<PublicBusinessProfile />} />

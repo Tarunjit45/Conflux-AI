@@ -3153,6 +3153,26 @@ const staticPages = [
     `
   },
   {
+    path: '/tools',
+    title: 'Free Local Tools: WhatsApp QR, GST/EMI & 2027 WB Holidays | Conflux AI',
+    desc: 'Free everyday tools for West Bengal shopkeepers and citizens: WhatsApp link & printable QR generator, GST/margin/EMI calculator, and 2027 West Bengal bank holiday checker.',
+    body: `
+    <div id="root">
+      <main style="max-width: 960px; margin: 0 auto; padding: 60px 20px; font-family: 'Inter', sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">Free Daily Local Tools — Conflux AI</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6; margin-bottom: 24px;">
+          Fast, free utilities for West Bengal shopkeepers and residents: WhatsApp direct link and printable counter QR code generator, GST / profit margin / loan EMI calculator, and the 2027 West Bengal bank holiday checker.
+        </p>
+        <ul style="color: #334155; line-height: 1.8;">
+          <li><strong>WhatsApp Link &amp; QR Generator:</strong> Create instant wa.me links and printable QR codes for your shop counter.</li>
+          <li><strong>GST, Margin &amp; EMI Calculator:</strong> Instant INR calculations with CGST/SGST splits.</li>
+          <li><strong>2027 West Bengal Bank Holidays:</strong> Check if banks are open today (IST) and browse 2027 closures.</li>
+        </ul>
+      </main>
+    </div>
+    `
+  },
+  {
     path: '/pricing',
     title: 'Pricing & Plans | Conflux AI - Verified Trust & Growth Subscriptions',
     desc: 'Fair, transparent pricing for local businesses. Apply for the ₹499 Conflux Verified trust badge or accelerate lead conversion with commercial growth plans.',
