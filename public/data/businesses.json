@@ -1261,7 +1261,7 @@
     "updatedAt": "2026-12-24T14:45:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000001",
+    "id": "b2000001-2027-4000-8000-000000000001",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00001",
     "slug": "aiims-kalyani-nadia",
     "name": "AIIMS Kalyani",
@@ -1285,7 +1285,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_aiims-kalyani-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000001",
+      "businessId": "b2000001-2027-4000-8000-000000000001",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1298,7 +1298,7 @@
     },
     "contact": {
       "id": "con_aiims-kalyani-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000001",
+      "businessId": "b2000001-2027-4000-8000-000000000001",
       "websiteUrl": "https://aiimskalyani.edu.in/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=AIIMS%20Kalyani%20Basantapur%2C%20Saguna%2C%20Kalyani%2C%20District%20Nadia%2C%20West%20Bengal%20741245"
     },
@@ -1306,7 +1306,7 @@
     "capabilities": [
       {
         "id": "cap_aiims-kalyani-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000001",
+        "businessId": "b2000001-2027-4000-8000-000000000001",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=AIIMS%20Kalyani%20Basantapur%2C%20Saguna%2C%20Kalyani%2C%20District%20Nadia%2C%20West%20Bengal%20741245",
@@ -1314,7 +1314,7 @@
       },
       {
         "id": "cap_aiims-kalyani-nadia_web",
-        "businessId": "h2000001-2027-4000-8000-000000000001",
+        "businessId": "b2000001-2027-4000-8000-000000000001",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://aiimskalyani.edu.in/",
@@ -1337,7 +1337,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000002",
+    "id": "b2000001-2027-4000-8000-000000000002",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00002",
     "slug": "college-of-medicine-jnm-hospital-kalyani",
     "name": "College of Medicine & JNM Hospital",
@@ -1361,7 +1361,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_college-of-medicine-jnm-hospital-kalyani",
-      "businessId": "h2000001-2027-4000-8000-000000000002",
+      "businessId": "b2000001-2027-4000-8000-000000000002",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1374,7 +1374,7 @@
     },
     "contact": {
       "id": "con_college-of-medicine-jnm-hospital-kalyani",
-      "businessId": "h2000001-2027-4000-8000-000000000002",
+      "businessId": "b2000001-2027-4000-8000-000000000002",
       "phone": "033-2582-8562",
       "websiteUrl": "https://comjnmh.ac.in/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=College%20of%20Medicine%20%26%20JNM%20Hospital%20Block%20A%2C%20Near%20Silpanchal%20Station%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -1383,7 +1383,7 @@
     "capabilities": [
       {
         "id": "cap_college-of-medicine-jnm-hospital-kalyani_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000002",
+        "businessId": "b2000001-2027-4000-8000-000000000002",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=College%20of%20Medicine%20%26%20JNM%20Hospital%20Block%20A%2C%20Near%20Silpanchal%20Station%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -1391,7 +1391,7 @@
       },
       {
         "id": "cap_college-of-medicine-jnm-hospital-kalyani_web",
-        "businessId": "h2000001-2027-4000-8000-000000000002",
+        "businessId": "b2000001-2027-4000-8000-000000000002",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://comjnmh.ac.in/",
@@ -1399,7 +1399,7 @@
       },
       {
         "id": "cap_college-of-medicine-jnm-hospital-kalyani_call",
-        "businessId": "h2000001-2027-4000-8000-000000000002",
+        "businessId": "b2000001-2027-4000-8000-000000000002",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "03325828562",
@@ -1422,7 +1422,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000003",
+    "id": "b2000001-2027-4000-8000-000000000003",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00003",
     "slug": "nadia-district-hospital-saktinagar-krishnanagar",
     "name": "Nadia District Hospital",
@@ -1446,7 +1446,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_nadia-district-hospital-saktinagar-krishnanagar",
-      "businessId": "h2000001-2027-4000-8000-000000000003",
+      "businessId": "b2000001-2027-4000-8000-000000000003",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1459,7 +1459,7 @@
     },
     "contact": {
       "id": "con_nadia-district-hospital-saktinagar-krishnanagar",
-      "businessId": "h2000001-2027-4000-8000-000000000003",
+      "businessId": "b2000001-2027-4000-8000-000000000003",
       "websiteUrl": "https://nadiadistricthospital.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Nadia%20District%20Hospital%20T.D.%20Banerjee%20Road%2C%20Saktinagar%2C%20P.O.%20Krishnanagar%2C%20P.S.%20Kotwali%2C%20Nadia%2C%20West%20Bengal%20741102"
     },
@@ -1467,7 +1467,7 @@
     "capabilities": [
       {
         "id": "cap_nadia-district-hospital-saktinagar-krishnanagar_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000003",
+        "businessId": "b2000001-2027-4000-8000-000000000003",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Nadia%20District%20Hospital%20T.D.%20Banerjee%20Road%2C%20Saktinagar%2C%20P.O.%20Krishnanagar%2C%20P.S.%20Kotwali%2C%20Nadia%2C%20West%20Bengal%20741102",
@@ -1475,7 +1475,7 @@
       },
       {
         "id": "cap_nadia-district-hospital-saktinagar-krishnanagar_web",
-        "businessId": "h2000001-2027-4000-8000-000000000003",
+        "businessId": "b2000001-2027-4000-8000-000000000003",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://nadiadistricthospital.com/",
@@ -1498,7 +1498,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000004",
+    "id": "b2000001-2027-4000-8000-000000000004",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00004",
     "slug": "chakdaha-state-general-hospital",
     "name": "Chakdaha State General Hospital",
@@ -1522,7 +1522,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_chakdaha-state-general-hospital",
-      "businessId": "h2000001-2027-4000-8000-000000000004",
+      "businessId": "b2000001-2027-4000-8000-000000000004",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1535,14 +1535,14 @@
     },
     "contact": {
       "id": "con_chakdaha-state-general-hospital",
-      "businessId": "h2000001-2027-4000-8000-000000000004",
+      "businessId": "b2000001-2027-4000-8000-000000000004",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chakdaha%20State%20General%20Hospital%20Sukhsagar%20Road%2C%20Near%20Sampriti%20Mancha%2C%20Chakdaha%2C%20Nadia%2C%20West%20Bengal%20741222"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_chakdaha-state-general-hospital_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000004",
+        "businessId": "b2000001-2027-4000-8000-000000000004",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Chakdaha%20State%20General%20Hospital%20Sukhsagar%20Road%2C%20Near%20Sampriti%20Mancha%2C%20Chakdaha%2C%20Nadia%2C%20West%20Bengal%20741222",
@@ -1565,7 +1565,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000005",
+    "id": "b2000001-2027-4000-8000-000000000005",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00005",
     "slug": "tehatta-sd-hospital-nadia",
     "name": "Tehatta SD Hospital",
@@ -1589,7 +1589,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_tehatta-sd-hospital-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000005",
+      "businessId": "b2000001-2027-4000-8000-000000000005",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1602,14 +1602,14 @@
     },
     "contact": {
       "id": "con_tehatta-sd-hospital-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000005",
+      "businessId": "b2000001-2027-4000-8000-000000000005",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Tehatta%20SD%20Hospital%20Tehatta%2C%20Nadia%2C%20West%20Bengal%20741160"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_tehatta-sd-hospital-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000005",
+        "businessId": "b2000001-2027-4000-8000-000000000005",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Tehatta%20SD%20Hospital%20Tehatta%2C%20Nadia%2C%20West%20Bengal%20741160",
@@ -1632,7 +1632,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000006",
+    "id": "b2000001-2027-4000-8000-000000000006",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00006",
     "slug": "bagula-rural-hospital-nadia",
     "name": "Bagula Rural Hospital",
@@ -1656,7 +1656,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_bagula-rural-hospital-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000006",
+      "businessId": "b2000001-2027-4000-8000-000000000006",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1669,14 +1669,14 @@
     },
     "contact": {
       "id": "con_bagula-rural-hospital-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000006",
+      "businessId": "b2000001-2027-4000-8000-000000000006",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bagula%20Rural%20Hospital%20Bagula%2C%20Nadia%2C%20West%20Bengal%20741502"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_bagula-rural-hospital-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000006",
+        "businessId": "b2000001-2027-4000-8000-000000000006",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Bagula%20Rural%20Hospital%20Bagula%2C%20Nadia%2C%20West%20Bengal%20741502",
@@ -1699,7 +1699,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000007",
+    "id": "b2000001-2027-4000-8000-000000000007",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00007",
     "slug": "bethuadahari-rural-hospital-nadia",
     "name": "Bethuadahari Rural Hospital",
@@ -1723,7 +1723,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_bethuadahari-rural-hospital-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000007",
+      "businessId": "b2000001-2027-4000-8000-000000000007",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1736,14 +1736,14 @@
     },
     "contact": {
       "id": "con_bethuadahari-rural-hospital-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000007",
+      "businessId": "b2000001-2027-4000-8000-000000000007",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bethuadahari%20Rural%20Hospital%20Bethuadahari%2C%20Nadia%2C%20West%20Bengal%20741126"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_bethuadahari-rural-hospital-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000007",
+        "businessId": "b2000001-2027-4000-8000-000000000007",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Bethuadahari%20Rural%20Hospital%20Bethuadahari%2C%20Nadia%2C%20West%20Bengal%20741126",
@@ -1766,7 +1766,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000008",
+    "id": "b2000001-2027-4000-8000-000000000008",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00008",
     "slug": "jadav-dutta-rural-hospital-habibpur-ranaghat",
     "name": "Jadav Dutta Rural Hospital",
@@ -1790,7 +1790,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_jadav-dutta-rural-hospital-habibpur-ranaghat",
-      "businessId": "h2000001-2027-4000-8000-000000000008",
+      "businessId": "b2000001-2027-4000-8000-000000000008",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1803,14 +1803,14 @@
     },
     "contact": {
       "id": "con_jadav-dutta-rural-hospital-habibpur-ranaghat",
-      "businessId": "h2000001-2027-4000-8000-000000000008",
+      "businessId": "b2000001-2027-4000-8000-000000000008",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Jadav%20Dutta%20Rural%20Hospital%20Habibpur%2C%20P.S.%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741402"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_jadav-dutta-rural-hospital-habibpur-ranaghat_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000008",
+        "businessId": "b2000001-2027-4000-8000-000000000008",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Jadav%20Dutta%20Rural%20Hospital%20Habibpur%2C%20P.S.%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741402",
@@ -1833,7 +1833,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000009",
+    "id": "b2000001-2027-4000-8000-000000000009",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00009",
     "slug": "aranghata-rh-bphc-nadia",
     "name": "Aranghata RH (BPHC)",
@@ -1857,7 +1857,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_aranghata-rh-bphc-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000009",
+      "businessId": "b2000001-2027-4000-8000-000000000009",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1870,14 +1870,14 @@
     },
     "contact": {
       "id": "con_aranghata-rh-bphc-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000009",
+      "businessId": "b2000001-2027-4000-8000-000000000009",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Aranghata%20RH%20(BPHC)%20Aranghata%2C%20Sabdalpur%2C%20Nadia%2C%20West%20Bengal%20741501"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_aranghata-rh-bphc-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000009",
+        "businessId": "b2000001-2027-4000-8000-000000000009",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Aranghata%20RH%20(BPHC)%20Aranghata%2C%20Sabdalpur%2C%20Nadia%2C%20West%20Bengal%20741501",
@@ -1900,7 +1900,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000010",
+    "id": "b2000001-2027-4000-8000-000000000010",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00010",
     "slug": "bishnupur-rural-hospital-krishnanagar-nadia",
     "name": "Bishnupur Rural Hospital",
@@ -1924,7 +1924,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_bishnupur-rural-hospital-krishnanagar-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000010",
+      "businessId": "b2000001-2027-4000-8000-000000000010",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -1937,14 +1937,14 @@
     },
     "contact": {
       "id": "con_bishnupur-rural-hospital-krishnanagar-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000010",
+      "businessId": "b2000001-2027-4000-8000-000000000010",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bishnupur%20Rural%20Hospital%20Bishnupur%2C%20P.O.%20Nadia%20Bishnupur%2C%20Nadia%2C%20West%20Bengal%20741103"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_bishnupur-rural-hospital-krishnanagar-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000010",
+        "businessId": "b2000001-2027-4000-8000-000000000010",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Bishnupur%20Rural%20Hospital%20Bishnupur%2C%20P.O.%20Nadia%20Bishnupur%2C%20Nadia%2C%20West%20Bengal%20741103",
@@ -1967,7 +1967,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000011",
+    "id": "b2000001-2027-4000-8000-000000000011",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00011",
     "slug": "bphc-fulia-santipur-nadia",
     "name": "BPHC Fulia",
@@ -1991,7 +1991,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_bphc-fulia-santipur-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000011",
+      "businessId": "b2000001-2027-4000-8000-000000000011",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2004,14 +2004,14 @@
     },
     "contact": {
       "id": "con_bphc-fulia-santipur-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000011",
+      "businessId": "b2000001-2027-4000-8000-000000000011",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=BPHC%20Fulia%20Fulia%2C%20Nadia%2C%20West%20Bengal%20741402"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_bphc-fulia-santipur-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000011",
+        "businessId": "b2000001-2027-4000-8000-000000000011",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=BPHC%20Fulia%20Fulia%2C%20Nadia%2C%20West%20Bengal%20741402",
@@ -2034,7 +2034,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000012",
+    "id": "b2000001-2027-4000-8000-000000000012",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00012",
     "slug": "maheshganj-rural-hospital-nabadwip-nadia",
     "name": "Maheshganj Rural Hospital",
@@ -2058,7 +2058,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_maheshganj-rural-hospital-nabadwip-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000012",
+      "businessId": "b2000001-2027-4000-8000-000000000012",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2070,14 +2070,14 @@
     },
     "contact": {
       "id": "con_maheshganj-rural-hospital-nabadwip-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000012",
+      "businessId": "b2000001-2027-4000-8000-000000000012",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Maheshganj%20Rural%20Hospital%20Maheshganj%2C%20Nabadwip%2C%20Nadia%2C%20West%20Bengal"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_maheshganj-rural-hospital-nabadwip-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000012",
+        "businessId": "b2000001-2027-4000-8000-000000000012",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Maheshganj%20Rural%20Hospital%20Maheshganj%2C%20Nabadwip%2C%20Nadia%2C%20West%20Bengal",
@@ -2100,7 +2100,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000013",
+    "id": "b2000001-2027-4000-8000-000000000013",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00013",
     "slug": "natidanga-rh-karimpur-nadia",
     "name": "Natidanga RH",
@@ -2124,7 +2124,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_natidanga-rh-karimpur-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000013",
+      "businessId": "b2000001-2027-4000-8000-000000000013",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2137,14 +2137,14 @@
     },
     "contact": {
       "id": "con_natidanga-rh-karimpur-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000013",
+      "businessId": "b2000001-2027-4000-8000-000000000013",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Natidanga%20RH%20Natidanga%2C%20Karimpur%2C%20Nadia%2C%20West%20Bengal%20741152"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_natidanga-rh-karimpur-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000013",
+        "businessId": "b2000001-2027-4000-8000-000000000013",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Natidanga%20RH%20Natidanga%2C%20Karimpur%2C%20Nadia%2C%20West%20Bengal%20741152",
@@ -2167,7 +2167,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "h2000001-2027-4000-8000-000000000014",
+    "id": "b2000001-2027-4000-8000-000000000014",
     "confluxBusinessId": "CFX-IN-WB-NADIA-H00014",
     "slug": "bphc-bara-jaguli-haringhata-nadia",
     "name": "Block Primary Health Centre, Bara-Jaguli",
@@ -2191,7 +2191,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_bphc-bara-jaguli-haringhata-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000014",
+      "businessId": "b2000001-2027-4000-8000-000000000014",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2204,14 +2204,14 @@
     },
     "contact": {
       "id": "con_bphc-bara-jaguli-haringhata-nadia",
-      "businessId": "h2000001-2027-4000-8000-000000000014",
+      "businessId": "b2000001-2027-4000-8000-000000000014",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Block%20Primary%20Health%20Centre%2C%20Bara-Jaguli%20Bara-Jaguli%2C%20Nadia%2C%20West%20Bengal%20741221"
     },
     "operatingHours": [],
     "capabilities": [
       {
         "id": "cap_bphc-bara-jaguli-haringhata-nadia_dir",
-        "businessId": "h2000001-2027-4000-8000-000000000014",
+        "businessId": "b2000001-2027-4000-8000-000000000014",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Block%20Primary%20Health%20Centre%2C%20Bara-Jaguli%20Bara-Jaguli%2C%20Nadia%2C%20West%20Bengal%20741221",
@@ -2234,7 +2234,7 @@
     "updatedAt": "2026-12-25T10:30:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000001",
+    "id": "b3000001-2027-4000-8000-000000000001",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00001",
     "slug": "agilus-diagnostics-block-a-kalyani",
     "name": "Agilus Diagnostics - Block A, Kalyani",
@@ -2260,7 +2260,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_agilus-diagnostics-block-a-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000001",
+      "businessId": "b3000001-2027-4000-8000-000000000001",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2273,7 +2273,7 @@
     },
     "contact": {
       "id": "con_agilus-diagnostics-block-a-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000001",
+      "businessId": "b3000001-2027-4000-8000-000000000001",
       "phone": "07942729048",
       "websiteUrl": "https://labs.agilusdiagnostics.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Block%20A%2C%20Kalyani%20No.%20A9%2F133%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2282,7 +2282,7 @@
     "capabilities": [
       {
         "id": "cap_agilus-diagnostics-block-a-kalyani_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000001",
+        "businessId": "b3000001-2027-4000-8000-000000000001",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Block%20A%2C%20Kalyani%20No.%20A9%2F133%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2290,7 +2290,7 @@
       },
       {
         "id": "cap_agilus-diagnostics-block-a-kalyani_web",
-        "businessId": "p3000001-2027-4000-8000-000000000001",
+        "businessId": "b3000001-2027-4000-8000-000000000001",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://labs.agilusdiagnostics.com/",
@@ -2298,7 +2298,7 @@
       },
       {
         "id": "cap_agilus-diagnostics-block-a-kalyani_call",
-        "businessId": "p3000001-2027-4000-8000-000000000001",
+        "businessId": "b3000001-2027-4000-8000-000000000001",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "07942729048",
@@ -2321,7 +2321,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000002",
+    "id": "b3000001-2027-4000-8000-000000000002",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00002",
     "slug": "agilus-diagnostics-station-road-kalyani",
     "name": "Agilus Diagnostics - Station Road, Kalyani",
@@ -2347,7 +2347,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_agilus-diagnostics-station-road-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000002",
+      "businessId": "b3000001-2027-4000-8000-000000000002",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2360,7 +2360,7 @@
     },
     "contact": {
       "id": "con_agilus-diagnostics-station-road-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000002",
+      "businessId": "b3000001-2027-4000-8000-000000000002",
       "phone": "08037229055",
       "websiteUrl": "https://labs.agilusdiagnostics.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Station%20Road%2C%20Kalyani%20No.%20A%2F9%2F3S%2C%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2369,7 +2369,7 @@
     "capabilities": [
       {
         "id": "cap_agilus-diagnostics-station-road-kalyani_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000002",
+        "businessId": "b3000001-2027-4000-8000-000000000002",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Station%20Road%2C%20Kalyani%20No.%20A%2F9%2F3S%2C%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2377,7 +2377,7 @@
       },
       {
         "id": "cap_agilus-diagnostics-station-road-kalyani_web",
-        "businessId": "p3000001-2027-4000-8000-000000000002",
+        "businessId": "b3000001-2027-4000-8000-000000000002",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://labs.agilusdiagnostics.com/",
@@ -2385,7 +2385,7 @@
       },
       {
         "id": "cap_agilus-diagnostics-station-road-kalyani_call",
-        "businessId": "p3000001-2027-4000-8000-000000000002",
+        "businessId": "b3000001-2027-4000-8000-000000000002",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "08037229055",
@@ -2408,7 +2408,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000003",
+    "id": "b3000001-2027-4000-8000-000000000003",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00003",
     "slug": "eko-imaging-institute-kalyani",
     "name": "EKO Imaging Institute - Kalyani",
@@ -2432,7 +2432,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_eko-imaging-institute-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000003",
+      "businessId": "b3000001-2027-4000-8000-000000000003",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2445,7 +2445,7 @@
     },
     "contact": {
       "id": "con_eko-imaging-institute-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000003",
+      "businessId": "b3000001-2027-4000-8000-000000000003",
       "phone": "03325823227",
       "websiteUrl": "https://ekoxray.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=EKO%20Imaging%20Institute%20-%20Kalyani%20A%209%2F11%20(S)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2454,7 +2454,7 @@
     "capabilities": [
       {
         "id": "cap_eko-imaging-institute-kalyani_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000003",
+        "businessId": "b3000001-2027-4000-8000-000000000003",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=EKO%20Imaging%20Institute%20-%20Kalyani%20A%209%2F11%20(S)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2462,7 +2462,7 @@
       },
       {
         "id": "cap_eko-imaging-institute-kalyani_web",
-        "businessId": "p3000001-2027-4000-8000-000000000003",
+        "businessId": "b3000001-2027-4000-8000-000000000003",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://ekoxray.com/",
@@ -2470,7 +2470,7 @@
       },
       {
         "id": "cap_eko-imaging-institute-kalyani_call",
-        "businessId": "p3000001-2027-4000-8000-000000000003",
+        "businessId": "b3000001-2027-4000-8000-000000000003",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "03325823227",
@@ -2493,7 +2493,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000004",
+    "id": "b3000001-2027-4000-8000-000000000004",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00004",
     "slug": "lifeline-medicity-kalyani",
     "name": "Lifeline Medicity",
@@ -2520,7 +2520,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_lifeline-medicity-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000004",
+      "businessId": "b3000001-2027-4000-8000-000000000004",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2533,7 +2533,7 @@
     },
     "contact": {
       "id": "con_lifeline-medicity-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000004",
+      "businessId": "b3000001-2027-4000-8000-000000000004",
       "phone": "9331218255",
       "websiteUrl": "https://lifelinemedicity.in/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lifeline%20Medicity%20A-8%2F19%2C%20Sector%208%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2542,7 +2542,7 @@
     "capabilities": [
       {
         "id": "cap_lifeline-medicity-kalyani_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000004",
+        "businessId": "b3000001-2027-4000-8000-000000000004",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Lifeline%20Medicity%20A-8%2F19%2C%20Sector%208%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2550,7 +2550,7 @@
       },
       {
         "id": "cap_lifeline-medicity-kalyani_web",
-        "businessId": "p3000001-2027-4000-8000-000000000004",
+        "businessId": "b3000001-2027-4000-8000-000000000004",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://lifelinemedicity.in/",
@@ -2558,7 +2558,7 @@
       },
       {
         "id": "cap_lifeline-medicity-kalyani_call",
-        "businessId": "p3000001-2027-4000-8000-000000000004",
+        "businessId": "b3000001-2027-4000-8000-000000000004",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "9331218255",
@@ -2581,7 +2581,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000005",
+    "id": "b3000001-2027-4000-8000-000000000005",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00005",
     "slug": "majumder-millennium-nursing-home-kalyani",
     "name": "Majumder Millennium Nursing Home & RDC (MMNH)",
@@ -2613,7 +2613,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_majumder-millennium-nursing-home-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000005",
+      "businessId": "b3000001-2027-4000-8000-000000000005",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2626,7 +2626,7 @@
     },
     "contact": {
       "id": "con_majumder-millennium-nursing-home-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000005",
+      "businessId": "b3000001-2027-4000-8000-000000000005",
       "phone": "03325820685",
       "websiteUrl": "https://mmnh.in/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Majumder%20Millennium%20Nursing%20Home%20%26%20RDC%20(MMNH)%20A-9X%2F3%20(CA)%2C%20Kalyani%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2635,7 +2635,7 @@
     "capabilities": [
       {
         "id": "cap_majumder-millennium-nursing-home-kalyani_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000005",
+        "businessId": "b3000001-2027-4000-8000-000000000005",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Majumder%20Millennium%20Nursing%20Home%20%26%20RDC%20(MMNH)%20A-9X%2F3%20(CA)%2C%20Kalyani%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2643,7 +2643,7 @@
       },
       {
         "id": "cap_majumder-millennium-nursing-home-kalyani_web",
-        "businessId": "p3000001-2027-4000-8000-000000000005",
+        "businessId": "b3000001-2027-4000-8000-000000000005",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://mmnh.in/",
@@ -2651,7 +2651,7 @@
       },
       {
         "id": "cap_majumder-millennium-nursing-home-kalyani_call",
-        "businessId": "p3000001-2027-4000-8000-000000000005",
+        "businessId": "b3000001-2027-4000-8000-000000000005",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "03325820685",
@@ -2674,7 +2674,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000006",
+    "id": "b3000001-2027-4000-8000-000000000006",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00006",
     "slug": "rainbow-specialty-hospital-kalyani",
     "name": "Rainbow Specialty Hospital",
@@ -2706,7 +2706,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_rainbow-specialty-hospital-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000006",
+      "businessId": "b3000001-2027-4000-8000-000000000006",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2719,7 +2719,7 @@
     },
     "contact": {
       "id": "con_rainbow-specialty-hospital-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000006",
+      "businessId": "b3000001-2027-4000-8000-000000000006",
       "phone": "8274007051",
       "websiteUrl": "https://www.rainbowcsh.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Rainbow%20Specialty%20Hospital%20B13%2F23(CA)%2C%20Central%20Park%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2728,7 +2728,7 @@
     "capabilities": [
       {
         "id": "cap_rainbow-specialty-hospital-kalyani_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000006",
+        "businessId": "b3000001-2027-4000-8000-000000000006",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Rainbow%20Specialty%20Hospital%20B13%2F23(CA)%2C%20Central%20Park%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2736,7 +2736,7 @@
       },
       {
         "id": "cap_rainbow-specialty-hospital-kalyani_web",
-        "businessId": "p3000001-2027-4000-8000-000000000006",
+        "businessId": "b3000001-2027-4000-8000-000000000006",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://www.rainbowcsh.com/",
@@ -2744,7 +2744,7 @@
       },
       {
         "id": "cap_rainbow-specialty-hospital-kalyani_call",
-        "businessId": "p3000001-2027-4000-8000-000000000006",
+        "businessId": "b3000001-2027-4000-8000-000000000006",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "8274007051",
@@ -2767,7 +2767,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000007",
+    "id": "b3000001-2027-4000-8000-000000000007",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00007",
     "slug": "kalyani-nursing-home-nadia",
     "name": "Kalyani Nursing Home",
@@ -2792,7 +2792,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_kalyani-nursing-home-nadia",
-      "businessId": "p3000001-2027-4000-8000-000000000007",
+      "businessId": "b3000001-2027-4000-8000-000000000007",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2805,7 +2805,7 @@
     },
     "contact": {
       "id": "con_kalyani-nursing-home-nadia",
-      "businessId": "p3000001-2027-4000-8000-000000000007",
+      "businessId": "b3000001-2027-4000-8000-000000000007",
       "phone": "03325828745",
       "websiteUrl": "https://kalyaninursinghome.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kalyani%20Nursing%20Home%20B-8%2F37%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2814,7 +2814,7 @@
     "capabilities": [
       {
         "id": "cap_kalyani-nursing-home-nadia_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000007",
+        "businessId": "b3000001-2027-4000-8000-000000000007",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Kalyani%20Nursing%20Home%20B-8%2F37%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2822,7 +2822,7 @@
       },
       {
         "id": "cap_kalyani-nursing-home-nadia_web",
-        "businessId": "p3000001-2027-4000-8000-000000000007",
+        "businessId": "b3000001-2027-4000-8000-000000000007",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://kalyaninursinghome.com/",
@@ -2830,7 +2830,7 @@
       },
       {
         "id": "cap_kalyani-nursing-home-nadia_call",
-        "businessId": "p3000001-2027-4000-8000-000000000007",
+        "businessId": "b3000001-2027-4000-8000-000000000007",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "03325828745",
@@ -2853,7 +2853,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000008",
+    "id": "b3000001-2027-4000-8000-000000000008",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00008",
     "slug": "swadesh-medical-hall-dental-kalyani",
     "name": "Swadesh Medical Hall - Dental Consultation",
@@ -2880,7 +2880,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_swadesh-medical-hall-dental-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000008",
+      "businessId": "b3000001-2027-4000-8000-000000000008",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2893,7 +2893,7 @@
     },
     "contact": {
       "id": "con_swadesh-medical-hall-dental-kalyani",
-      "businessId": "p3000001-2027-4000-8000-000000000008",
+      "businessId": "b3000001-2027-4000-8000-000000000008",
       "phone": "8336971217",
       "websiteUrl": "https://swadeshmedical.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Swadesh%20Medical%20Hall%20-%20Dental%20Consultation%20B-9%2F20%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
@@ -2902,7 +2902,7 @@
     "capabilities": [
       {
         "id": "cap_swadesh-medical-hall-dental-kalyani_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000008",
+        "businessId": "b3000001-2027-4000-8000-000000000008",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Swadesh%20Medical%20Hall%20-%20Dental%20Consultation%20B-9%2F20%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
@@ -2910,7 +2910,7 @@
       },
       {
         "id": "cap_swadesh-medical-hall-dental-kalyani_web",
-        "businessId": "p3000001-2027-4000-8000-000000000008",
+        "businessId": "b3000001-2027-4000-8000-000000000008",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://swadeshmedical.com/",
@@ -2918,7 +2918,7 @@
       },
       {
         "id": "cap_swadesh-medical-hall-dental-kalyani_call",
-        "businessId": "p3000001-2027-4000-8000-000000000008",
+        "businessId": "b3000001-2027-4000-8000-000000000008",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "8336971217",
@@ -2941,7 +2941,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000009",
+    "id": "b3000001-2027-4000-8000-000000000009",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00009",
     "slug": "dr-sks-diagnostic-centre-eko-krishnanagar",
     "name": "DR SKS Diagnostic Centre (EKO Diagnostic)",
@@ -2969,7 +2969,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_dr-sks-diagnostic-centre-eko-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000009",
+      "businessId": "b3000001-2027-4000-8000-000000000009",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -2982,7 +2982,7 @@
     },
     "contact": {
       "id": "con_dr-sks-diagnostic-centre-eko-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000009",
+      "businessId": "b3000001-2027-4000-8000-000000000009",
       "phone": "7550850871",
       "websiteUrl": "https://ekoxray.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=DR%20SKS%20Diagnostic%20Centre%20(EKO%20Diagnostic)%2032%2C%20Pandit%20Lakshmi%20Kanta%20Mitra%20Road%2C%20Ward%20No.%2018%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
@@ -2991,7 +2991,7 @@
     "capabilities": [
       {
         "id": "cap_dr-sks-diagnostic-centre-eko-krishnanagar_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000009",
+        "businessId": "b3000001-2027-4000-8000-000000000009",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=DR%20SKS%20Diagnostic%20Centre%20(EKO%20Diagnostic)%2032%2C%20Pandit%20Lakshmi%20Kanta%20Mitra%20Road%2C%20Ward%20No.%2018%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
@@ -2999,7 +2999,7 @@
       },
       {
         "id": "cap_dr-sks-diagnostic-centre-eko-krishnanagar_web",
-        "businessId": "p3000001-2027-4000-8000-000000000009",
+        "businessId": "b3000001-2027-4000-8000-000000000009",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://ekoxray.com/",
@@ -3007,7 +3007,7 @@
       },
       {
         "id": "cap_dr-sks-diagnostic-centre-eko-krishnanagar_call",
-        "businessId": "p3000001-2027-4000-8000-000000000009",
+        "businessId": "b3000001-2027-4000-8000-000000000009",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "7550850871",
@@ -3030,7 +3030,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000010",
+    "id": "b3000001-2027-4000-8000-000000000010",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00010",
     "slug": "vijaya-diagnostic-centre-krishnanagar",
     "name": "Vijaya Diagnostic Centre - Krishnanagar",
@@ -3057,7 +3057,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_vijaya-diagnostic-centre-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000010",
+      "businessId": "b3000001-2027-4000-8000-000000000010",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -3070,7 +3070,7 @@
     },
     "contact": {
       "id": "con_vijaya-diagnostic-centre-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000010",
+      "businessId": "b3000001-2027-4000-8000-000000000010",
       "phone": "9063126517",
       "websiteUrl": "https://www.vijayadiagnostic.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Vijaya%20Diagnostic%20Centre%20-%20Krishnanagar%20Holding%20No.%2039%2C%20Central%20Plaza%2C%20M.M.%20Ghosh%20Street%2C%20Opposite%20Government%20College%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
@@ -3079,7 +3079,7 @@
     "capabilities": [
       {
         "id": "cap_vijaya-diagnostic-centre-krishnanagar_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000010",
+        "businessId": "b3000001-2027-4000-8000-000000000010",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Vijaya%20Diagnostic%20Centre%20-%20Krishnanagar%20Holding%20No.%2039%2C%20Central%20Plaza%2C%20M.M.%20Ghosh%20Street%2C%20Opposite%20Government%20College%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
@@ -3087,7 +3087,7 @@
       },
       {
         "id": "cap_vijaya-diagnostic-centre-krishnanagar_web",
-        "businessId": "p3000001-2027-4000-8000-000000000010",
+        "businessId": "b3000001-2027-4000-8000-000000000010",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://www.vijayadiagnostic.com/",
@@ -3095,7 +3095,7 @@
       },
       {
         "id": "cap_vijaya-diagnostic-centre-krishnanagar_call",
-        "businessId": "p3000001-2027-4000-8000-000000000010",
+        "businessId": "b3000001-2027-4000-8000-000000000010",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "9063126517",
@@ -3118,7 +3118,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000011",
+    "id": "b3000001-2027-4000-8000-000000000011",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00011",
     "slug": "quest-diagnostics-krishnanagar",
     "name": "Quest Diagnostics - Krishnanagar",
@@ -3148,7 +3148,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_quest-diagnostics-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000011",
+      "businessId": "b3000001-2027-4000-8000-000000000011",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -3161,7 +3161,7 @@
     },
     "contact": {
       "id": "con_quest-diagnostics-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000011",
+      "businessId": "b3000001-2027-4000-8000-000000000011",
       "phone": "9332701212",
       "websiteUrl": "https://www.questdiagnostics.org.in/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Quest%20Diagnostics%20-%20Krishnanagar%20Abhishikta%20Apartment%2C%2042%20M.M.%20Ghosh%20Street%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
@@ -3170,7 +3170,7 @@
     "capabilities": [
       {
         "id": "cap_quest-diagnostics-krishnanagar_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000011",
+        "businessId": "b3000001-2027-4000-8000-000000000011",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Quest%20Diagnostics%20-%20Krishnanagar%20Abhishikta%20Apartment%2C%2042%20M.M.%20Ghosh%20Street%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
@@ -3178,7 +3178,7 @@
       },
       {
         "id": "cap_quest-diagnostics-krishnanagar_web",
-        "businessId": "p3000001-2027-4000-8000-000000000011",
+        "businessId": "b3000001-2027-4000-8000-000000000011",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://www.questdiagnostics.org.in/",
@@ -3186,7 +3186,7 @@
       },
       {
         "id": "cap_quest-diagnostics-krishnanagar_call",
-        "businessId": "p3000001-2027-4000-8000-000000000011",
+        "businessId": "b3000001-2027-4000-8000-000000000011",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "9332701212",
@@ -3209,7 +3209,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000012",
+    "id": "b3000001-2027-4000-8000-000000000012",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00012",
     "slug": "nadia-diagnostic-centre-krishnanagar",
     "name": "Nadia Diagnostic Centre",
@@ -3234,7 +3234,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_nadia-diagnostic-centre-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000012",
+      "businessId": "b3000001-2027-4000-8000-000000000012",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -3247,7 +3247,7 @@
     },
     "contact": {
       "id": "con_nadia-diagnostic-centre-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000012",
+      "businessId": "b3000001-2027-4000-8000-000000000012",
       "phone": "03472255968",
       "websiteUrl": "https://nadiadiagnostic.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Nadia%20Diagnostic%20Centre%2061%2F1%2C%20Kurchipota%20Lane%2C%20Near%20Nadia%20Maternity%20%26%20Nursing%20Home%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
@@ -3256,7 +3256,7 @@
     "capabilities": [
       {
         "id": "cap_nadia-diagnostic-centre-krishnanagar_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000012",
+        "businessId": "b3000001-2027-4000-8000-000000000012",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Nadia%20Diagnostic%20Centre%2061%2F1%2C%20Kurchipota%20Lane%2C%20Near%20Nadia%20Maternity%20%26%20Nursing%20Home%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
@@ -3264,7 +3264,7 @@
       },
       {
         "id": "cap_nadia-diagnostic-centre-krishnanagar_web",
-        "businessId": "p3000001-2027-4000-8000-000000000012",
+        "businessId": "b3000001-2027-4000-8000-000000000012",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://nadiadiagnostic.com/",
@@ -3272,7 +3272,7 @@
       },
       {
         "id": "cap_nadia-diagnostic-centre-krishnanagar_call",
-        "businessId": "p3000001-2027-4000-8000-000000000012",
+        "businessId": "b3000001-2027-4000-8000-000000000012",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "03472255968",
@@ -3295,7 +3295,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000013",
+    "id": "b3000001-2027-4000-8000-000000000013",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00013",
     "slug": "suraksha-diagnostic-krishnanagar",
     "name": "Suraksha Diagnostic - Krishnanagar",
@@ -3325,7 +3325,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_suraksha-diagnostic-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000013",
+      "businessId": "b3000001-2027-4000-8000-000000000013",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -3338,7 +3338,7 @@
     },
     "contact": {
       "id": "con_suraksha-diagnostic-krishnanagar",
-      "businessId": "p3000001-2027-4000-8000-000000000013",
+      "businessId": "b3000001-2027-4000-8000-000000000013",
       "phone": "03366191000",
       "websiteUrl": "https://www.surakshanet.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Suraksha%20Diagnostic%20-%20Krishnanagar%2060%20%26%2062%20M.M.%20Ghosh%20Street%2C%20Ward%20No.%2017%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
@@ -3347,7 +3347,7 @@
     "capabilities": [
       {
         "id": "cap_suraksha-diagnostic-krishnanagar_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000013",
+        "businessId": "b3000001-2027-4000-8000-000000000013",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Suraksha%20Diagnostic%20-%20Krishnanagar%2060%20%26%2062%20M.M.%20Ghosh%20Street%2C%20Ward%20No.%2017%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
@@ -3355,7 +3355,7 @@
       },
       {
         "id": "cap_suraksha-diagnostic-krishnanagar_web",
-        "businessId": "p3000001-2027-4000-8000-000000000013",
+        "businessId": "b3000001-2027-4000-8000-000000000013",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://www.surakshanet.com/",
@@ -3363,7 +3363,7 @@
       },
       {
         "id": "cap_suraksha-diagnostic-krishnanagar_call",
-        "businessId": "p3000001-2027-4000-8000-000000000013",
+        "businessId": "b3000001-2027-4000-8000-000000000013",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "03366191000",
@@ -3386,7 +3386,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000014",
+    "id": "b3000001-2027-4000-8000-000000000014",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00014",
     "slug": "ranaghat-lions-trust-dental-clinic",
     "name": "Ranaghat Lions Trust Dental Clinic",
@@ -3415,7 +3415,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_ranaghat-lions-trust-dental-clinic",
-      "businessId": "p3000001-2027-4000-8000-000000000014",
+      "businessId": "b3000001-2027-4000-8000-000000000014",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -3428,7 +3428,7 @@
     },
     "contact": {
       "id": "con_ranaghat-lions-trust-dental-clinic",
-      "businessId": "p3000001-2027-4000-8000-000000000014",
+      "businessId": "b3000001-2027-4000-8000-000000000014",
       "phone": "8001032400",
       "websiteUrl": "https://www.ranaghatlions.org/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ranaghat%20Lions%20Trust%20Dental%20Clinic%20Near%20Sporting%20Club%2C%20Biswas%20Para%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201"
@@ -3437,7 +3437,7 @@
     "capabilities": [
       {
         "id": "cap_ranaghat-lions-trust-dental-clinic_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000014",
+        "businessId": "b3000001-2027-4000-8000-000000000014",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Ranaghat%20Lions%20Trust%20Dental%20Clinic%20Near%20Sporting%20Club%2C%20Biswas%20Para%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201",
@@ -3445,7 +3445,7 @@
       },
       {
         "id": "cap_ranaghat-lions-trust-dental-clinic_web",
-        "businessId": "p3000001-2027-4000-8000-000000000014",
+        "businessId": "b3000001-2027-4000-8000-000000000014",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://www.ranaghatlions.org/",
@@ -3453,7 +3453,7 @@
       },
       {
         "id": "cap_ranaghat-lions-trust-dental-clinic_call",
-        "businessId": "p3000001-2027-4000-8000-000000000014",
+        "businessId": "b3000001-2027-4000-8000-000000000014",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "8001032400",
@@ -3476,7 +3476,7 @@
     "updatedAt": "2026-12-25T10:45:00.000Z"
   },
   {
-    "id": "p3000001-2027-4000-8000-000000000015",
+    "id": "b3000001-2027-4000-8000-000000000015",
     "confluxBusinessId": "CFX-IN-WB-NADIA-P00015",
     "slug": "pratibha-nursing-home-ranaghat",
     "name": "Pratibha Nursing Home",
@@ -3514,7 +3514,7 @@
     "isIndexable": true,
     "location": {
       "id": "loc_pratibha-nursing-home-ranaghat",
-      "businessId": "p3000001-2027-4000-8000-000000000015",
+      "businessId": "b3000001-2027-4000-8000-000000000015",
       "country": "India",
       "state": "West Bengal",
       "district": "nadia",
@@ -3527,7 +3527,7 @@
     },
     "contact": {
       "id": "con_pratibha-nursing-home-ranaghat",
-      "businessId": "p3000001-2027-4000-8000-000000000015",
+      "businessId": "b3000001-2027-4000-8000-000000000015",
       "phone": "9641580544",
       "websiteUrl": "https://pratibhanursinghome.com/",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pratibha%20Nursing%20Home%205H93%2B2VQ%2C%20Jogpur%20Road%2C%20Near%20S.D.%20Hospital%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201"
@@ -3536,7 +3536,7 @@
     "capabilities": [
       {
         "id": "cap_pratibha-nursing-home-ranaghat_dir",
-        "businessId": "p3000001-2027-4000-8000-000000000015",
+        "businessId": "b3000001-2027-4000-8000-000000000015",
         "actionType": "DIRECTIONS",
         "isSupported": true,
         "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Pratibha%20Nursing%20Home%205H93%2B2VQ%2C%20Jogpur%20Road%2C%20Near%20S.D.%20Hospital%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201",
@@ -3544,7 +3544,7 @@
       },
       {
         "id": "cap_pratibha-nursing-home-ranaghat_web",
-        "businessId": "p3000001-2027-4000-8000-000000000015",
+        "businessId": "b3000001-2027-4000-8000-000000000015",
         "actionType": "WEBSITE",
         "isSupported": true,
         "endpointUrl": "https://pratibhanursinghome.com/",
@@ -3552,7 +3552,7 @@
       },
       {
         "id": "cap_pratibha-nursing-home-ranaghat_call",
-        "businessId": "p3000001-2027-4000-8000-000000000015",
+        "businessId": "b3000001-2027-4000-8000-000000000015",
         "actionType": "CALL",
         "isSupported": true,
         "phoneTarget": "9641580544",
