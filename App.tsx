@@ -52,12 +52,17 @@ import { ContributePage } from './components/contribute/ContributePage';
 import { PricingPage } from './components/pricing/PricingPage';
 import { FreeToolsPage } from './components/tools/FreeToolsPage';
 import { NadiaHealthcareHub } from './components/healthcare/NadiaHealthcareHub';
+import { HealthTrackerPage } from './components/healthcare/HealthTrackerPage';
 import { BottomNav } from './components/navigation/BottomNav';
 import { AuthProvider } from './lib/authContext';
 import { trackPageView } from './lib/analytics';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 const routeMeta: Record<string, { title: string; description: string }> = {
+  '/health-tracker': {
+    title: 'Free Family Health Tracker: Daily Medicine & BP/Sugar Log | Conflux AI',
+    description: 'Free bilingual (English & বাংলা) daily medicine checklist, BP & blood sugar log, and doctor visit card. 100% private in your phone browser — zero login, install to home screen.'
+  },
   '/healthcare/nadia': {
     title: 'Nadia District Healthcare Hub: Govt Hospitals, Helplines & Labs | Conflux AI',
     description: 'Verified Nadia healthcare directory (English & বাংলা): official emergency helplines (112/108/102/Swasthya Sathi), 14 govt hospitals & BPHCs, diagnostic labs & dental clinics.'
@@ -489,6 +494,7 @@ const App: React.FC = () => {
           <Route path="/submit-business" element={<BusinessSubmissionPage />} />
           <Route path="/apply" element={<BusinessSubmissionPage />} />
           <Route path="/healthcare/nadia" element={<NadiaHealthcareHub />} />
+          <Route path="/health-tracker" element={<HealthTrackerPage />} />
           <Route path="/tools" element={<FreeToolsPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/subscription" element={<PricingPage />} />

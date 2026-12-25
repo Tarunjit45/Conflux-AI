@@ -3171,6 +3171,24 @@ const staticPages = [
     `
   },
   {
+    path: '/health-tracker',
+    title: 'Free Family Health Tracker: Daily Medicine & BP/Sugar Log | Conflux AI',
+    desc: 'Free bilingual (English & বাংলা) daily medicine checklist, BP & blood sugar log, and doctor visit card. 100% private in your phone browser — zero login, install to home screen.',
+    body: `
+    <div id="root">
+      <main style="max-width: 960px; margin: 0 auto; padding: 60px 20px; font-family: 'Inter', sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">Daily Family Health Tracker (English &amp; বাংলা) — Conflux AI</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6; margin-bottom: 24px;">
+          Free, no-login daily health diary saved 100% locally on your phone: morning, afternoon &amp; night medicine checklist (auto-resets daily IST), BP &amp; blood sugar trend log, family profiles (Myself, Maa, Baba), doctor visit &amp; emergency card, and 1-tap WhatsApp summary.
+        </p>
+        <p style="font-size: 13px; color: #64748b;">
+          Personal tracking tool only — not medical advice or a prescription service. Always confirm with a qualified doctor or call 112 / 108 in an emergency.
+        </p>
+      </main>
+    </div>
+    `
+  },
+  {
     path: '/tools',
     title: 'Free Local Tools: WhatsApp QR, GST/EMI & 2027 WB Holidays | Conflux AI',
     desc: 'Free everyday tools for West Bengal shopkeepers and citizens: WhatsApp link & printable QR generator, GST/margin/EMI calculator, and 2027 West Bengal bank holiday checker.',

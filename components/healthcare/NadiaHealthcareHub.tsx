@@ -17,7 +17,9 @@ import {
   ArrowRight,
   Globe,
   CheckCircle2,
-  Info
+  Info,
+  Clock,
+  Pill
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import staticBusinessesJson from '../../public/data/businesses.json';
@@ -106,6 +108,75 @@ const extractHighlights = (b: ConfluxBusiness): string[] => {
   return tags.slice(0, 4);
 };
 
+type OpdStatus = 'TODAY' | 'NOT_TODAY' | 'BY_APPOINTMENT' | 'UNVERIFIED';
+
+const DAY_INDEX: Record<string, number> = {
+  sun: 0,
+  sunday: 0,
+  mon: 1,
+  monday: 1,
+  tue: 2,
+  tues: 2,
+  tuesday: 2,
+  wed: 3,
+  wednesday: 3,
+  thu: 4,
+  thur: 4,
+  thurs: 4,
+  thursday: 4,
+  fri: 5,
+  friday: 5,
+  sat: 6,
+  saturday: 6
+};
+
+const getIstNowInfo = () => {
+  const iso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const weekday = dt.getUTCDay();
+  const nthWeekday = Math.ceil(d / 7);
+  const display = dt.toLocaleDateString('en-IN', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short'
+  });
+  const isChristmas = m === 12 && d === 25;
+  return { iso, y, m, d, weekday, nthWeekday, display, isChristmas };
+};
+
+const checkOpdToday = (schedule: string | undefined, weekday: number, nthWeekday: number): OpdStatus => {
+  if (!schedule) return 'UNVERIFIED';
+  const s = schedule.toLowerCase();
+  if (s.includes('by appointment') && !/\b(mon|tue|wed|thu|fri|sat|sun|daily)\b/.test(s)) {
+    return 'BY_APPOINTMENT';
+  }
+  if (s.includes('daily') || (s.includes('mon') && s.includes('sun'))) {
+    return 'TODAY';
+  }
+  if (/monday\s*[–-]\s*friday|mon\s*[–-]\s*fri/.test(s)) {
+    return weekday >= 1 && weekday <= 5 ? 'TODAY' : 'NOT_TODAY';
+  }
+  const nthMatch = s.match(/1st\s*(?:&|and)\s*3rd\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/);
+  if (nthMatch) {
+    const targetDay = DAY_INDEX[nthMatch[1]];
+    return weekday === targetDay && (nthWeekday === 1 || nthWeekday === 3) ? 'TODAY' : 'NOT_TODAY';
+  }
+  const matchedDays = new Set<number>();
+  Object.entries(DAY_INDEX).forEach(([token, idx]) => {
+    const re = new RegExp(`\\b${token}\\b`, 'i');
+    if (re.test(s)) matchedDays.add(idx);
+  });
+  if (matchedDays.size === 0) return 'UNVERIFIED';
+  return matchedDays.has(weekday) ? 'TODAY' : 'NOT_TODAY';
+};
+
 export const NadiaHealthcareHub: React.FC = () => {
   const [lang, setLang] = useState<Lang>('en');
   const [cityFilter, setCityFilter] = useState<string>('ALL');
@@ -113,14 +184,33 @@ export const NadiaHealthcareHub: React.FC = () => {
   const [query, setQuery] = useState('');
   const [specialtyFilter, setSpecialtyFilter] = useState<string>('ALL');
   const [docCityFilter, setDocCityFilter] = useState<string>('ALL');
+  const [sittingTodayOnly, setSittingTodayOnly] = useState<boolean>(false);
+
+  const istToday = useMemo(() => getIstNowInfo(), []);
+
+  const sittingTodayCount = useMemo(() => {
+    return NADIA_DOCTORS.filter((d) =>
+      d.chambers.some((c) => checkOpdToday(c.opdSchedule, istToday.weekday, istToday.nthWeekday) === 'TODAY')
+    ).length;
+  }, [istToday.weekday, istToday.nthWeekday]);
 
   const filteredDoctors = useMemo(() => {
     return NADIA_DOCTORS.filter((d) => {
       if (specialtyFilter !== 'ALL' && d.specialtySlug !== specialtyFilter) return false;
       if (docCityFilter !== 'ALL' && !d.chambers.some((c) => c.city === docCityFilter)) return false;
+      if (
+        sittingTodayOnly &&
+        !d.chambers.some(
+          (c) =>
+            (docCityFilter === 'ALL' || c.city === docCityFilter) &&
+            checkOpdToday(c.opdSchedule, istToday.weekday, istToday.nthWeekday) === 'TODAY'
+        )
+      ) {
+        return false;
+      }
       return true;
     });
-  }, [specialtyFilter, docCityFilter]);
+  }, [specialtyFilter, docCityFilter, sittingTodayOnly, istToday.weekday, istToday.nthWeekday]);
 
   const doctorTownCounts = useMemo(() => {
     const map: Record<string, number> = {};
@@ -227,6 +317,26 @@ export const NadiaHealthcareHub: React.FC = () => {
               ? 'Official emergency helplines, government hospitals, verified public portals (blood bank & Swasthya Sathi), diagnostic labs, and dental clinics across Nadia.'
               : 'জরুরি হেল্পলাইন, সরকারি হাসপাতাল, রক্তের ব্যাংক ও স্বাস্থ্যসাথী পোর্টাল, ডায়াগনস্টিক ল্যাব এবং ডেন্টাল ক্লিনিকের নির্ভরযোগ্য তথ্য।'}
           </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href="#doctors"
+              onClick={() => setSittingTodayOnly(true)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+            >
+              <Clock size={13} />
+              {lang === 'en'
+                ? `Published OPD Today (${sittingTodayCount})`
+                : `আজ ওপিডি তালিকাভুক্ত (${sittingTodayCount})`}
+            </a>
+            <Link
+              to="/health-tracker"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-semibold transition-colors"
+            >
+              <Pill size={13} />
+              {lang === 'en' ? 'Daily Medicine & BP Tracker (Free)' : 'দৈনিক ওষুধ ও বিপি ডায়েরি (ফ্রি)'}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -488,6 +598,42 @@ export const NadiaHealthcareHub: React.FC = () => {
               : 'বর্তমানে অফিসিয়াল ওয়েবসাইট থেকে যাচাইকৃত শহর: কল্যাণী, নবদ্বীপ, চাকদহ, রানাঘাট ও কৃষ্ণনগর। শান্তিপুর, তেহট্ট, করিমপুর, হরিণঘাটা, বীরনগর ও বগুলার তথ্য যাচাইয়ের পর যোগ করা হবে।'}
           </p>
 
+          {/* Sitting Today Highlight Strip */}
+          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5 text-xs">
+              <div className="font-bold text-emerald-950 flex flex-wrap items-center gap-2">
+                <Clock size={14} className="text-emerald-700 shrink-0" />
+                <span>
+                  {lang === 'en'
+                    ? `Today (${istToday.display}): ${sittingTodayCount} doctor chambers match published OPD days`
+                    : `আজ (${istToday.display}): ${sittingTodayCount} জন ডাক্তারের প্রকাশিত ওপিডি দিন মিলছে`}
+                </span>
+              </div>
+              <p className="text-[11px] text-emerald-900/85">
+                {istToday.isChristmas
+                  ? lang === 'en'
+                    ? 'Note: Today is Christmas Day (25 Dec) — government OPDs and many private chambers may be closed. Always call before travelling.'
+                    : 'বিশেষ দ্রষ্টব্য: আজ বড়দিন (২৫ ডিসেম্বর) — সরকারি ওপিডি ও অনেক প্রাইভেট চেম্বার বন্ধ থাকতে পারে। যাওয়ার আগে ফোন করে নিন।'
+                  : lang === 'en'
+                    ? 'Based only on officially published schedules. Always call the booking phone before travelling.'
+                    : 'অফিশিয়াল প্রকাশিত সময়সূচি অনুযায়ী। যাওয়ার আগে অবশ্যই ফোনে নিশ্চিত করে নিন।'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSittingTodayOnly((v) => !v)}
+              className={`px-4 py-2 rounded-full text-xs font-bold shrink-0 cursor-pointer transition-colors self-start sm:self-auto ${
+                sittingTodayOnly
+                  ? 'bg-emerald-700 text-white hover:bg-emerald-800'
+                  : 'bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100/70'
+              }`}
+            >
+              {sittingTodayOnly
+                ? lang === 'en' ? 'Showing Today ✓' : 'আজকের তালিকা চালু ✓'
+                : lang === 'en' ? 'Show Only Today' : 'শুধু আজকের ডাক্তার দেখুন'}
+            </button>
+          </div>
+
           {/* Specialty Chips */}
           <div className="flex flex-wrap gap-2">
             <button
@@ -560,8 +706,13 @@ export const NadiaHealthcareHub: React.FC = () => {
                             <span className="font-normal text-slate-500 capitalize">({ch.city})</span>
                           </div>
                           {ch.opdSchedule && (
-                            <div className="text-[11px] text-emerald-700 font-medium">
-                              {lang === 'en' ? 'Published OPD:' : 'ওপিডি:'} {ch.opdSchedule}
+                            <div className="text-[11px] text-emerald-700 font-medium flex flex-wrap items-center gap-1.5">
+                              <span>{lang === 'en' ? 'Published OPD:' : 'ওপিডি:'} {ch.opdSchedule}</span>
+                              {checkOpdToday(ch.opdSchedule, istToday.weekday, istToday.nthWeekday) === 'TODAY' && (
+                                <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[9px] font-bold uppercase tracking-wide">
+                                  {lang === 'en' ? 'Matches Today' : 'আজ তালিকাভুক্ত'}
+                                </span>
+                              )}
                             </div>
                           )}
                           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">

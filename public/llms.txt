@@ -4,6 +4,7 @@
 
 ## Primary Flagship Hub
 - [Nadia District Healthcare Hub (English & বাংলা)](https://www.confluxai.in/healthcare/nadia): Official emergency helplines (112, 108, 102, Swasthya Sathi 18003455384, Tele-MANAS 14416), 14 government hospitals & BPHCs (AIIMS Kalyani, COMJNMH / JNM Hospital, Nadia District Hospital, Chakdaha SGH, Tehatta SDH, and rural hospitals), 4 private hospitals/nursing homes, 13 diagnostic/imaging centres (MRI, CT scan, ultrasound, pathology), 5 dental clinics, and 56 source-verified specialists across 12 medical specialties (Kalyani, Nabadwip, Chakdaha, Ranaghat & Krishnanagar) (no fabricated ratings or rankings).
+- [Free Daily Family Health Tracker (English & বাংলা)](https://www.confluxai.in/health-tracker): No-login, 100% phone-local daily medicine checklist, BP & blood sugar log, family profiles, and 1-tap WhatsApp summary (installable via manifest.json).
 - [Discover Directory](https://www.confluxai.in/discover): Searchable directory of 44 published West Bengal listings (37 in Nadia).
 - [Live Read-Only JSON Search API](https://www.confluxai.in/api/graph/search): Query published directory records (supports `?district=nadia`, `?city=kalyani`, `?city=ranaghat`, `?city=krishnanagar`, `?city=raiganj`, `?q=...`).
 

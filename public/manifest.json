@@ -1,0 +1,41 @@
+{
+  "name": "Conflux AI — Nadia Health & Local Tools",
+  "short_name": "Conflux Health",
+  "description": "Free bilingual (English & বাংলা) daily medicine checklist, BP/sugar log, and verified Nadia District healthcare directory. Zero login, saved locally on your phone.",
+  "start_url": "/health-tracker",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "lang": "en-IN",
+  "categories": ["health", "medical", "utilities"],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Health Tracker",
+      "short_name": "Health Log",
+      "url": "/health-tracker",
+      "icons": [{ "src": "/logo.png", "sizes": "1024x1024", "type": "image/png" }]
+    },
+    {
+      "name": "Nadia Healthcare Hub",
+      "short_name": "Nadia Health",
+      "url": "/healthcare/nadia",
+      "icons": [{ "src": "/logo.png", "sizes": "1024x1024", "type": "image/png" }]
+    },
+    {
+      "name": "Free Daily Tools",
+      "short_name": "Tools",
+      "url": "/tools",
+      "icons": [{ "src": "/logo.png", "sizes": "1024x1024", "type": "image/png" }]
+    }
+  ]
+}

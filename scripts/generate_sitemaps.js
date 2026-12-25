@@ -55,6 +55,7 @@ const staticRoutes = [
   { url: 'https://confluxai.in/blog', changefreq: 'daily', priority: '0.9' },
   { url: 'https://confluxai.in/discover', changefreq: 'daily', priority: '1.0' },
   { url: 'https://confluxai.in/healthcare/nadia', changefreq: 'daily', priority: '0.95' },
+  { url: 'https://confluxai.in/health-tracker', changefreq: 'daily', priority: '0.95' },
   { url: 'https://confluxai.in/tools', changefreq: 'daily', priority: '0.9' },
   { url: 'https://confluxai.in/my-local', changefreq: 'daily', priority: '0.9' },
   { url: 'https://confluxai.in/onboarding', changefreq: 'weekly', priority: '0.8' },

@@ -11,6 +11,7 @@ const Footer: React.FC<{ siteLogo: string | null }> = ({ siteLogo }) => {
       links: [
         { name: "Discover Businesses", path: "/discover" },
         { name: "Nadia Healthcare Hub", path: "/healthcare/nadia" },
+        { name: "Daily Health Tracker", path: "/health-tracker" },
         { name: "Free Daily Tools", path: "/tools" },
         { name: "West Bengal Locations", path: "/locations" },
         { name: "Nadia District Hub", path: "/locations/west-bengal/nadia" },

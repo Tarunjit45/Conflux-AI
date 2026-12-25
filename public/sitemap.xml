@@ -247,6 +247,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://confluxai.in/health-tracker</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://confluxai.in/tools</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
