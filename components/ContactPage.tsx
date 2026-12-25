@@ -61,8 +61,8 @@ const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-[11px] text-slate-500 font-bold uppercase tracking-wider">WhatsApp Direct</div>
-                  <a href="https://wa.me/919734433100" target="_blank" rel="noopener noreferrer" className="text-slate-900 font-bold text-sm hover:text-emerald-600 transition-colors">
-                    +91 97344 33100
+                  <a href="https://wa.me/919641986575" target="_blank" rel="noopener noreferrer" className="text-slate-900 font-bold text-sm hover:text-emerald-600 transition-colors">
+                    +91 96419 86575
                   </a>
                 </div>
               </div>

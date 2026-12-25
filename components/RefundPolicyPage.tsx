@@ -229,7 +229,7 @@ const RefundPolicyPage: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone size={15} className="text-blue-600 shrink-0" />
-                  <span>Phone / WhatsApp: <a href="tel:+919734433100" className="text-blue-600 font-bold hover:underline">+91 97344 33100</a></span>
+                  <span>Phone / WhatsApp: <a href="tel:+919641986575" className="text-blue-600 font-bold hover:underline">+91 96419 86575</a></span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <MapPin size={15} className="text-blue-600 shrink-0" />

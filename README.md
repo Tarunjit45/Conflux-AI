@@ -170,7 +170,7 @@ For an exhaustive guide covering every subsystem, registrar adapter, data schema
 * **Headquarters:** Kolkata, West Bengal 700001, India (Remote-First Platform)
 * **General Inquiries:** `contact@confluxai.in`
 * **Founder Contact:** `founder@confluxai.in`
-* **Phone / WhatsApp:** `+91 97344 33100` / `+91 89725 17557`
+* **Phone / WhatsApp:** `+91 96419 86575` / `+91 89725 17557`
 
 ---
 

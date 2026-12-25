@@ -92,7 +92,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               <div className="font-bold text-slate-900">Conflux AI (Platform Operations)</div>
               <div>Entity Status: Individual Proprietorship Registered in West Bengal, India</div>
               <div>Operating Office: Kolkata, West Bengal 700001, India</div>
-              <div>Official Contact: <a href="mailto:contact@confluxai.in" className="text-blue-600 font-semibold underline">contact@confluxai.in</a> | Phone: +91 97344 33100</div>
+              <div>Official Contact: <a href="mailto:contact@confluxai.in" className="text-blue-600 font-semibold underline">contact@confluxai.in</a> | Phone: +91 96419 86575</div>
               <div>Designated Privacy &amp; Grievance Officer: <a href="mailto:privacy@confluxai.in" className="text-blue-600 font-semibold underline">privacy@confluxai.in</a></div>
             </div>
           </section>
@@ -285,7 +285,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone size={15} className="text-blue-600 shrink-0" />
-                  <span>Phone: <a href="tel:+919734433100" className="text-blue-600 font-bold hover:underline">+91 97344 33100</a></span>
+                  <span>Phone: <a href="tel:+919641986575" className="text-blue-600 font-bold hover:underline">+91 96419 86575</a></span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <MapPin size={15} className="text-blue-600 shrink-0" />
