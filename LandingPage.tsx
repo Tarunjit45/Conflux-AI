@@ -11,7 +11,9 @@ import {
   MapPin,
   BarChart3,
   Zap,
-  FileCheck2
+  FileCheck2,
+  Pill,
+  Stethoscope
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -102,6 +104,57 @@ const LandingPage: React.FC = () => {
       {/* 1. Calm Editorial Hero */}
       <Hero />
 
+      {/* 1B. Flagship Daily Health Utilities Spotlight */}
+      <section className="py-8 sm:py-10 px-4 sm:px-6 lg:px-10 bg-white border-t border-slate-200/70">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Link
+            to="/health-tracker"
+            className="group p-5 sm:p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 hover:border-emerald-400 hover:bg-emerald-50 transition-all flex items-start justify-between gap-4"
+          >
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                <Pill size={20} />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase tracking-wide">
+                  Free &bull; No Login &bull; বাংলা / EN
+                </span>
+                <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-950 group-hover:text-emerald-800 transition-colors">
+                  Daily Family Health Tracker
+                </h2>
+                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  Tick morning/afternoon/night medicines, log BP &amp; blood sugar, share on WhatsApp, and add to your phone home screen.
+                </p>
+              </div>
+            </div>
+            <ArrowRight size={18} className="text-emerald-700 shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+
+          <Link
+            to="/healthcare/nadia"
+            className="group p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-400 hover:bg-white transition-all flex items-start justify-between gap-4"
+          >
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-slate-950 text-white flex items-center justify-center shrink-0">
+                <Stethoscope size={20} />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold uppercase tracking-wide">
+                  Nadia District &bull; Verified
+                </span>
+                <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-950 group-hover:text-blue-700 transition-colors">
+                  Nadia Healthcare Hub &amp; Sitting Today
+                </h2>
+                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  Official emergency helplines (112/108/Swasthya Sathi), 37 facilities, and 56 source-verified specialists with published OPD days.
+                </p>
+              </div>
+            </div>
+            <ArrowRight size={18} className="text-slate-700 shrink-0 mt-1 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </div>
+      </section>
+
       {/* 2. Featured 2027 Local Guides (Best Asset Front & Center) */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-slate-50/70 border-y border-slate-200/70">
         <div className="max-w-6xl mx-auto">
@@ -121,7 +174,7 @@ const LandingPage: React.FC = () => {
               to="/blog"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-blue-700 transition-colors shrink-0"
             >
-              <span>All 67 guides</span>
+              <span>All 71 guides</span>
               <ArrowRight size={15} />
             </Link>
           </div>

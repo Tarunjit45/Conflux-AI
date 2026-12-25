@@ -15,7 +15,9 @@ import {
   Printer,
   CheckCircle2,
   XCircle,
-  Search
+  Search,
+  Pill,
+  ArrowRight
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { RevenueBanner } from '../common/RevenueBanner';
@@ -262,6 +264,17 @@ export const FreeToolsPage: React.FC = () => {
                 <span>{label}</span>
               </button>
             ))}
+          </div>
+
+          <div className="mt-4">
+            <Link
+              to="/health-tracker"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-semibold transition-colors"
+            >
+              <Pill size={13} />
+              <span>New: Free Daily Medicine &amp; BP/Sugar Tracker (বাংলা / EN)</span>
+              <ArrowRight size={13} />
+            </Link>
           </div>
         </div>
       </section>

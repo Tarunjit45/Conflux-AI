@@ -22,6 +22,7 @@ const Navbar: React.FC<NavbarProps> = ({ customLogo }) => {
 
   const navItems = [
     { name: 'Guides', path: '/blog' },
+    { name: 'Health Log', path: '/health-tracker' },
     { name: 'Tools', path: '/tools' },
     { name: 'Free Audit', path: '/business/audit' },
     { name: 'Discover', path: '/discover' },
@@ -60,7 +61,7 @@ const Navbar: React.FC<NavbarProps> = ({ customLogo }) => {
           </Link>
 
           {/* Center Nav */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-100/75 border border-slate-200/70 rounded-full p-1">
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-slate-100/75 border border-slate-200/70 rounded-full p-1">
             {navItems.map((item) => {
               const active =
                 pathname === item.path || (item.path !== '/' && pathname.startsWith(item.path));
@@ -68,7 +69,7 @@ const Navbar: React.FC<NavbarProps> = ({ customLogo }) => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all ${
+                  className={`px-2.5 lg:px-3.5 py-1.5 rounded-full text-[12px] lg:text-[13px] font-medium whitespace-nowrap transition-all ${
                     active
                       ? 'bg-white text-slate-950 font-semibold shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
@@ -138,6 +139,17 @@ const Navbar: React.FC<NavbarProps> = ({ customLogo }) => {
             className="fixed inset-x-0 top-16 z-[95] bg-white/98 backdrop-blur-xl border-b border-slate-200 shadow-2xl p-5 md:hidden flex flex-col gap-3 font-inter"
           >
             <div className="flex flex-col gap-1">
+              <Link
+                to="/healthcare/nadia"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`text-[15px] font-semibold py-2.5 px-3.5 rounded-xl transition-colors ${
+                  pathname === '/healthcare/nadia'
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-emerald-50 text-emerald-900 border border-emerald-200/70'
+                }`}
+              >
+                Nadia Healthcare Hub
+              </Link>
               {navItems.map((item) => {
                 const active =
                   pathname === item.path || (item.path !== '/' && pathname.startsWith(item.path));

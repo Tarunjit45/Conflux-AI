@@ -9,6 +9,7 @@
 - [Live Read-Only JSON Search API](https://www.confluxai.in/api/graph/search): Query published directory records (supports `?district=nadia`, `?city=kalyani`, `?city=ranaghat`, `?city=krishnanagar`, `?city=raiganj`, `?q=...`).
 
 ## 2027 Nadia Healthcare Guides
+- [Free Bengali & English Medicine Reminder & BP/Sugar Log (2027)](https://www.confluxai.in/blog/free-bengali-english-medicine-reminder-bp-sugar-log-2027): Step-by-step guide to using the free phone-local family health tracker, installing it on Android/iPhone, and connecting back to Nadia doctors & labs.
 - [Best Hospitals & Diagnostic Labs in Kalyani (2027)](https://www.confluxai.in/blog/best-hospitals-diagnostic-labs-kalyani-2027): AIIMS Kalyani, JNM Hospital, MMNH, Rainbow Specialty Hospital (CT/Dialysis/ICU/NICU), Kalyani Nursing Home, Agilus Diagnostics, EKO Imaging, Lifeline Medicity, and Swadesh Medical Hall Dental.
 - [Best Diagnostic & Imaging Centres in Krishnanagar (2027)](https://www.confluxai.in/blog/best-diagnostic-imaging-centres-krishnanagar-2027): Suraksha Diagnostic (MRI/CT), Vijaya Diagnostic, Quest Diagnostics, DR SKS (EKO Diagnostic), and Nadia Diagnostic Centre.
 - [Best Hospitals & Dental Clinics in Ranaghat (2027)](https://www.confluxai.in/blog/best-hospitals-dental-clinics-ranaghat-2027): Pratibha Nursing Home, Manorama Hospitex, Ranaghat Lions Trust Dental Clinic, Jadav Dutta Rural Hospital, and Aranghata RH (BPHC).
@@ -21,7 +22,7 @@
 - [Best Hotels & Lodges in Raiganj (2027)](https://www.confluxai.in/blog/best-hotels-lodges-raiganj-2027)
 - [Best Saree Shops & Handloom Weavers in Shantipur & Phulia (2027)](https://www.confluxai.in/blog/best-saree-shops-handloom-shantipur-phulia-2027)
 - [Best Coaching Centres in Kalyani (2027)](https://www.confluxai.in/blog/best-coaching-centres-kalyani-2027)
-- [All 70 Local Guides](https://www.confluxai.in/blog)
+- [All 71 Local Guides](https://www.confluxai.in/blog)
 - [XML Sitemap](https://www.confluxai.in/sitemap.xml)
 
 ## Data Integrity & Medical Disclaimer

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, MapPin, Building2, User } from 'lucide-react';
+import { Search, MapPin, Building2, User, Pill } from 'lucide-react';
 import { useAuth } from '../../lib/authContext';
 
 interface NavTab {
@@ -18,6 +18,12 @@ const NAV_TABS: NavTab[] = [
     icon: Search
   },
   {
+    id: 'health',
+    name: 'Health Log',
+    path: '/health-tracker',
+    icon: Pill
+  },
+  {
     id: 'locations',
     name: 'Locations',
     path: '/locations',
@@ -25,7 +31,7 @@ const NAV_TABS: NavTab[] = [
   },
   {
     id: 'business',
-    name: 'For Business',
+    name: 'Business',
     path: '/business',
     icon: Building2
   },
@@ -51,6 +57,9 @@ export const BottomNav: React.FC = () => {
     if (tab.id === 'discover') {
       return pathname === '/discover' || pathname === '/';
     }
+    if (tab.id === 'health') {
+      return pathname.startsWith('/health-tracker') || pathname.startsWith('/healthcare');
+    }
     if (tab.id === 'locations') {
       return pathname.startsWith('/locations');
     }
@@ -75,7 +84,7 @@ export const BottomNav: React.FC = () => {
       aria-label="Mobile Bottom Navigation"
       className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)] transition-transform duration-200"
     >
-      <div className="grid grid-cols-4 h-14 items-stretch px-1">
+      <div className="grid grid-cols-5 h-14 items-stretch px-0.5">
         {NAV_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = isTabActive(tab);
@@ -97,7 +106,7 @@ export const BottomNav: React.FC = () => {
               >
                 <Icon size={18} strokeWidth={active ? 2.4 : 2} />
               </div>
-              <span className="text-[11px] font-inter tracking-tight leading-none">
+              <span className="text-[10px] font-inter tracking-tight leading-none whitespace-nowrap">
                 {tab.name}
               </span>
             </Link>
