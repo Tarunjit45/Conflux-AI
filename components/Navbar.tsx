@@ -22,6 +22,7 @@ const Navbar: React.FC<NavbarProps> = ({ customLogo }) => {
 
   const navItems = [
     { name: 'Guides', path: '/blog' },
+    { name: 'Tools', path: '/tools' },
     { name: 'Free Audit', path: '/business/audit' },
     { name: 'Discover', path: '/discover' },
     { name: 'Pricing', path: '/pricing' }
@@ -67,7 +68,7 @@ const Navbar: React.FC<NavbarProps> = ({ customLogo }) => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all ${
                     active
                       ? 'bg-white text-slate-950 font-semibold shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
