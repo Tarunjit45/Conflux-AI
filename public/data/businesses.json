@@ -2232,5 +2232,1346 @@
     "socialLinks": [],
     "createdAt": "2026-12-25T10:30:00.000Z",
     "updatedAt": "2026-12-25T10:30:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000001",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00001",
+    "slug": "agilus-diagnostics-block-a-kalyani",
+    "name": "Agilus Diagnostics - Block A, Kalyani",
+    "legalName": "Agilus Diagnostics",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Diagnostic Centre & Pathology Lab",
+    "services": [
+      "Diagnostic Testing",
+      "Pathology",
+      "Blood Testing"
+    ],
+    "landmark": "Block A, Kalyani",
+    "description": "Private Diagnostic Centre & Pathology Lab in Block A, Kalyani, Nadia, West Bengal. Services noted on official source include: Diagnostic Testing, Pathology, Blood Testing.",
+    "shortSummary": "Private Diagnostic Centre & Pathology Lab at Block A, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Agilus Diagnostics Official Centre Locator (checked 2026-12-25). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_agilus-diagnostics-block-a-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000001",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "Block A",
+      "landmark": "Block A, Kalyani",
+      "postalCode": "741235",
+      "fullAddress": "No. A9/133, Block A, Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_agilus-diagnostics-block-a-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000001",
+      "phone": "07942729048",
+      "websiteUrl": "https://labs.agilusdiagnostics.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Block%20A%2C%20Kalyani%20No.%20A9%2F133%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_agilus-diagnostics-block-a-kalyani_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000001",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Block%20A%2C%20Kalyani%20No.%20A9%2F133%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_agilus-diagnostics-block-a-kalyani_web",
+        "businessId": "p3000001-2027-4000-8000-000000000001",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://labs.agilusdiagnostics.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_agilus-diagnostics-block-a-kalyani_call",
+        "businessId": "p3000001-2027-4000-8000-000000000001",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "07942729048",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_agilus-diagnostics-block-a-kalyani",
+        "platform": "Agilus Diagnostics Official Centre Locator",
+        "url": "https://labs.agilusdiagnostics.com/agilus-diagnostics-kalyani-nadia-diagnostic-centre-nadia-kalyani-517950/Contact-Us",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000002",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00002",
+    "slug": "agilus-diagnostics-station-road-kalyani",
+    "name": "Agilus Diagnostics - Station Road, Kalyani",
+    "legalName": "Agilus Diagnostics",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Diagnostic Centre & Pathology Lab",
+    "services": [
+      "Diagnostic Testing",
+      "Pathology",
+      "Blood Testing"
+    ],
+    "landmark": "Opposite Majumder Millennium Nursing Home",
+    "description": "Private Diagnostic Centre & Pathology Lab in Station Road, Kalyani, Nadia, West Bengal. Services noted on official source include: Diagnostic Testing, Pathology, Blood Testing.",
+    "shortSummary": "Private Diagnostic Centre & Pathology Lab at Station Road, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Agilus Diagnostics Official Centre Locator (checked 2026-12-25). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_agilus-diagnostics-station-road-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000002",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "Station Road",
+      "landmark": "Opposite Majumder Millennium Nursing Home",
+      "postalCode": "741235",
+      "fullAddress": "No. A/9/3S, Station Road, Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_agilus-diagnostics-station-road-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000002",
+      "phone": "08037229055",
+      "websiteUrl": "https://labs.agilusdiagnostics.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Station%20Road%2C%20Kalyani%20No.%20A%2F9%2F3S%2C%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_agilus-diagnostics-station-road-kalyani_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000002",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Agilus%20Diagnostics%20-%20Station%20Road%2C%20Kalyani%20No.%20A%2F9%2F3S%2C%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_agilus-diagnostics-station-road-kalyani_web",
+        "businessId": "p3000001-2027-4000-8000-000000000002",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://labs.agilusdiagnostics.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_agilus-diagnostics-station-road-kalyani_call",
+        "businessId": "p3000001-2027-4000-8000-000000000002",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "08037229055",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_agilus-diagnostics-station-road-kalyani",
+        "platform": "Agilus Diagnostics Official Centre Locator",
+        "url": "https://labs.agilusdiagnostics.com/agilus-diagnostics-diagnostic-centre-kalyani-kalyani-493157/Contact-Us",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000003",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00003",
+    "slug": "eko-imaging-institute-kalyani",
+    "name": "EKO Imaging Institute - Kalyani",
+    "legalName": "EKO Diagnostic Pvt. Ltd.",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Imaging & Scan Centre",
+    "services": [
+      "Diagnostic Imaging Services"
+    ],
+    "landmark": "Beside SBI (IGC Branch)",
+    "description": "Private Imaging & Scan Centre in A Block, Kalyani, Nadia, West Bengal. Services noted on official source include: Diagnostic Imaging Services.",
+    "shortSummary": "Private Imaging & Scan Centre at A Block, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from EKO X-RAY Official Centre Directory (checked 2026-12-25). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_eko-imaging-institute-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000003",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "A Block",
+      "landmark": "Beside SBI (IGC Branch)",
+      "postalCode": "741235",
+      "fullAddress": "A 9/11 (S), Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_eko-imaging-institute-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000003",
+      "phone": "03325823227",
+      "websiteUrl": "https://ekoxray.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=EKO%20Imaging%20Institute%20-%20Kalyani%20A%209%2F11%20(S)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_eko-imaging-institute-kalyani_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000003",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=EKO%20Imaging%20Institute%20-%20Kalyani%20A%209%2F11%20(S)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_eko-imaging-institute-kalyani_web",
+        "businessId": "p3000001-2027-4000-8000-000000000003",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://ekoxray.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_eko-imaging-institute-kalyani_call",
+        "businessId": "p3000001-2027-4000-8000-000000000003",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "03325823227",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_eko-imaging-institute-kalyani",
+        "platform": "EKO X-RAY Official Centre Directory",
+        "url": "https://ekoxray.com/?p=contactus",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000004",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00004",
+    "slug": "lifeline-medicity-kalyani",
+    "name": "Lifeline Medicity",
+    "legalName": "Lifeline Medicity",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Pathology Laboratory",
+    "services": [
+      "Clinical Pathology",
+      "Histopathology",
+      "Cytopathology",
+      "Immunohistochemistry"
+    ],
+    "landmark": "Sector 8, Block A",
+    "description": "Private Pathology Laboratory in Block A, Sector 8, Kalyani, Nadia, West Bengal. Services noted on official source include: Clinical Pathology, Histopathology, Cytopathology, Immunohistochemistry. Additional published lines: 9331218255 / 9477026865.",
+    "shortSummary": "Private Pathology Laboratory at Block A, Sector 8, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Lifeline Medicity Official Website (checked 2026-12-25). Additional published lines: 9331218255 / 9477026865. Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_lifeline-medicity-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000004",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "Block A, Sector 8",
+      "landmark": "Sector 8, Block A",
+      "postalCode": "741235",
+      "fullAddress": "A-8/19, Sector 8, Block A, Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_lifeline-medicity-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000004",
+      "phone": "9331218255",
+      "websiteUrl": "https://lifelinemedicity.in/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lifeline%20Medicity%20A-8%2F19%2C%20Sector%208%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_lifeline-medicity-kalyani_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000004",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Lifeline%20Medicity%20A-8%2F19%2C%20Sector%208%2C%20Block%20A%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_lifeline-medicity-kalyani_web",
+        "businessId": "p3000001-2027-4000-8000-000000000004",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://lifelinemedicity.in/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_lifeline-medicity-kalyani_call",
+        "businessId": "p3000001-2027-4000-8000-000000000004",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "9331218255",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_lifeline-medicity-kalyani",
+        "platform": "Lifeline Medicity Official Website",
+        "url": "https://lifelinemedicity.in/pathology/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000005",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00005",
+    "slug": "majumder-millennium-nursing-home-kalyani",
+    "name": "Majumder Millennium Nursing Home & RDC (MMNH)",
+    "legalName": "Majumder Millennium Nursing Home & RDC Pvt Ltd",
+    "businessType": "HEALTHCARE",
+    "categoryId": "private-hospital",
+    "categoryName": "Private Multi-Specialty Nursing Home",
+    "services": [
+      "General Medicine",
+      "Chest Medicine",
+      "Cardiology",
+      "Neurology",
+      "Gynaecology",
+      "Oncology",
+      "Orthopaedics",
+      "Radiology",
+      "Surgery"
+    ],
+    "landmark": "Near Kalyani Railway Station",
+    "description": "Private Multi-Specialty Nursing Home in Kalyani Station Road, Kalyani, Nadia, West Bengal. Services noted on official source include: General Medicine, Chest Medicine, Cardiology, Neurology, Gynaecology, Oncology, Orthopaedics, Radiology, Surgery. Swasthya Sathi listed on official website (reconfirm active empanelment before admission). NABH mentioned on official website (verify active scope directly). Additional published lines: 03325820685 / 03325808354 / 8100560994.",
+    "shortSummary": "Private Multi-Specialty Nursing Home at Kalyani Station Road, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from MMNH Official Website (checked 2026-12-25). Swasthya Sathi listed on official website (reconfirm active empanelment before admission). NABH mentioned on official website (verify active scope directly). Additional published lines: 03325820685 / 03325808354 / 8100560994. Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_majumder-millennium-nursing-home-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000005",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "Kalyani Station Road",
+      "landmark": "Near Kalyani Railway Station",
+      "postalCode": "741235",
+      "fullAddress": "A-9X/3 (CA), Kalyani Station Road, Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_majumder-millennium-nursing-home-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000005",
+      "phone": "03325820685",
+      "websiteUrl": "https://mmnh.in/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Majumder%20Millennium%20Nursing%20Home%20%26%20RDC%20(MMNH)%20A-9X%2F3%20(CA)%2C%20Kalyani%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_majumder-millennium-nursing-home-kalyani_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000005",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Majumder%20Millennium%20Nursing%20Home%20%26%20RDC%20(MMNH)%20A-9X%2F3%20(CA)%2C%20Kalyani%20Station%20Road%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_majumder-millennium-nursing-home-kalyani_web",
+        "businessId": "p3000001-2027-4000-8000-000000000005",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://mmnh.in/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_majumder-millennium-nursing-home-kalyani_call",
+        "businessId": "p3000001-2027-4000-8000-000000000005",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "03325820685",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_majumder-millennium-nursing-home-kalyani",
+        "platform": "MMNH Official Website",
+        "url": "https://mmnh.in/contact-us/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000006",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00006",
+    "slug": "rainbow-specialty-hospital-kalyani",
+    "name": "Rainbow Specialty Hospital",
+    "legalName": "Rainbow Specialty Hospital",
+    "businessType": "HEALTHCARE",
+    "categoryId": "private-hospital",
+    "categoryName": "Private Multi-Specialty Hospital",
+    "services": [
+      "Emergency Care",
+      "CT Scan",
+      "Dialysis",
+      "ICU",
+      "NICU",
+      "HDU",
+      "Operation Theatre",
+      "Outpatient Consultations",
+      "Diagnostics"
+    ],
+    "landmark": "Behind Bharat Petrol Pump",
+    "description": "Private Multi-Specialty Hospital in Central Park, Kalyani, Nadia, West Bengal. Services noted on official source include: Emergency Care, CT Scan, Dialysis, ICU, NICU, HDU, Operation Theatre, Outpatient Consultations, Diagnostics. NABH mentioned on official website (verify active scope directly). Additional published lines: 8274007051 / 8583845984.",
+    "shortSummary": "Private Multi-Specialty Hospital at Central Park, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Rainbow Specialty Hospital Official Website (checked 2026-12-25). NABH mentioned on official website (verify active scope directly). Additional published lines: 8274007051 / 8583845984. Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_rainbow-specialty-hospital-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000006",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "Central Park",
+      "landmark": "Behind Bharat Petrol Pump",
+      "postalCode": "741235",
+      "fullAddress": "B13/23(CA), Central Park, Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_rainbow-specialty-hospital-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000006",
+      "phone": "8274007051",
+      "websiteUrl": "https://www.rainbowcsh.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Rainbow%20Specialty%20Hospital%20B13%2F23(CA)%2C%20Central%20Park%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_rainbow-specialty-hospital-kalyani_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000006",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Rainbow%20Specialty%20Hospital%20B13%2F23(CA)%2C%20Central%20Park%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_rainbow-specialty-hospital-kalyani_web",
+        "businessId": "p3000001-2027-4000-8000-000000000006",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://www.rainbowcsh.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_rainbow-specialty-hospital-kalyani_call",
+        "businessId": "p3000001-2027-4000-8000-000000000006",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "8274007051",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_rainbow-specialty-hospital-kalyani",
+        "platform": "Rainbow Specialty Hospital Official Website",
+        "url": "https://www.rainbowcsh.com/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000007",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00007",
+    "slug": "kalyani-nursing-home-nadia",
+    "name": "Kalyani Nursing Home",
+    "legalName": "Kalyani Nursing Home",
+    "businessType": "HEALTHCARE",
+    "categoryId": "private-hospital",
+    "categoryName": "Private Nursing Home",
+    "services": [
+      "Maternity Care",
+      "Nursing Home Services"
+    ],
+    "landmark": "B Block, Kalyani",
+    "description": "Private Nursing Home in B Block, Kalyani, Nadia, West Bengal. Services noted on official source include: Maternity Care, Nursing Home Services.",
+    "shortSummary": "Private Nursing Home at B Block, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Kalyani Nursing Home Official Website (checked 2026-12-25). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_kalyani-nursing-home-nadia",
+      "businessId": "p3000001-2027-4000-8000-000000000007",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "B Block",
+      "landmark": "B Block, Kalyani",
+      "postalCode": "741235",
+      "fullAddress": "B-8/37 (C.A), Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_kalyani-nursing-home-nadia",
+      "businessId": "p3000001-2027-4000-8000-000000000007",
+      "phone": "03325828745",
+      "websiteUrl": "https://kalyaninursinghome.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kalyani%20Nursing%20Home%20B-8%2F37%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_kalyani-nursing-home-nadia_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000007",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Kalyani%20Nursing%20Home%20B-8%2F37%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_kalyani-nursing-home-nadia_web",
+        "businessId": "p3000001-2027-4000-8000-000000000007",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://kalyaninursinghome.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_kalyani-nursing-home-nadia_call",
+        "businessId": "p3000001-2027-4000-8000-000000000007",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "03325828745",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_kalyani-nursing-home-nadia",
+        "platform": "Kalyani Nursing Home Official Website",
+        "url": "https://kalyaninursinghome.com/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000008",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00008",
+    "slug": "swadesh-medical-hall-dental-kalyani",
+    "name": "Swadesh Medical Hall - Dental Consultation",
+    "legalName": "Swadesh Medical Hall",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Dental Consultation Centre",
+    "services": [
+      "Dental Consultations",
+      "General Dentistry",
+      "Paediatric Dentistry",
+      "Orthodontic Consultations"
+    ],
+    "landmark": "Near Central Park, Old Police Station",
+    "description": "Dental Consultation Centre in B Block, Kalyani, Nadia, West Bengal. Services noted on official source include: Dental Consultations, General Dentistry, Paediatric Dentistry, Orthodontic Consultations. Additional published lines: 8336971217 / 8336971218.",
+    "shortSummary": "Dental Consultation Centre at B Block, Kalyani, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Swadesh Medical Hall Official Website (checked 2026-12-25). Additional published lines: 8336971217 / 8336971218. Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_swadesh-medical-hall-dental-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000008",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "kalyani",
+      "locality": "B Block",
+      "landmark": "Near Central Park, Old Police Station",
+      "postalCode": "741235",
+      "fullAddress": "B-9/20 (C.A), Kalyani, Nadia, West Bengal 741235",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_swadesh-medical-hall-dental-kalyani",
+      "businessId": "p3000001-2027-4000-8000-000000000008",
+      "phone": "8336971217",
+      "websiteUrl": "https://swadeshmedical.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Swadesh%20Medical%20Hall%20-%20Dental%20Consultation%20B-9%2F20%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_swadesh-medical-hall-dental-kalyani_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000008",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Swadesh%20Medical%20Hall%20-%20Dental%20Consultation%20B-9%2F20%20(C.A)%2C%20Kalyani%2C%20Nadia%2C%20West%20Bengal%20741235",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_swadesh-medical-hall-dental-kalyani_web",
+        "businessId": "p3000001-2027-4000-8000-000000000008",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://swadeshmedical.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_swadesh-medical-hall-dental-kalyani_call",
+        "businessId": "p3000001-2027-4000-8000-000000000008",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "8336971217",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_swadesh-medical-hall-dental-kalyani",
+        "platform": "Swadesh Medical Hall Official Website",
+        "url": "https://swadeshmedical.com/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000009",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00009",
+    "slug": "dr-sks-diagnostic-centre-eko-krishnanagar",
+    "name": "DR SKS Diagnostic Centre (EKO Diagnostic)",
+    "legalName": "EKO Diagnostic Pvt. Ltd.",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Diagnostic & Imaging Centre",
+    "services": [
+      "Echocardiography",
+      "Ultrasonography",
+      "ECG",
+      "X-Ray",
+      "Pathology"
+    ],
+    "landmark": "Behind Sadar Hospital",
+    "description": "Private Diagnostic & Imaging Centre in Ward No. 18, Krishnanagar, Nadia, West Bengal. Services noted on official source include: Echocardiography, Ultrasonography, ECG, X-Ray, Pathology. Additional published lines: 7550850871 / 9083658606 / 9932644511.",
+    "shortSummary": "Private Diagnostic & Imaging Centre at Ward No. 18, Krishnanagar, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from EKO X-RAY Official Centre Directory (checked 2026-12-25). Additional published lines: 7550850871 / 9083658606 / 9932644511. Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_dr-sks-diagnostic-centre-eko-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000009",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "Ward No. 18",
+      "landmark": "Behind Sadar Hospital",
+      "postalCode": "741101",
+      "fullAddress": "32, Pandit Lakshmi Kanta Mitra Road, Ward No. 18, Krishnanagar, Nadia, West Bengal 741101",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_dr-sks-diagnostic-centre-eko-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000009",
+      "phone": "7550850871",
+      "websiteUrl": "https://ekoxray.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=DR%20SKS%20Diagnostic%20Centre%20(EKO%20Diagnostic)%2032%2C%20Pandit%20Lakshmi%20Kanta%20Mitra%20Road%2C%20Ward%20No.%2018%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_dr-sks-diagnostic-centre-eko-krishnanagar_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000009",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=DR%20SKS%20Diagnostic%20Centre%20(EKO%20Diagnostic)%2032%2C%20Pandit%20Lakshmi%20Kanta%20Mitra%20Road%2C%20Ward%20No.%2018%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_dr-sks-diagnostic-centre-eko-krishnanagar_web",
+        "businessId": "p3000001-2027-4000-8000-000000000009",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://ekoxray.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_dr-sks-diagnostic-centre-eko-krishnanagar_call",
+        "businessId": "p3000001-2027-4000-8000-000000000009",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "7550850871",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_dr-sks-diagnostic-centre-eko-krishnanagar",
+        "platform": "EKO X-RAY Official Centre Directory",
+        "url": "https://ekoxray.com/?p=krishnanagar",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000010",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00010",
+    "slug": "vijaya-diagnostic-centre-krishnanagar",
+    "name": "Vijaya Diagnostic Centre - Krishnanagar",
+    "legalName": "Vijaya Diagnostic Centre Limited",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Diagnostic Centre & Pathology Lab",
+    "services": [
+      "Pathology Testing",
+      "Radiology",
+      "Diagnostic Testing",
+      "Health Checkups"
+    ],
+    "landmark": "Opposite Government College",
+    "description": "Private Diagnostic Centre & Pathology Lab in M.M. Ghosh Street, Krishnanagar, Nadia, West Bengal. Services noted on official source include: Pathology Testing, Radiology, Diagnostic Testing, Health Checkups.",
+    "shortSummary": "Private Diagnostic Centre & Pathology Lab at M.M. Ghosh Street, Krishnanagar, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Vijaya Diagnostic Official Centre Locator (checked 2026-12-25). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_vijaya-diagnostic-centre-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000010",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "M.M. Ghosh Street",
+      "landmark": "Opposite Government College",
+      "postalCode": "741101",
+      "fullAddress": "Holding No. 39, Central Plaza, M.M. Ghosh Street, Opposite Government College, Krishnanagar, Nadia, West Bengal 741101",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_vijaya-diagnostic-centre-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000010",
+      "phone": "9063126517",
+      "websiteUrl": "https://www.vijayadiagnostic.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Vijaya%20Diagnostic%20Centre%20-%20Krishnanagar%20Holding%20No.%2039%2C%20Central%20Plaza%2C%20M.M.%20Ghosh%20Street%2C%20Opposite%20Government%20College%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_vijaya-diagnostic-centre-krishnanagar_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000010",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Vijaya%20Diagnostic%20Centre%20-%20Krishnanagar%20Holding%20No.%2039%2C%20Central%20Plaza%2C%20M.M.%20Ghosh%20Street%2C%20Opposite%20Government%20College%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_vijaya-diagnostic-centre-krishnanagar_web",
+        "businessId": "p3000001-2027-4000-8000-000000000010",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://www.vijayadiagnostic.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_vijaya-diagnostic-centre-krishnanagar_call",
+        "businessId": "p3000001-2027-4000-8000-000000000010",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "9063126517",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_vijaya-diagnostic-centre-krishnanagar",
+        "platform": "Vijaya Diagnostic Official Centre Locator",
+        "url": "https://www.vijayadiagnostic.com/find-a-centre/krishna-nagar",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000011",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00011",
+    "slug": "quest-diagnostics-krishnanagar",
+    "name": "Quest Diagnostics - Krishnanagar",
+    "legalName": "Quest Diagnostics",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Diagnostic & Pathology Centre",
+    "services": [
+      "Pathology",
+      "X-Ray",
+      "Ultrasonography",
+      "Echocardiography",
+      "Cardiology Diagnostics",
+      "Neurology Diagnostics",
+      "PFT"
+    ],
+    "landmark": "Abhishikta Apartment",
+    "description": "Private Diagnostic & Pathology Centre in M.M. Ghosh Street, Krishnanagar, Nadia, West Bengal. Services noted on official source include: Pathology, X-Ray, Ultrasonography, Echocardiography, Cardiology Diagnostics, Neurology Diagnostics, PFT. NABL mentioned on official website (verify active scope directly). Additional published lines: 9332701212 / 9332701215.",
+    "shortSummary": "Private Diagnostic & Pathology Centre at M.M. Ghosh Street, Krishnanagar, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Quest Diagnostics Official Website (checked 2026-12-25). NABL mentioned on official website (verify active scope directly). Additional published lines: 9332701212 / 9332701215. Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_quest-diagnostics-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000011",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "M.M. Ghosh Street",
+      "landmark": "Abhishikta Apartment",
+      "postalCode": "741101",
+      "fullAddress": "Abhishikta Apartment, 42 M.M. Ghosh Street, Krishnanagar, Nadia, West Bengal 741101",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_quest-diagnostics-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000011",
+      "phone": "9332701212",
+      "websiteUrl": "https://www.questdiagnostics.org.in/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Quest%20Diagnostics%20-%20Krishnanagar%20Abhishikta%20Apartment%2C%2042%20M.M.%20Ghosh%20Street%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_quest-diagnostics-krishnanagar_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000011",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Quest%20Diagnostics%20-%20Krishnanagar%20Abhishikta%20Apartment%2C%2042%20M.M.%20Ghosh%20Street%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_quest-diagnostics-krishnanagar_web",
+        "businessId": "p3000001-2027-4000-8000-000000000011",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://www.questdiagnostics.org.in/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_quest-diagnostics-krishnanagar_call",
+        "businessId": "p3000001-2027-4000-8000-000000000011",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "9332701212",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_quest-diagnostics-krishnanagar",
+        "platform": "Quest Diagnostics Official Website",
+        "url": "https://www.questdiagnostics.org.in/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000012",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00012",
+    "slug": "nadia-diagnostic-centre-krishnanagar",
+    "name": "Nadia Diagnostic Centre",
+    "legalName": "Nadia Diagnostic Centre",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Imaging & Scan Centre",
+    "services": [
+      "Digital X-Ray",
+      "Ultrasonography"
+    ],
+    "landmark": "Near Nadia Maternity & Nursing Home",
+    "description": "Private Imaging & Scan Centre in Kurchipota Lane, Krishnanagar, Nadia, West Bengal. Services noted on official source include: Digital X-Ray, Ultrasonography. Additional published lines: 03472255968 / 9647110020.",
+    "shortSummary": "Private Imaging & Scan Centre at Kurchipota Lane, Krishnanagar, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Nadia Diagnostic Centre Official Website (checked 2026-12-25). Additional published lines: 03472255968 / 9647110020. Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_nadia-diagnostic-centre-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000012",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "Kurchipota Lane",
+      "landmark": "Near Nadia Maternity & Nursing Home",
+      "postalCode": "741101",
+      "fullAddress": "61/1, Kurchipota Lane, Near Nadia Maternity & Nursing Home, Krishnanagar, Nadia, West Bengal 741101",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_nadia-diagnostic-centre-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000012",
+      "phone": "03472255968",
+      "websiteUrl": "https://nadiadiagnostic.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Nadia%20Diagnostic%20Centre%2061%2F1%2C%20Kurchipota%20Lane%2C%20Near%20Nadia%20Maternity%20%26%20Nursing%20Home%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_nadia-diagnostic-centre-krishnanagar_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000012",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Nadia%20Diagnostic%20Centre%2061%2F1%2C%20Kurchipota%20Lane%2C%20Near%20Nadia%20Maternity%20%26%20Nursing%20Home%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_nadia-diagnostic-centre-krishnanagar_web",
+        "businessId": "p3000001-2027-4000-8000-000000000012",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://nadiadiagnostic.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_nadia-diagnostic-centre-krishnanagar_call",
+        "businessId": "p3000001-2027-4000-8000-000000000012",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "03472255968",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_nadia-diagnostic-centre-krishnanagar",
+        "platform": "Nadia Diagnostic Centre Official Website",
+        "url": "https://nadiadiagnostic.com/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000013",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00013",
+    "slug": "suraksha-diagnostic-krishnanagar",
+    "name": "Suraksha Diagnostic - Krishnanagar",
+    "legalName": "Suraksha Diagnostic",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Private Diagnostic & Imaging Centre",
+    "services": [
+      "MRI",
+      "CT Scan",
+      "X-Ray",
+      "Ultrasound",
+      "Cardiology Diagnostics",
+      "Pathology",
+      "Radiology"
+    ],
+    "landmark": "Near Rabindra Bhaban, Ward No. 17",
+    "description": "Private Diagnostic & Imaging Centre in M.M. Ghosh Street, Krishnanagar, Nadia, West Bengal. Services noted on official source include: MRI, CT Scan, X-Ray, Ultrasound, Cardiology Diagnostics, Pathology, Radiology.",
+    "shortSummary": "Private Diagnostic & Imaging Centre at M.M. Ghosh Street, Krishnanagar, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Suraksha Diagnostics Official Centre Locator (checked 2026-12-25). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_suraksha-diagnostic-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000013",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "krishnanagar",
+      "locality": "M.M. Ghosh Street",
+      "landmark": "Near Rabindra Bhaban, Ward No. 17",
+      "postalCode": "741101",
+      "fullAddress": "60 & 62 M.M. Ghosh Street, Ward No. 17, Krishnanagar, Nadia, West Bengal 741101",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_suraksha-diagnostic-krishnanagar",
+      "businessId": "p3000001-2027-4000-8000-000000000013",
+      "phone": "03366191000",
+      "websiteUrl": "https://www.surakshanet.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Suraksha%20Diagnostic%20-%20Krishnanagar%2060%20%26%2062%20M.M.%20Ghosh%20Street%2C%20Ward%20No.%2017%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_suraksha-diagnostic-krishnanagar_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000013",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Suraksha%20Diagnostic%20-%20Krishnanagar%2060%20%26%2062%20M.M.%20Ghosh%20Street%2C%20Ward%20No.%2017%2C%20Krishnanagar%2C%20Nadia%2C%20West%20Bengal%20741101",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_suraksha-diagnostic-krishnanagar_web",
+        "businessId": "p3000001-2027-4000-8000-000000000013",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://www.surakshanet.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_suraksha-diagnostic-krishnanagar_call",
+        "businessId": "p3000001-2027-4000-8000-000000000013",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "03366191000",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_suraksha-diagnostic-krishnanagar",
+        "platform": "Suraksha Diagnostics Official Centre Locator",
+        "url": "https://www.surakshanet.com/centre/krishnanagar",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000014",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00014",
+    "slug": "ranaghat-lions-trust-dental-clinic",
+    "name": "Ranaghat Lions Trust Dental Clinic",
+    "legalName": "Ranaghat Lions Trust",
+    "businessType": "HEALTHCARE",
+    "categoryId": "healthcare",
+    "categoryName": "Dental Clinic",
+    "services": [
+      "General Dentistry",
+      "Paediatric Dentistry",
+      "Orthodontics",
+      "Oral & Maxillofacial Surgery",
+      "Prosthodontics",
+      "Endodontics"
+    ],
+    "landmark": "Near Sporting Club, Ranaghat Junction Station Area",
+    "description": "Dental Clinic in Biswas Para, Ranaghat, Nadia, West Bengal. Services noted on official source include: General Dentistry, Paediatric Dentistry, Orthodontics, Oral & Maxillofacial Surgery, Prosthodontics, Endodontics.",
+    "shortSummary": "Dental Clinic at Biswas Para, Ranaghat, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Ranaghat Lions Club Official Website (checked 2026-12-25). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_ranaghat-lions-trust-dental-clinic",
+      "businessId": "p3000001-2027-4000-8000-000000000014",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "ranaghat",
+      "locality": "Biswas Para",
+      "landmark": "Near Sporting Club, Ranaghat Junction Station Area",
+      "postalCode": "741201",
+      "fullAddress": "Near Sporting Club, Biswas Para, Ranaghat, Nadia, West Bengal 741201",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_ranaghat-lions-trust-dental-clinic",
+      "businessId": "p3000001-2027-4000-8000-000000000014",
+      "phone": "8001032400",
+      "websiteUrl": "https://www.ranaghatlions.org/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ranaghat%20Lions%20Trust%20Dental%20Clinic%20Near%20Sporting%20Club%2C%20Biswas%20Para%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_ranaghat-lions-trust-dental-clinic_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000014",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Ranaghat%20Lions%20Trust%20Dental%20Clinic%20Near%20Sporting%20Club%2C%20Biswas%20Para%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_ranaghat-lions-trust-dental-clinic_web",
+        "businessId": "p3000001-2027-4000-8000-000000000014",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://www.ranaghatlions.org/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_ranaghat-lions-trust-dental-clinic_call",
+        "businessId": "p3000001-2027-4000-8000-000000000014",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "8001032400",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_ranaghat-lions-trust-dental-clinic",
+        "platform": "Ranaghat Lions Club Official Website",
+        "url": "https://www.ranaghatlions.org/Diagnostic-Centre/dentalClinic",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
+  },
+  {
+    "id": "p3000001-2027-4000-8000-000000000015",
+    "confluxBusinessId": "CFX-IN-WB-NADIA-P00015",
+    "slug": "pratibha-nursing-home-ranaghat",
+    "name": "Pratibha Nursing Home",
+    "legalName": "Pratibha Nursing Home",
+    "businessType": "HEALTHCARE",
+    "categoryId": "private-hospital",
+    "categoryName": "Private Multi-Specialty Nursing Home",
+    "services": [
+      "General Medicine",
+      "Surgery",
+      "Orthopaedics",
+      "Gynaecology",
+      "ENT",
+      "Urology",
+      "Neurology",
+      "Paediatrics",
+      "Cardiology",
+      "ICU",
+      "HDU",
+      "CT Scan",
+      "Ultrasound",
+      "X-Ray",
+      "Pathology"
+    ],
+    "landmark": "Near Ranaghat Sub-Divisional Hospital",
+    "description": "Private Multi-Specialty Nursing Home in Jogpur Road, Anulia, Ranaghat, Nadia, West Bengal. Services noted on official source include: General Medicine, Surgery, Orthopaedics, Gynaecology, ENT, Urology, Neurology, Paediatrics, Cardiology, ICU, HDU, CT Scan, Ultrasound, X-Ray, Pathology. Swasthya Sathi listed on official website (reconfirm active empanelment before admission).",
+    "shortSummary": "Private Multi-Specialty Nursing Home at Jogpur Road, Anulia, Ranaghat, Nadia.",
+    "status": "PUBLISHED",
+    "claimStatus": "UNCLAIMED_PUBLIC",
+    "verificationStatus": "UNVERIFIED",
+    "verificationLevel": "NONE",
+    "confidenceScore": 0,
+    "evidenceSummary": "Compiled from Pratibha Nursing Home Official Website (checked 2026-12-25). Swasthya Sathi listed on official website (reconfirm active empanelment before admission). Not yet claimed by proprietor on Conflux AI; confirm live timings, pricing, and test availability directly.",
+    "isClaimed": false,
+    "isIndexable": true,
+    "location": {
+      "id": "loc_pratibha-nursing-home-ranaghat",
+      "businessId": "p3000001-2027-4000-8000-000000000015",
+      "country": "India",
+      "state": "West Bengal",
+      "district": "nadia",
+      "city": "ranaghat",
+      "locality": "Jogpur Road, Anulia",
+      "landmark": "Near Ranaghat Sub-Divisional Hospital",
+      "postalCode": "741201",
+      "fullAddress": "5H93+2VQ, Jogpur Road, Near S.D. Hospital, Ranaghat, Nadia, West Bengal 741201",
+      "isPrimary": true
+    },
+    "contact": {
+      "id": "con_pratibha-nursing-home-ranaghat",
+      "businessId": "p3000001-2027-4000-8000-000000000015",
+      "phone": "9641580544",
+      "websiteUrl": "https://pratibhanursinghome.com/",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pratibha%20Nursing%20Home%205H93%2B2VQ%2C%20Jogpur%20Road%2C%20Near%20S.D.%20Hospital%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201"
+    },
+    "operatingHours": [],
+    "capabilities": [
+      {
+        "id": "cap_pratibha-nursing-home-ranaghat_dir",
+        "businessId": "p3000001-2027-4000-8000-000000000015",
+        "actionType": "DIRECTIONS",
+        "isSupported": true,
+        "endpointUrl": "https://www.google.com/maps/search/?api=1&query=Pratibha%20Nursing%20Home%205H93%2B2VQ%2C%20Jogpur%20Road%2C%20Near%20S.D.%20Hospital%2C%20Ranaghat%2C%20Nadia%2C%20West%20Bengal%20741201",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_pratibha-nursing-home-ranaghat_web",
+        "businessId": "p3000001-2027-4000-8000-000000000015",
+        "actionType": "WEBSITE",
+        "isSupported": true,
+        "endpointUrl": "https://pratibhanursinghome.com/",
+        "verificationStatus": "UNVERIFIED"
+      },
+      {
+        "id": "cap_pratibha-nursing-home-ranaghat_call",
+        "businessId": "p3000001-2027-4000-8000-000000000015",
+        "actionType": "CALL",
+        "isSupported": true,
+        "phoneTarget": "9641580544",
+        "verificationStatus": "UNVERIFIED"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "id": "src_pratibha-nursing-home-ranaghat",
+        "platform": "Pratibha Nursing Home Official Website",
+        "url": "https://pratibhanursinghome.com/about/pratibha-nursing-home/",
+        "provenance": "PUBLIC_SOURCE",
+        "isActive": true,
+        "notes": "Source-verified public info (2026-12-25) — owner can claim & update free at confluxai.in/list-business"
+      }
+    ],
+    "media": [],
+    "socialLinks": [],
+    "createdAt": "2026-12-25T10:45:00.000Z",
+    "updatedAt": "2026-12-25T10:45:00.000Z"
   }
 ]

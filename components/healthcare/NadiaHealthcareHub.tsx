@@ -25,7 +25,7 @@ import type { ConfluxBusiness } from '../../types/business';
 import { RevenueBanner } from '../common/RevenueBanner';
 
 type Lang = 'en' | 'bn';
-type CategoryFilter = 'ALL' | 'GOVT' | 'DIAGNOSTIC' | 'DENTAL';
+type CategoryFilter = 'ALL' | 'GOVT' | 'HOSPITAL' | 'DIAGNOSTIC' | 'DENTAL';
 
 const HELPLINES = [
   { number: '112', labelEn: 'National Emergency', labelBn: 'জাতীয় জরুরি নম্বর', noteEn: 'Police / Fire / Medical', noteBn: 'পুলিশ / অগ্নিনির্বাপণ / চিকিৎসা', tone: 'bg-rose-50 border-rose-200 text-rose-900' },
@@ -81,13 +81,28 @@ const ALL_NADIA_HEALTHCARE = (staticBusinessesJson as unknown as ConfluxBusiness
   (b) =>
     b.status === 'PUBLISHED' &&
     b.location?.district?.toLowerCase() === 'nadia' &&
-    (b.categoryId === 'govt-hospital' || b.categoryId === 'healthcare')
+    (b.categoryId === 'govt-hospital' || b.categoryId === 'private-hospital' || b.categoryId === 'healthcare')
 );
 
 const getFacilityGroup = (b: ConfluxBusiness): Exclude<CategoryFilter, 'ALL'> => {
   if (b.categoryId === 'govt-hospital') return 'GOVT';
+  if (b.categoryId === 'private-hospital') return 'HOSPITAL';
   if ((b.categoryName || '').toLowerCase().includes('dental')) return 'DENTAL';
   return 'DIAGNOSTIC';
+};
+
+const extractHighlights = (b: ConfluxBusiness): string[] => {
+  const hay = `${(b.services || []).join(' ')} ${b.evidenceSummary || ''}`;
+  const tags: string[] = [];
+  if (/\bMRI\b/i.test(hay)) tags.push('MRI');
+  if (/\bCT Scan\b/i.test(hay)) tags.push('CT Scan');
+  if (/\bDialysis\b/i.test(hay)) tags.push('Dialysis');
+  if (/\bNICU\b/i.test(hay)) tags.push('NICU');
+  if (/\bICU\b/i.test(hay)) tags.push('ICU');
+  if (/Swasthya Sathi listed/i.test(hay)) tags.push('Swasthya Sathi*');
+  if (/\bNABL\b/i.test(hay)) tags.push('NABL*');
+  if (/\bNABH\b/i.test(hay)) tags.push('NABH*');
+  return tags.slice(0, 4);
 };
 
 export const NadiaHealthcareHub: React.FC = () => {
@@ -121,6 +136,7 @@ export const NadiaHealthcareHub: React.FC = () => {
     return {
       total: ALL_NADIA_HEALTHCARE.length,
       govt: ALL_NADIA_HEALTHCARE.filter((b) => getFacilityGroup(b) === 'GOVT').length,
+      hospital: ALL_NADIA_HEALTHCARE.filter((b) => getFacilityGroup(b) === 'HOSPITAL').length,
       diag: ALL_NADIA_HEALTHCARE.filter((b) => getFacilityGroup(b) === 'DIAGNOSTIC').length,
       dental: ALL_NADIA_HEALTHCARE.filter((b) => getFacilityGroup(b) === 'DENTAL').length
     };
@@ -257,8 +273,8 @@ export const NadiaHealthcareHub: React.FC = () => {
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 {lang === 'en'
-                  ? `${counts.govt} government hospitals/BPHCs · ${counts.diag} Ranaghat diagnostic labs/hospital · ${counts.dental} Krishnanagar dental clinics`
-                  : `${counts.govt}টি সরকারি হাসপাতাল/BPHC · ${counts.diag}টি রানাঘাট ডায়াগনস্টিক ল্যাব · ${counts.dental}টি কৃষ্ণনগর ডেন্টাল ক্লিনিক`}
+                  ? `${counts.govt} govt hospitals/BPHCs · ${counts.hospital} private hospitals · ${counts.diag} labs & scans · ${counts.dental} dental clinics`
+                  : `${counts.govt}টি সরকারি · ${counts.hospital}টি বেসরকারি হাসপাতাল · ${counts.diag}টি ল্যাব ও স্ক্যান · ${counts.dental}টি ডেন্টাল ক্লিনিক`}
               </p>
             </div>
 
@@ -278,7 +294,8 @@ export const NadiaHealthcareHub: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             {([
               { id: 'ALL', label: lang === 'en' ? `All (${counts.total})` : `সব (${counts.total})` },
-              { id: 'GOVT', label: lang === 'en' ? `Govt Hospitals (${counts.govt})` : `সরকারি (${counts.govt})` },
+              { id: 'GOVT', label: lang === 'en' ? `Govt (${counts.govt})` : `সরকারি (${counts.govt})` },
+              { id: 'HOSPITAL', label: lang === 'en' ? `Private Hospitals (${counts.hospital})` : `হাসপাতাল (${counts.hospital})` },
               { id: 'DIAGNOSTIC', label: lang === 'en' ? `Labs & Scans (${counts.diag})` : `ল্যাব ও স্ক্যান (${counts.diag})` },
               { id: 'DENTAL', label: lang === 'en' ? `Dental (${counts.dental})` : `ডেন্টাল (${counts.dental})` }
             ] as const).map((t) => (
@@ -328,10 +345,13 @@ export const NadiaHealthcareHub: React.FC = () => {
                 const badge =
                   grp === 'GOVT'
                     ? { label: lang === 'en' ? 'Govt Facility' : 'সরকারি', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200', icon: Building2 }
+                    : grp === 'HOSPITAL'
+                    ? { label: lang === 'en' ? 'Private Hospital' : 'বেসরকারি হাসপাতাল', cls: 'bg-indigo-50 text-indigo-800 border-indigo-200', icon: Building2 }
                     : grp === 'DENTAL'
                     ? { label: lang === 'en' ? 'Dental Clinic' : 'ডেন্টাল', cls: 'bg-cyan-50 text-cyan-800 border-cyan-200', icon: Stethoscope }
-                    : { label: lang === 'en' ? 'Diagnostic / Hospital' : 'ডায়াগনস্টিক', cls: 'bg-blue-50 text-blue-800 border-blue-200', icon: Microscope };
+                    : { label: lang === 'en' ? 'Lab / Imaging' : 'ল্যাব / স্ক্যান', cls: 'bg-blue-50 text-blue-800 border-blue-200', icon: Microscope };
                 const Icon = badge.icon;
+                const highlights = extractHighlights(b);
                 return (
                   <div
                     key={b.id}
@@ -358,6 +378,19 @@ export const NadiaHealthcareHub: React.FC = () => {
                         <MapPin size={13} className="text-slate-400 shrink-0 mt-0.5" />
                         <span>{b.location.fullAddress}</span>
                       </p>
+
+                      {highlights.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {highlights.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       {b.contact?.phone && (
                         <a
@@ -437,9 +470,11 @@ export const NadiaHealthcareHub: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 { title: 'Best Diagnostic Centres in Ranaghat (2027)', to: '/blog/best-diagnostic-centres-pathology-labs-ranaghat-2027' },
+                { title: 'Best Hospitals & Dental Clinics in Ranaghat (2027)', to: '/blog/best-hospitals-dental-clinics-ranaghat-2027' },
+                { title: 'Best Diagnostic & Imaging (MRI/CT) in Krishnanagar (2027)', to: '/blog/best-diagnostic-imaging-centres-krishnanagar-2027' },
                 { title: 'Best Dental Clinics in Krishnanagar (2027)', to: '/blog/best-dental-clinics-krishnanagar-2027' },
-                { title: 'Kalyani Diagnostic Lab WhatsApp Reports', to: '/blog/kalyani-diagnostic-lab-report-home-sample-whatsapp-automation' },
-                { title: 'Kalyani Clinics OPD Appointment Guide', to: '/blog/kalyani-healthcare-clinics-opd-appointment-automation' }
+                { title: 'Best Hospitals & Diagnostic Labs in Kalyani (2027)', to: '/blog/best-hospitals-diagnostic-labs-kalyani-2027' },
+                { title: 'Kalyani Clinics OPD & WhatsApp Reports', to: '/blog/kalyani-diagnostic-lab-report-home-sample-whatsapp-automation' }
               ].map((g) => (
                 <Link
                   key={g.to}
