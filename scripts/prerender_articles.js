@@ -3153,6 +3153,24 @@ const staticPages = [
     `
   },
   {
+    path: '/healthcare/nadia',
+    title: 'Nadia District Healthcare Hub: Govt Hospitals, Helplines & Labs | Conflux AI',
+    desc: 'Verified Nadia healthcare directory (English & বাংলা): official emergency helplines (112/108/102/Swasthya Sathi), 14 govt hospitals & BPHCs, diagnostic labs & dental clinics.',
+    body: `
+    <div id="root">
+      <main style="max-width: 960px; margin: 0 auto; padding: 60px 20px; font-family: 'Inter', sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">Nadia District Healthcare Hub — Conflux AI</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6; margin-bottom: 20px;">
+          Source-verified healthcare directory covering Nadia District, West Bengal: official emergency helplines (112, 108, 102, Swasthya Sathi 18003455384, Tele-MANAS 14416), 14 government hospitals &amp; BPHCs (AIIMS Kalyani, COMJNMH, Nadia District Hospital, Chakdaha SGH, Tehatta SDH, and rural hospitals), Ranaghat diagnostic labs, and Krishnanagar dental clinics.
+        </p>
+        <p style="font-size: 13px; color: #64748b;">
+          Always verify live OPD schedules, emergency capacity, blood stock (e-RaktKosh), and Swasthya Sathi empanelment directly before travelling.
+        </p>
+      </main>
+    </div>
+    `
+  },
+  {
     path: '/tools',
     title: 'Free Local Tools: WhatsApp QR, GST/EMI & 2027 WB Holidays | Conflux AI',
     desc: 'Free everyday tools for West Bengal shopkeepers and citizens: WhatsApp link & printable QR generator, GST/margin/EMI calculator, and 2027 West Bengal bank holiday checker.',

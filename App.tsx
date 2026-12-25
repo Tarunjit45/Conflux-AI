@@ -51,12 +51,17 @@ import { UserOnboardingFlow } from './components/auth/UserOnboardingFlow';
 import { ContributePage } from './components/contribute/ContributePage';
 import { PricingPage } from './components/pricing/PricingPage';
 import { FreeToolsPage } from './components/tools/FreeToolsPage';
+import { NadiaHealthcareHub } from './components/healthcare/NadiaHealthcareHub';
 import { BottomNav } from './components/navigation/BottomNav';
 import { AuthProvider } from './lib/authContext';
 import { trackPageView } from './lib/analytics';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 const routeMeta: Record<string, { title: string; description: string }> = {
+  '/healthcare/nadia': {
+    title: 'Nadia District Healthcare Hub: Govt Hospitals, Helplines & Labs | Conflux AI',
+    description: 'Verified Nadia healthcare directory (English & বাংলা): official emergency helplines (112/108/102/Swasthya Sathi), 14 govt hospitals & BPHCs, diagnostic labs & dental clinics.'
+  },
   '/tools': {
     title: 'Free Local Tools: WhatsApp QR, GST/EMI & 2027 WB Holidays | Conflux AI',
     description: 'Free everyday tools for West Bengal shopkeepers and citizens: WhatsApp link & printable QR generator, GST/margin/EMI calculator, and 2027 West Bengal bank holiday checker.'
@@ -483,6 +488,7 @@ const App: React.FC = () => {
           <Route path="/list-business" element={<BusinessSubmissionPage />} />
           <Route path="/submit-business" element={<BusinessSubmissionPage />} />
           <Route path="/apply" element={<BusinessSubmissionPage />} />
+          <Route path="/healthcare/nadia" element={<NadiaHealthcareHub />} />
           <Route path="/tools" element={<FreeToolsPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/subscription" element={<PricingPage />} />
