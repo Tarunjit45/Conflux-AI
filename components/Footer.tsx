@@ -139,7 +139,7 @@ const Footer: React.FC<{ siteLogo: string | null }> = ({ siteLogo }) => {
           </div>
           <div className="flex items-center gap-2.5">
             <Phone size={15} className="text-blue-400 shrink-0" />
-            <a href="tel:+919734433100" className="hover:text-white">+91 97344 33100</a>
+            <a href="tel:+919641986575" className="hover:text-white">+91 96419 86575</a>
           </div>
         </div>
 
