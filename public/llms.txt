@@ -3,7 +3,7 @@
 > Conflux AI (https://www.confluxai.in) is a source-verified local healthcare and business discovery platform focused on Nadia District and West Bengal, India.
 
 ## Primary Flagship Hub
-- [Nadia District Healthcare Hub (English & বাংলা)](https://www.confluxai.in/healthcare/nadia): Official emergency helplines (112, 108, 102, Swasthya Sathi 18003455384, Tele-MANAS 14416), 14 government hospitals & BPHCs (AIIMS Kalyani, COMJNMH / JNM Hospital, Nadia District Hospital, Chakdaha SGH, Tehatta SDH, and rural hospitals), 4 private hospitals/nursing homes, 13 diagnostic/imaging centres (MRI, CT scan, ultrasound, pathology), and 5 dental clinics across Kalyani, Ranaghat, and Krishnanagar.
+- [Nadia District Healthcare Hub (English & বাংলা)](https://www.confluxai.in/healthcare/nadia): Official emergency helplines (112, 108, 102, Swasthya Sathi 18003455384, Tele-MANAS 14416), 14 government hospitals & BPHCs (AIIMS Kalyani, COMJNMH / JNM Hospital, Nadia District Hospital, Chakdaha SGH, Tehatta SDH, and rural hospitals), 4 private hospitals/nursing homes, 13 diagnostic/imaging centres (MRI, CT scan, ultrasound, pathology), 5 dental clinics, and 40 source-verified specialists across 11 medical specialties (no fabricated ratings or rankings).
 - [Discover Directory](https://www.confluxai.in/discover): Searchable directory of 44 published West Bengal listings (37 in Nadia).
 - [Live Read-Only JSON Search API](https://www.confluxai.in/api/graph/search): Query published directory records (supports `?district=nadia`, `?city=kalyani`, `?city=ranaghat`, `?city=krishnanagar`, `?city=raiganj`, `?q=...`).
 

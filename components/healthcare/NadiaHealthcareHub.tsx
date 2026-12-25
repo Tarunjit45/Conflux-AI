@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import staticBusinessesJson from '../../public/data/businesses.json';
+import { DOCTOR_SPECIALTIES, NADIA_DOCTORS } from '../../data/nadiaDoctors';
 import type { ConfluxBusiness } from '../../types/business';
 import { RevenueBanner } from '../common/RevenueBanner';
 
@@ -110,6 +111,16 @@ export const NadiaHealthcareHub: React.FC = () => {
   const [cityFilter, setCityFilter] = useState<string>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
   const [query, setQuery] = useState('');
+  const [specialtyFilter, setSpecialtyFilter] = useState<string>('ALL');
+  const [docCityFilter, setDocCityFilter] = useState<string>('ALL');
+
+  const filteredDoctors = useMemo(() => {
+    return NADIA_DOCTORS.filter((d) => {
+      if (specialtyFilter !== 'ALL' && d.specialtySlug !== specialtyFilter) return false;
+      if (docCityFilter !== 'ALL' && !d.chambers.some((c) => c.city === docCityFilter)) return false;
+      return true;
+    });
+  }, [specialtyFilter, docCityFilter]);
 
   const towns = useMemo(() => {
     const set = new Set<string>();
@@ -425,6 +436,156 @@ export const NadiaHealthcareHub: React.FC = () => {
               })}
             </div>
           )}
+        </section>
+
+        {/* 4B. Doctors by Specialization (Source-Verified Official Rosters) */}
+        <section id="doctors" className="space-y-5 scroll-mt-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950">
+                {lang === 'en'
+                  ? `Doctors by Specialization (${filteredDoctors.length} of ${NADIA_DOCTORS.length})`
+                  : `বিভাগ অনুযায়ী চিকিৎসক (${filteredDoctors.length} / ${NADIA_DOCTORS.length})`}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                {lang === 'en'
+                  ? 'Compiled strictly from official hospital & clinic websites (checked 25 Dec 2026). No fabricated ratings or scraped photos — always confirm visiting days before travelling.'
+                  : 'সরকারি ও বেসরকারি হাসপাতালের অফিসিয়াল ওয়েবসাইট থেকে সংগৃহীত (যাচাই: ২৫ ডিসেম্বর ২০২৬)। কোনো ভুয়া রেটিং নেই — যাওয়ার আগে চেম্বারের দিন নিশ্চিত করে নিন।'}
+              </p>
+            </div>
+
+            <select
+              value={docCityFilter}
+              onChange={(e) => setDocCityFilter(e.target.value)}
+              aria-label="Filter doctors by town"
+              className="px-3.5 py-2 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-800 cursor-pointer self-start md:self-auto"
+            >
+              <option value="ALL">{lang === 'en' ? 'All Towns' : 'সব শহর'}</option>
+              <option value="kalyani">Kalyani</option>
+              <option value="ranaghat">Ranaghat</option>
+            </select>
+          </div>
+
+          {/* Specialty Chips */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSpecialtyFilter('ALL')}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                specialtyFilter === 'ALL'
+                  ? 'bg-slate-950 text-white border-slate-950'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              {lang === 'en' ? 'All Specialties' : 'সব বিভাগ'}
+            </button>
+            {DOCTOR_SPECIALTIES.map((sp) => (
+              <button
+                key={sp.slug}
+                type="button"
+                onClick={() => setSpecialtyFilter(sp.slug)}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  specialtyFilter === sp.slug
+                    ? 'bg-slate-950 text-white border-slate-950'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {lang === 'en' ? sp.en : sp.bn}
+              </button>
+            ))}
+          </div>
+
+          {/* Doctor Cards */}
+          {filteredDoctors.length === 0 ? (
+            <div className="p-8 rounded-2xl border border-slate-200 bg-slate-50 text-center text-xs text-slate-600">
+              {lang === 'en'
+                ? 'No verified doctors listed for this town & specialty yet.'
+                : 'এই শহর ও বিভাগে এখনো কোনো যাচাইকৃত তালিকা নেই।'}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredDoctors.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <div
+                        aria-hidden="true"
+                        className="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-800 text-white text-sm font-bold flex items-center justify-center shadow-sm"
+                      >
+                        {doc.initials}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-100 text-[10px] font-semibold mb-1">
+                          {lang === 'en' ? doc.specialtyName : doc.specialtyNameBn}
+                        </span>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-950 leading-snug">
+                          {doc.name}
+                        </h3>
+                        <p className="text-[11px] font-medium text-slate-600 leading-snug mt-0.5">
+                          {doc.qualifications}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2 pt-2 border-t border-slate-100">
+                      {doc.chambers.map((ch, idx) => (
+                        <div key={idx} className="text-xs space-y-1 bg-slate-50/70 rounded-xl p-2.5 border border-slate-100">
+                          <div className="font-semibold text-slate-900 leading-snug">
+                            {ch.hospital}{' '}
+                            <span className="font-normal text-slate-500 capitalize">({ch.city})</span>
+                          </div>
+                          {ch.opdSchedule && (
+                            <div className="text-[11px] text-emerald-700 font-medium">
+                              {lang === 'en' ? 'Published OPD:' : 'ওপিডি:'} {ch.opdSchedule}
+                            </div>
+                          )}
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                            {ch.bookingPhone && (
+                              <a
+                                href={`tel:${ch.bookingPhone.replace(/[^0-9+]/g, '')}`}
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:underline"
+                              >
+                                <Phone size={11} /> {ch.bookingPhone}
+                              </a>
+                            )}
+                            <a
+                              href={ch.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 hover:text-slate-900"
+                            >
+                              {lang === 'en' ? 'Official source' : 'অফিশিয়াল সূত্র'} <ExternalLink size={10} />
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            {lang === 'en' ? (
+              <>
+                <strong>No fake photos or rankings:</strong> Official initials are displayed to respect image rights. Are you a listed doctor or clinic?{' '}
+                <Link to="/list-business" className="text-blue-700 font-semibold hover:underline">
+                  Send your authorized photo &amp; updated OPD timings free &rarr;
+                </Link>
+              </>
+            ) : (
+              <>
+                <strong>কোনো ভুয়া ছবি বা রেটিং নেই:</strong> আপনি কি তালিকাভুক্ত চিকিৎসক বা ক্লিনিক?{' '}
+                <Link to="/list-business" className="text-blue-700 font-semibold hover:underline">
+                  আপনার অনুমোদিত ছবি ও আপডেট ওপিডি সময় বিনামূল্যে পাঠান &rarr;
+                </Link>
+              </>
+            )}
+          </p>
         </section>
 
         {/* 5. Official Live Registries (Blood Bank, Swasthya Sathi) */}
