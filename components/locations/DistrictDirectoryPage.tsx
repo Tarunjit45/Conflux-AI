@@ -20,7 +20,7 @@ const DistrictDirectoryPage: React.FC = () => {
     if (district) {
       document.title = district.metaTitle || `Local Business Visibility & Verification in ${district.name} District | Conflux AI`;
       
-      const canonicalUrl = `https://confluxai.in/locations/west-bengal/${district.slug}`;
+      const canonicalUrl = `https://www.confluxai.in/locations/west-bengal/${district.slug}`;
       let canonicalEl = document.querySelector('link[rel="canonical"]');
       if (!canonicalEl) {
         canonicalEl = document.createElement('link');
@@ -54,18 +54,18 @@ const DistrictDirectoryPage: React.FC = () => {
   const schemaGraph: any[] = [
     {
       "@type": "WebPage",
-      "@id": `https://confluxai.in/locations/west-bengal/${district.slug}#webpage`,
-      "url": `https://confluxai.in/locations/west-bengal/${district.slug}`,
+      "@id": `https://www.confluxai.in/locations/west-bengal/${district.slug}#webpage`,
+      "url": `https://www.confluxai.in/locations/west-bengal/${district.slug}`,
       "name": district.metaTitle,
       "description": district.metaDescription,
-      "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://confluxai.in/" }
+      "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://www.confluxai.in/" }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-        { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://confluxai.in/locations/west-bengal" },
-        { "@type": "ListItem", "position": 3, "name": district.name, "item": `https://confluxai.in/locations/west-bengal/${district.slug}` }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+        { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://www.confluxai.in/locations/west-bengal" },
+        { "@type": "ListItem", "position": 3, "name": district.name, "item": `https://www.confluxai.in/locations/west-bengal/${district.slug}` }
       ]
     }
   ];
@@ -79,7 +79,7 @@ const DistrictDirectoryPage: React.FC = () => {
         "@type": "ListItem",
         "position": idx + 1,
         "name": art.title,
-        "url": `https://confluxai.in/blog/${art.slug}`
+        "url": `https://www.confluxai.in/blog/${art.slug}`
       }))
     });
   }

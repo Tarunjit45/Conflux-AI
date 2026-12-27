@@ -14,64 +14,64 @@ const articles = JSON.parse(fs.readFileSync(articlesPath, 'utf8'));
 console.log(`[Sitemap Generator] Generating comprehensive XML sitemap for Conflux AI...`);
 
 const staticRoutes = [
-  { url: 'https://confluxai.in/', changefreq: 'daily', priority: '1.0' },
-  { url: 'https://confluxai.in/about', changefreq: 'monthly', priority: '0.9' },
-  { url: 'https://confluxai.in/solutions', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/enterprise-ai-automation', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/ai-automation', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/ai-agents', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/whatsapp-business-automation', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/whatsapp-automation', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/ai-chatbot-development', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/chatbot-development', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/business-workflow-automation', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/services/workflow-automation', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/services/web-development', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/website-development', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/seo', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/seo-geo', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/digital-marketing', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/services/ecommerce-development', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/meta-ads', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/services/google-ads', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/services/rural-digital-solutions', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/services/digital-solutions-west-bengal', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/creative', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/impact', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/portfolio', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/work', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/careers', changefreq: 'monthly', priority: '0.6' },
-  { url: 'https://confluxai.in/workplace-policy', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/refund-policy', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/privacy-policy', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/terms', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/contact', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://confluxai.in/authority', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://confluxai.in/faq', changefreq: 'monthly', priority: '0.8' },
-  { url: 'https://confluxai.in/semantic-map', changefreq: 'monthly', priority: '0.7' },
-  { url: 'https://confluxai.in/locations', changefreq: 'daily', priority: '0.9' },
-  { url: 'https://confluxai.in/locations/west-bengal', changefreq: 'daily', priority: '0.9' },
-  { url: 'https://confluxai.in/blog', changefreq: 'daily', priority: '0.9' },
-  { url: 'https://confluxai.in/discover', changefreq: 'daily', priority: '1.0' },
-  { url: 'https://confluxai.in/healthcare/nadia', changefreq: 'daily', priority: '0.95' },
-  { url: 'https://confluxai.in/health-tracker', changefreq: 'daily', priority: '0.95' },
-  { url: 'https://confluxai.in/tools', changefreq: 'daily', priority: '0.9' },
-  { url: 'https://confluxai.in/my-local', changefreq: 'daily', priority: '0.9' },
-  { url: 'https://confluxai.in/onboarding', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/business', changefreq: 'daily', priority: '1.0' },
-  { url: 'https://confluxai.in/business/audit', changefreq: 'daily', priority: '0.9' },
-  { url: 'https://confluxai.in/list-business', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/pricing', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/subscription', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/verify', changefreq: 'daily', priority: '0.9' },
-  { url: 'https://confluxai.in/verify/methodology', changefreq: 'weekly', priority: '0.9' },
-  { url: 'https://confluxai.in/verify/guides/how-to-verify-indian-company-legal-existence', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/verify/guides/how-to-verify-gst-udyam-registration', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/verify/guides/how-to-verify-iso-certificate', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/verify/guides/how-to-check-expired-certification', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/verify/guides/active-vs-struck-off-company', changefreq: 'weekly', priority: '0.8' },
-  { url: 'https://confluxai.in/verify/guides/company-not-found-does-not-mean-fake', changefreq: 'weekly', priority: '0.8' }
+  { url: 'https://www.confluxai.in/', changefreq: 'daily', priority: '1.0' },
+  { url: 'https://www.confluxai.in/about', changefreq: 'monthly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/solutions', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/enterprise-ai-automation', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/ai-automation', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/ai-agents', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/whatsapp-business-automation', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/whatsapp-automation', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/ai-chatbot-development', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/chatbot-development', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/business-workflow-automation', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/services/workflow-automation', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/services/web-development', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/website-development', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/seo', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/seo-geo', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/digital-marketing', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/services/ecommerce-development', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/meta-ads', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/services/google-ads', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/services/rural-digital-solutions', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/services/digital-solutions-west-bengal', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/creative', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/impact', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/portfolio', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/work', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/careers', changefreq: 'monthly', priority: '0.6' },
+  { url: 'https://www.confluxai.in/workplace-policy', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/refund-policy', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/privacy-policy', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/terms', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/contact', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/authority', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/faq', changefreq: 'monthly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/semantic-map', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://www.confluxai.in/locations', changefreq: 'daily', priority: '0.9' },
+  { url: 'https://www.confluxai.in/locations/west-bengal', changefreq: 'daily', priority: '0.9' },
+  { url: 'https://www.confluxai.in/blog', changefreq: 'daily', priority: '0.9' },
+  { url: 'https://www.confluxai.in/discover', changefreq: 'daily', priority: '1.0' },
+  { url: 'https://www.confluxai.in/healthcare/nadia', changefreq: 'daily', priority: '0.95' },
+  { url: 'https://www.confluxai.in/health-tracker', changefreq: 'daily', priority: '0.95' },
+  { url: 'https://www.confluxai.in/tools', changefreq: 'daily', priority: '0.9' },
+  { url: 'https://www.confluxai.in/my-local', changefreq: 'daily', priority: '0.9' },
+  { url: 'https://www.confluxai.in/onboarding', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/business', changefreq: 'daily', priority: '1.0' },
+  { url: 'https://www.confluxai.in/business/audit', changefreq: 'daily', priority: '0.9' },
+  { url: 'https://www.confluxai.in/list-business', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/pricing', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/subscription', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/verify', changefreq: 'daily', priority: '0.9' },
+  { url: 'https://www.confluxai.in/verify/methodology', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://www.confluxai.in/verify/guides/how-to-verify-indian-company-legal-existence', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/verify/guides/how-to-verify-gst-udyam-registration', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/verify/guides/how-to-verify-iso-certificate', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/verify/guides/how-to-check-expired-certification', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/verify/guides/active-vs-struck-off-company', changefreq: 'weekly', priority: '0.8' },
+  { url: 'https://www.confluxai.in/verify/guides/company-not-found-does-not-mean-fake', changefreq: 'weekly', priority: '0.8' }
 ];
 
 const districtSlugs = [
@@ -99,13 +99,13 @@ staticRoutes.forEach(r => {
 // District Hubs (/locations/:slug AND /locations/west-bengal/:slug)
 districtSlugs.forEach(slug => {
   xmlEntries.push(`  <url>
-    <loc>https://confluxai.in/locations/${slug}</loc>
+    <loc>https://www.confluxai.in/locations/${slug}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`);
   xmlEntries.push(`  <url>
-    <loc>https://confluxai.in/locations/west-bengal/${slug}</loc>
+    <loc>https://www.confluxai.in/locations/west-bengal/${slug}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -121,7 +121,7 @@ const publishedSubLocations = [
 
 publishedSubLocations.forEach(sub => {
   xmlEntries.push(`  <url>
-    <loc>https://confluxai.in/locations/west-bengal/${sub.district}/${sub.city}</loc>
+    <loc>https://www.confluxai.in/locations/west-bengal/${sub.district}/${sub.city}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${sub.priority}</priority>
@@ -132,7 +132,7 @@ publishedSubLocations.forEach(sub => {
 const ranaghatIntents = ['live', 'jobs', 'people', 'businesses', 'ask'];
 ranaghatIntents.forEach(intent => {
   xmlEntries.push(`  <url>
-    <loc>https://confluxai.in/locations/west-bengal/nadia/ranaghat/${intent}</loc>
+    <loc>https://www.confluxai.in/locations/west-bengal/nadia/ranaghat/${intent}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.80</priority>
@@ -155,7 +155,7 @@ businesses.forEach(biz => {
   if (biz.status !== 'PUBLISHED') return;
   const district = (biz.location && biz.location.district) ? biz.location.district.toLowerCase() : 'nadia';
   const city = (biz.location && biz.location.city) ? biz.location.city.toLowerCase() : 'birnagar';
-  const canonicalUrl = `https://confluxai.in/business/india/west-bengal/${district}/${city}/${biz.slug}`;
+  const canonicalUrl = `https://www.confluxai.in/business/india/west-bengal/${district}/${city}/${biz.slug}`;
   const lastmod = biz.updatedAt ? biz.updatedAt.split('T')[0] : today;
 
   xmlEntries.push(`  <url>
@@ -171,7 +171,7 @@ businesses.forEach(biz => {
 let articleCount = 0;
 articles.forEach(article => {
   if (article.status && article.status !== 'PUBLISHED') return;
-  const canonicalUrl = article.canonicalUrl || `https://confluxai.in/blog/${article.slug}`;
+  const canonicalUrl = article.canonicalUrl || `https://www.confluxai.in/blog/${article.slug}`;
   const lastmod = article.updatedAt ? article.updatedAt.split('T')[0] : (article.publishedAt ? article.publishedAt.split('T')[0] : today);
 
   xmlEntries.push(`  <url>

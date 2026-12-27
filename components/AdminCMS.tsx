@@ -143,11 +143,11 @@ const INITIAL_GSC_OPPORTUNITIES: GSCOpportunityItem[] = [
 ];
 
 const CONFLUX_SERVICES = [
-  { id: 'whatsapp-automation', name: 'WhatsApp Business Automation', url: 'https://confluxai.in/services/whatsapp-automation' },
-  { id: 'website-development', name: 'High-Performance Web Development', url: 'https://confluxai.in/services/website-development' },
-  { id: 'seo-geo', name: 'SEO & GEO Search Optimization', url: 'https://confluxai.in/services/seo-geo' },
-  { id: 'ai-chatbots', name: 'Custom AI Chatbots & RAG Systems', url: 'https://confluxai.in/services/chatbot-development' },
-  { id: 'ai-automation', name: 'Enterprise AI Workflow Automation', url: 'https://confluxai.in/services/ai-automation' }
+  { id: 'whatsapp-automation', name: 'WhatsApp Business Automation', url: 'https://www.confluxai.in/services/whatsapp-automation' },
+  { id: 'website-development', name: 'High-Performance Web Development', url: 'https://www.confluxai.in/services/website-development' },
+  { id: 'seo-geo', name: 'SEO & GEO Search Optimization', url: 'https://www.confluxai.in/services/seo-geo' },
+  { id: 'ai-chatbots', name: 'Custom AI Chatbots & RAG Systems', url: 'https://www.confluxai.in/services/chatbot-development' },
+  { id: 'ai-automation', name: 'Enterprise AI Workflow Automation', url: 'https://www.confluxai.in/services/ai-automation' }
 ];
 
 const SEARCH_INTENTS: SearchIntent[] = [
@@ -575,7 +575,7 @@ const AdminCMS: React.FC = () => {
       featuredImage: imageUrl,
       seoTitle: `${title} | Conflux AI`,
       seoDescription: excerpt || title,
-      canonicalUrl: `https://confluxai.in/blog/${finalSlug}`,
+      canonicalUrl: `https://www.confluxai.in/blog/${finalSlug}`,
       status: isPublished ? 'PUBLISHED' : 'DRAFT',
       reactions: 0
     };
@@ -1042,14 +1042,14 @@ const AdminCMS: React.FC = () => {
                       <span className="font-bold text-slate-300 block">Tap to insert link into article text:</span>
                       <button
                         type="button"
-                        onClick={() => insertTextAtCursor(`\nLearn more about our [WhatsApp Business Automation Services](https://confluxai.in/services/whatsapp-automation).`)}
+                        onClick={() => insertTextAtCursor(`\nLearn more about our [WhatsApp Business Automation Services](https://www.confluxai.in/services/whatsapp-automation).`)}
                         className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-xs font-bold text-blue-400 hover:bg-slate-800"
                       >
                         + Insert WhatsApp Service Link
                       </button>
                       <button
                         type="button"
-                        onClick={() => insertTextAtCursor(`\nCheck out our [High-Performance Website Development](https://confluxai.in/services/website-development).`)}
+                        onClick={() => insertTextAtCursor(`\nCheck out our [High-Performance Website Development](https://www.confluxai.in/services/website-development).`)}
                         className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-xs font-bold text-blue-400 hover:bg-slate-800"
                       >
                         + Insert Web Dev Service Link
@@ -1285,7 +1285,7 @@ const AdminCMS: React.FC = () => {
                 <div className="space-y-2">
                   <button
                     type="button"
-                    onClick={() => insertTextAtCursor(`\nExplore our [Enterprise AI Automation Services](https://confluxai.in/services/ai-automation).`)}
+                    onClick={() => insertTextAtCursor(`\nExplore our [Enterprise AI Automation Services](https://www.confluxai.in/services/ai-automation).`)}
                     className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500 text-left text-xs transition-colors group"
                   >
                     <span className="font-bold text-slate-200 group-hover:text-blue-400 block">🔗 AI Automation Service</span>
@@ -1293,7 +1293,7 @@ const AdminCMS: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => insertTextAtCursor(`\nLearn more about our [WhatsApp Business Automation Services](https://confluxai.in/services/whatsapp-automation).`)}
+                    onClick={() => insertTextAtCursor(`\nLearn more about our [WhatsApp Business Automation Services](https://www.confluxai.in/services/whatsapp-automation).`)}
                     className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500 text-left text-xs transition-colors group"
                   >
                     <span className="font-bold text-slate-200 group-hover:text-blue-400 block">🔗 WhatsApp Automation Service</span>
@@ -1301,7 +1301,7 @@ const AdminCMS: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => insertTextAtCursor(`\nCheck out our [High-Performance Website Development](https://confluxai.in/services/website-development).`)}
+                    onClick={() => insertTextAtCursor(`\nCheck out our [High-Performance Website Development](https://www.confluxai.in/services/website-development).`)}
                     className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500 text-left text-xs transition-colors group"
                   >
                     <span className="font-bold text-slate-200 group-hover:text-blue-400 block">🔗 Web Development Service</span>

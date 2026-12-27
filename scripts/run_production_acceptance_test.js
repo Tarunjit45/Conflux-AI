@@ -230,8 +230,8 @@ async function runAcceptanceTests() {
   assertTest('REGRESSION', 'public/sitemap.xml exists and is generated', sitemapExists);
   if (sitemapExists) {
     const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
-    assertTest('REGRESSION', 'Sitemap registers /discover route', sitemapContent.includes('https://confluxai.in/discover'));
-    assertTest('REGRESSION', 'Sitemap preserves /verify and /locations routes', sitemapContent.includes('https://confluxai.in/verify') && sitemapContent.includes('https://confluxai.in/locations'));
+    assertTest('REGRESSION', 'Sitemap registers /discover route', sitemapContent.includes('https://www.confluxai.in/discover'));
+    assertTest('REGRESSION', 'Sitemap preserves /verify and /locations routes', sitemapContent.includes('https://www.confluxai.in/verify') && sitemapContent.includes('https://www.confluxai.in/locations'));
   }
 
   // 6.2 Check Dist Prerendered HTML Files

@@ -86,7 +86,7 @@ export const executeRealityInvestigation = async (params: {
 
   // 1. Resolve Actual External Authoritative Registrar Endpoint
   if (normEntity.includes('conflux')) {
-    targetUrl = 'https://confluxai.in/about';
+    targetUrl = 'https://www.confluxai.in/about';
     sourceAuthority = 'Conflux AI Leadership Portal';
     rawTier = 'TIER_2_FIRST_PARTY'; // Correct First-Party
   } else if (normEntity.includes('tata steel')) {
@@ -127,7 +127,7 @@ export const executeRealityInvestigation = async (params: {
     sourceAuthority = 'Ministry of MSME Udyam Database';
     rawTier = 'TIER_1_PRIMARY_AUTHORITATIVE';
   } else {
-    targetUrl = 'https://confluxai.in';
+    targetUrl = 'https://www.confluxai.in';
     sourceAuthority = 'Public Web';
     rawTier = 'TIER_4_SECONDARY';
   }
@@ -143,7 +143,7 @@ export const executeRealityInvestigation = async (params: {
     const res = await fetch(targetUrl, {
       method: 'GET',
       headers: {
-        'User-Agent': 'ConfluxVerify-HardenedEngine/1.0 (+https://confluxai.in/verify)',
+        'User-Agent': 'ConfluxVerify-HardenedEngine/1.0 (+https://www.confluxai.in/verify)',
         'Accept': 'text/html,application/xhtml+xml,application/json'
       },
       signal: AbortSignal.timeout(5000)

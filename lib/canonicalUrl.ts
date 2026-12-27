@@ -1,6 +1,6 @@
 // Canonical URL generator and normalizer
 
-const BASE_URL = 'https://confluxai.in';
+const BASE_URL = 'https://www.confluxai.in';
 
 export const getCanonicalUrl = (pathname: string): string => {
   if (!pathname || pathname === '/') {

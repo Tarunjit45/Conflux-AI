@@ -23,12 +23,12 @@ const assert = (name, cond, details = '') => {
 async function runLiveSmokeTests() {
   // 1. Live Production HTTP Checks
   const urlsToTest = [
-    'https://confluxai.in',
-    'https://confluxai.in/blog',
-    'https://confluxai.in/services',
-    'https://confluxai.in/locations/west-bengal',
-    'https://confluxai.in/sitemap.xml',
-    'https://confluxai.in/robots.txt'
+    'https://www.confluxai.in',
+    'https://www.confluxai.in/blog',
+    'https://www.confluxai.in/services',
+    'https://www.confluxai.in/locations/west-bengal',
+    'https://www.confluxai.in/sitemap.xml',
+    'https://www.confluxai.in/robots.txt'
   ];
 
   for (const url of urlsToTest) {
@@ -41,7 +41,7 @@ async function runLiveSmokeTests() {
   }
 
   // 2. Anti-Self-Authority Invariant Check
-  const confluxTier = sanitizeSourceTier('https://confluxai.in/verify', 'TIER_1_PRIMARY_AUTHORITATIVE');
+  const confluxTier = sanitizeSourceTier('https://www.confluxai.in/verify', 'TIER_1_PRIMARY_AUTHORITATIVE');
   assert('Conflux-owned pages strictly cannot receive Tier-1 authority (reclassified to Tier-2)', confluxTier === 'TIER_2_FIRST_PARTY');
 
   // 3. Timeout / Failure Safety Invariant (Never becomes CONTRADICTED)

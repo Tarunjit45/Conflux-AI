@@ -37,7 +37,7 @@ const SocialShareBar: React.FC<{ title: string; slug: string; excerpt: string; c
     className = "" 
 }) => {
     const [copied, setCopied] = useState(false);
-    const url = `https://confluxai.in/blog/${slug}`;
+    const url = `https://www.confluxai.in/blog/${slug}`;
     const encodedUrl = encodeURIComponent(url);
     const encodedTitle = encodeURIComponent(title);
     const shareMessage = encodeURIComponent(`Check out this authoritative insight from Conflux AI: "${title}"\n\nRead here: `) + encodedUrl;
@@ -471,7 +471,7 @@ const ArticleDetail: React.FC = () => {
 
             // Dynamic OpenGraph and SEO Metadata updates for Social Scrapers
             const fullUrl = foundArticle.canonicalUrl || getArticleCanonicalUrl(foundArticle.slug);
-            const shareImage = foundArticle.featuredImage || 'https://confluxai.in/logo.png';
+            const shareImage = foundArticle.featuredImage || 'https://www.confluxai.in/logo.png';
             const desc = foundArticle.seoDescription || foundArticle.excerpt || foundArticle.title;
             const authorStr = typeof foundArticle.author === 'object' ? foundArticle.author.name : (foundArticle.author || 'Tarunjit Biswas');
 
@@ -554,7 +554,7 @@ const ArticleDetail: React.FC = () => {
         authorRole,
         publishedAt: article.publishedAt || article.updatedAt || new Date().toISOString(),
         updatedAt: article.updatedAt || article.publishedAt || new Date().toISOString(),
-        imageUrl: article.featuredImage || 'https://confluxai.in/logo.png',
+        imageUrl: article.featuredImage || 'https://www.confluxai.in/logo.png',
         category: article.category || "AI Automation",
         language: article.language
     });

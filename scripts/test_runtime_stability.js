@@ -116,7 +116,7 @@ async function runRuntimeStabilityTests() {
   // -------------------------------------------------------------
   console.log('\nGroup 4: GA4 Analytics Module Resilience');
   test('trackPageView does not throw in Node or browser environment', () => {
-    trackPageView('Test Page Title', 'https://confluxai.in/test', '/test');
+    trackPageView('Test Page Title', 'https://www.confluxai.in/test', '/test');
   });
 
   test('trackEvent does not throw in Node or browser environment', () => {

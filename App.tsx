@@ -60,12 +60,12 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 const routeMeta: Record<string, { title: string; description: string }> = {
   '/health-tracker': {
-    title: 'Free Family Health Tracker: Daily Medicine & BP/Sugar Log | Conflux AI',
-    description: 'Free bilingual (English & বাংলা) daily medicine checklist, BP & blood sugar log, and doctor visit card. 100% private in your phone browser — zero login, install to home screen.'
+    title: 'Free Medicine & BP/Sugar Tracker (বাংলা / EN) | Conflux',
+    description: 'Free, no-login daily medicine checklist, BP & blood sugar log in Bengali & English. Saved 100% on your phone with 1-tap WhatsApp summary.'
   },
   '/healthcare/nadia': {
-    title: 'Nadia District Healthcare Hub: Govt Hospitals, Helplines & Labs | Conflux AI',
-    description: 'Verified Nadia healthcare directory (English & বাংলা): official emergency helplines (112/108/102/Swasthya Sathi), 14 govt hospitals & BPHCs, diagnostic labs & dental clinics.'
+    title: 'Nadia Hospitals, Doctors & Labs (2027) | Conflux AI',
+    description: 'Official Nadia emergency numbers (112/108/Swasthya Sathi), 14 govt hospitals, 37 verified facilities & 56 specialists with published OPD days.'
   },
   '/tools': {
     title: 'Free Local Tools: WhatsApp QR, GST/EMI & 2027 WB Holidays | Conflux AI',
@@ -393,7 +393,7 @@ const ScrollToTop = () => {
     metaDescriptionEl.setAttribute('content', meta.description);
 
     // Dynamically manage self-referencing canonical URL based on active route
-    const canonicalOrigin = 'https://confluxai.in';
+    const canonicalOrigin = 'https://www.confluxai.in';
     const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$|(?<=^.+)\/$/g, '');
     const canonicalUrl = `${canonicalOrigin}${cleanPath}`;
 

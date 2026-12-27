@@ -358,7 +358,7 @@ const ServiceDetailPage: React.FC = () => {
       if (metaDesc) {
         metaDesc.setAttribute('content', service.headline);
       }
-      const canonicalUrl = `https://confluxai.in/services/${service.id}`;
+      const canonicalUrl = `https://www.confluxai.in/services/${service.id}`;
       let canonicalEl = document.querySelector('link[rel="canonical"]');
       if (!canonicalEl) {
         canonicalEl = document.createElement('link');
@@ -394,7 +394,7 @@ const ServiceDetailPage: React.FC = () => {
               "provider": {
                 "@type": "Organization",
                 "name": "Conflux AI",
-                "url": "https://confluxai.in/"
+                "url": "https://www.confluxai.in/"
               },
               "serviceType": service.name,
               "description": service.headline,
@@ -403,9 +403,9 @@ const ServiceDetailPage: React.FC = () => {
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://confluxai.in/solutions" },
-                { "@type": "ListItem", "position": 3, "name": service.name, "item": `https://confluxai.in/services/${service.id}` }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+                { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.confluxai.in/solutions" },
+                { "@type": "ListItem", "position": 3, "name": service.name, "item": `https://www.confluxai.in/services/${service.id}` }
               ]
             },
             {

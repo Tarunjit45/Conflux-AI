@@ -1,11 +1,11 @@
 import https from 'https';
 
 const liveUrls = [
-  'https://confluxai.in/blog/generative-engine-optimization-geo-ranking-guide-2026-google-ai-gemini',
-  'https://confluxai.in/blog/speed-to-lead-whatsapp-business-api-sales-automation-lead-qualification-2026',
-  'https://confluxai.in/blog/enterprise-ai-agents-secure-rag-workflows-operational-automation-2026',
-  'https://confluxai.in/blog/mukutmanipur-jhilimili-ecotourism-homestays-boat-safari-sabai-crafts-whatsapp-booking',
-  'https://confluxai.in/blog/santipur-phulia-saree-durga-puja-whatsapp-bulk-booking'
+  'https://www.confluxai.in/blog/generative-engine-optimization-geo-ranking-guide-2026-google-ai-gemini',
+  'https://www.confluxai.in/blog/speed-to-lead-whatsapp-business-api-sales-automation-lead-qualification-2026',
+  'https://www.confluxai.in/blog/enterprise-ai-agents-secure-rag-workflows-operational-automation-2026',
+  'https://www.confluxai.in/blog/mukutmanipur-jhilimili-ecotourism-homestays-boat-safari-sabai-crafts-whatsapp-booking',
+  'https://www.confluxai.in/blog/santipur-phulia-saree-durga-puja-whatsapp-bulk-booking'
 ];
 
 function fetchWithRedirects(url, maxRedirects = 5) {
@@ -73,10 +73,10 @@ async function runLiveValidation() {
 
   // 1. Check live robots.txt
   try {
-    const robots = await fetchWithRedirects('https://confluxai.in/robots.txt');
+    const robots = await fetchWithRedirects('https://www.confluxai.in/robots.txt');
     assertLive('Live robots.txt resolves with HTTP 200', robots.statusCode === 200);
     assertLive('Live robots.txt does NOT block /blog/', !robots.body.includes('Disallow: /blog'));
-    assertLive('Live robots.txt declares sitemap.xml', robots.body.includes('Sitemap: https://confluxai.in/sitemap.xml') || robots.body.includes('sitemap.xml'));
+    assertLive('Live robots.txt declares sitemap.xml', robots.body.includes('Sitemap: https://www.confluxai.in/sitemap.xml') || robots.body.includes('sitemap.xml'));
   } catch (err) {
     assertLive('Fetch live robots.txt', false, err.message);
   }
@@ -84,10 +84,10 @@ async function runLiveValidation() {
   // 2. Check live sitemap.xml
   let liveSitemapContent = '';
   try {
-    const sitemap = await fetchWithRedirects('https://confluxai.in/sitemap.xml');
+    const sitemap = await fetchWithRedirects('https://www.confluxai.in/sitemap.xml');
     liveSitemapContent = sitemap.body;
     assertLive('Live sitemap.xml resolves with HTTP 200', sitemap.statusCode === 200);
-    assertLive('Live sitemap.xml contains valid urlset and article URLs', sitemap.body.includes('<urlset') && sitemap.body.includes('https://confluxai.in/blog/'));
+    assertLive('Live sitemap.xml contains valid urlset and article URLs', sitemap.body.includes('<urlset') && sitemap.body.includes('https://www.confluxai.in/blog/'));
   } catch (err) {
     assertLive('Fetch live sitemap.xml', false, err.message);
   }
@@ -114,7 +114,7 @@ async function runLiveValidation() {
       const canonicalHref = canonicalMatch ? canonicalMatch[1] : '';
       assertLive(
         `[URL ${i + 1}] Self-referencing canonical tag is present`,
-        canonicalHref.includes('/blog/') && (canonicalHref === url || canonicalHref === url.replace('https://confluxai.in', 'https://www.confluxai.in') || canonicalHref === url.replace('https://www.confluxai.in', 'https://confluxai.in')),
+        canonicalHref.includes('/blog/') && (canonicalHref === url || canonicalHref === url.replace('https://www.confluxai.in', 'https://www.confluxai.in') || canonicalHref === url.replace('https://www.confluxai.in', 'https://www.confluxai.in')),
         `Found canonical: ${canonicalHref}`
       );
 
@@ -148,7 +148,7 @@ async function runLiveValidation() {
       assertLive(`[URL ${i + 1}] Related Conflux AI solutions and related articles internal links present`, hasServiceLinks && hasRelatedArticles);
 
       // Presence in Sitemap
-      const isInSitemap = liveSitemapContent.includes(url) || liveSitemapContent.includes(url.replace('https://confluxai.in', 'https://www.confluxai.in'));
+      const isInSitemap = liveSitemapContent.includes(url) || liveSitemapContent.includes(url.replace('https://www.confluxai.in', 'https://www.confluxai.in'));
       assertLive(`[URL ${i + 1}] Registered in live sitemap.xml`, isInSitemap);
 
     } catch (err) {

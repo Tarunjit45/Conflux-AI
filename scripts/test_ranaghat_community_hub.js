@@ -581,7 +581,7 @@ async function runTests() {
     const hubHtml = fs.readFileSync(hubHtmlPath, 'utf8');
     assert(
       'Main Ranaghat Hub has exact canonical and single H1 "Ranaghat"',
-      hubHtml.includes('<link rel="canonical" href="https://confluxai.in/locations/west-bengal/nadia/ranaghat"') &&
+      hubHtml.includes('<link rel="canonical" href="https://www.confluxai.in/locations/west-bengal/nadia/ranaghat"') &&
       (hubHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/gi) || []).length === 1 &&
       /<h1[^>]*>\s*Ranaghat\s*<\/h1>/i.test(hubHtml),
       'Hub HTML H1 check'
@@ -611,7 +611,7 @@ async function runTests() {
     );
     if (fs.existsSync(subHtmlPath)) {
       const subHtml = fs.readFileSync(subHtmlPath, 'utf8');
-      const expectedCanonical = `https://confluxai.in/locations/west-bengal/nadia/ranaghat/${sub}`;
+      const expectedCanonical = `https://www.confluxai.in/locations/west-bengal/nadia/ranaghat/${sub}`;
       assert(
         `Child page /${sub} has self-referencing canonical and single H1`,
         subHtml.includes(`<link rel="canonical" href="${expectedCanonical}"`) &&
@@ -640,8 +640,8 @@ async function runTests() {
   const sitemapXml = fs.readFileSync('public/sitemap.xml', 'utf8');
   assert(
     'sitemap.xml contains Ranaghat hub and all 5 dedicated sub-intents',
-    sitemapXml.includes('<loc>https://confluxai.in/locations/west-bengal/nadia/ranaghat</loc>') &&
-    childSubPages.every(sub => sitemapXml.includes(`<loc>https://confluxai.in/locations/west-bengal/nadia/ranaghat/${sub}</loc>`)),
+    sitemapXml.includes('<loc>https://www.confluxai.in/locations/west-bengal/nadia/ranaghat</loc>') &&
+    childSubPages.every(sub => sitemapXml.includes(`<loc>https://www.confluxai.in/locations/west-bengal/nadia/ranaghat/${sub}</loc>`)),
     'sitemap.xml Ranaghat URLs check'
   );
 
@@ -700,7 +700,7 @@ async function runTests() {
     );
     assert(
       'Live Local snapshot contains valid canonical URL',
-      liveHtml.includes('<link rel="canonical" href="https://confluxai.in/locations/west-bengal/nadia/ranaghat/live"'),
+      liveHtml.includes('<link rel="canonical" href="https://www.confluxai.in/locations/west-bengal/nadia/ranaghat/live"'),
       'Live Local canonical check'
     );
     assert(

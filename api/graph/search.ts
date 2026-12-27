@@ -82,7 +82,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           last_verified_at: row.last_verified_at || null
         },
         storefront_photo_url: row.storefront_photo_url || null,
-        canonical_profile_url: `https://confluxai.in/business/${row.slug}`
+        canonical_profile_url: `https://www.confluxai.in/business/${row.slug}`
       };
     });
 
@@ -139,7 +139,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 last_verified_at: sb.lastVerifiedAt || null
               },
               storefront_photo_url: sb.storefrontPhotoUrl || null,
-              canonical_profile_url: `https://confluxai.in/business/${sb.slug}`
+              canonical_profile_url: `https://www.confluxai.in/business/${sb.slug}`
             });
           }
         }

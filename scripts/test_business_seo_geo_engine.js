@@ -373,7 +373,7 @@ async function runBusinessOptimizationEngineTests() {
   assert('Restaurant maps to Schema subtype "Restaurant"', optRest.schemaSubtype === 'Restaurant');
   assert(
     'Canonical URL adheres to strict geographic hierarchy',
-    optRest.canonicalUrl === 'https://confluxai.in/business/india/west-bengal/nadia/ranaghat/maa-annapurna-bengali-restaurant'
+    optRest.canonicalUrl === 'https://www.confluxai.in/business/india/west-bengal/nadia/ranaghat/maa-annapurna-bengali-restaurant'
   );
   assert('Single H1 exactly matches business name', optRest.h1 === 'Maa Annapurna Bengali Restaurant');
   assert(
@@ -417,7 +417,7 @@ async function runBusinessOptimizationEngineTests() {
   assert('Healthcare clinic maps to Schema subtype "MedicalClinic"', optClinic.schemaSubtype === 'MedicalClinic');
   assert(
     'Canonical URL reflects district/city hierarchy',
-    optClinic.canonicalUrl === 'https://confluxai.in/business/india/west-bengal/nadia/ranaghat/ranaghat-care-diagnostic-clinic'
+    optClinic.canonicalUrl === 'https://www.confluxai.in/business/india/west-bengal/nadia/ranaghat/ranaghat-care-diagnostic-clinic'
   );
   assert(
     'SEO Title identifies diagnostic and healthcare category',
@@ -439,7 +439,7 @@ async function runBusinessOptimizationEngineTests() {
   assert('Retail sports nutrition store maps to Schema subtype "Store"', optA2Z.schemaSubtype === 'Store');
   assert(
     'A2Z Supplements canonical URL is exact match to production path',
-    optA2Z.canonicalUrl === 'https://confluxai.in/business/india/west-bengal/nadia/birnagar/a2z-supplements'
+    optA2Z.canonicalUrl === 'https://www.confluxai.in/business/india/west-bengal/nadia/birnagar/a2z-supplements'
   );
   assert(
     'A2Z Supplements SEO Title is authoritative and under 105 chars',
@@ -487,7 +487,7 @@ async function runBusinessOptimizationEngineTests() {
   assert('Advisory firm maps to Schema subtype "ProfessionalService"', optProf.schemaSubtype === 'ProfessionalService');
   assert(
     'Canonical URL routes to Krishnanagar district headquarters',
-    optProf.canonicalUrl === 'https://confluxai.in/business/india/west-bengal/nadia/krishnanagar/nadia-legal-tax-advisors'
+    optProf.canonicalUrl === 'https://www.confluxai.in/business/india/west-bengal/nadia/krishnanagar/nadia-legal-tax-advisors'
   );
   assert(
     'Structured data captures MCA statutory credential',
@@ -598,7 +598,7 @@ async function runBusinessOptimizationEngineTests() {
     const opt = businessOptimizationEngine.optimizeBusiness(biz);
     assert(
       `[${biz.name}] Optimizes successfully with valid canonical URL`,
-      opt.canonicalUrl.startsWith('https://confluxai.in/business/india/west-bengal/')
+      opt.canonicalUrl.startsWith('https://www.confluxai.in/business/india/west-bengal/')
     );
     assert(
       `[${biz.name}] Single H1 matches name`,

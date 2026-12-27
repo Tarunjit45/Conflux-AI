@@ -30,7 +30,7 @@ export const resolveMcaRecord = (entityName: string, claimText: string): {
   if (norm.includes('conflux') && (claimNorm.includes('founded') || claimNorm.includes('director') || claimNorm.includes('tarunjit') || claimNorm.includes('shouvik') || claimNorm.includes('leadership') || claimNorm.includes('agency') || claimNorm.includes('platform') || claimNorm.includes('visibility'))) {
     const source: VerifySource = {
       id: 'src_cfx_firstparty',
-      canonicalUrl: 'https://confluxai.in/about',
+      canonicalUrl: 'https://www.confluxai.in/about',
       domain: 'confluxai.in',
       title: 'About Conflux AI Engineering & Leadership',
       publisher: 'Conflux AI',

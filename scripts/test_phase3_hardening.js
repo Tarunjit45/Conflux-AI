@@ -25,10 +25,10 @@ const assert = (name, cond, details = '') => {
 
 async function runHardeningTests() {
   // Test 1: First-party source domain (confluxai.in) is NEVER allowed to become Tier-1
-  const sanitizedTier1 = sanitizeSourceTier('https://confluxai.in/verify', 'TIER_1_PRIMARY_AUTHORITATIVE');
+  const sanitizedTier1 = sanitizeSourceTier('https://www.confluxai.in/verify', 'TIER_1_PRIMARY_AUTHORITATIVE');
   assert('Conflux /verify URL is strictly demoted from Tier-1 to TIER_2_FIRST_PARTY', sanitizedTier1 === 'TIER_2_FIRST_PARTY');
 
-  const sanitizedTier2 = sanitizeSourceTier('https://confluxai.in/about', 'TIER_1_PRIMARY_AUTHORITATIVE');
+  const sanitizedTier2 = sanitizeSourceTier('https://www.confluxai.in/about', 'TIER_1_PRIMARY_AUTHORITATIVE');
   assert('Conflux /about URL is strictly demoted from Tier-1 to TIER_2_FIRST_PARTY', sanitizedTier2 === 'TIER_2_FIRST_PARTY');
 
   // Test 2: External authoritative registry maintains Tier-1 standing

@@ -466,7 +466,7 @@ const LocationDetailPage: React.FC = () => {
     }
     metaDescEl.setAttribute('content', pageDesc);
 
-    const fullCanonical = `https://confluxai.in${canonicalPath}`;
+    const fullCanonical = `https://www.confluxai.in${canonicalPath}`;
     let canonicalEl = document.querySelector('link[rel="canonical"]');
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
@@ -575,26 +575,26 @@ const LocationDetailPage: React.FC = () => {
           "@graph": [
             {
               "@type": "WebPage",
-              "@id": `https://confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}${isRanaghat && subPage ? `/${subPage}` : ''}#webpage`,
-              "url": `https://confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}${isRanaghat && subPage ? `/${subPage}` : ''}`,
+              "@id": `https://www.confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}${isRanaghat && subPage ? `/${subPage}` : ''}#webpage`,
+              "url": `https://www.confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}${isRanaghat && subPage ? `/${subPage}` : ''}`,
               "name": isRanaghat && subPage
                 ? (subPage === 'live' ? 'Live Local Ranaghat' : subPage === 'jobs' ? 'Ranaghat Jobs' : subPage === 'people' ? 'Trusted People in Ranaghat' : subPage === 'businesses' ? 'Ranaghat Business Directory' : 'Ask Ranaghat')
                 : location.metaTitle,
               "description": location.metaDescription,
-              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://confluxai.in/" }
+              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://www.confluxai.in/" }
             },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-                { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://confluxai.in/locations/west-bengal" },
-                { "@type": "ListItem", "position": 3, "name": parentDistrict?.name || 'District', "item": `https://confluxai.in/locations/west-bengal/${districtSlug}` },
-                { "@type": "ListItem", "position": 4, "name": location.name, "item": `https://confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}` },
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+                { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://www.confluxai.in/locations/west-bengal" },
+                { "@type": "ListItem", "position": 3, "name": parentDistrict?.name || 'District', "item": `https://www.confluxai.in/locations/west-bengal/${districtSlug}` },
+                { "@type": "ListItem", "position": 4, "name": location.name, "item": `https://www.confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}` },
                 ...(isRanaghat && subPage ? [{
                   "@type": "ListItem",
                   "position": 5,
                   "name": subPage === 'live' ? 'Live Local' : subPage === 'jobs' ? 'Jobs' : subPage === 'people' ? 'Trusted People' : subPage === 'businesses' ? 'Businesses' : 'Ask Ranaghat',
-                  "item": `https://confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}/${subPage}`
+                  "item": `https://www.confluxai.in/locations/west-bengal/${districtSlug}/${location.slug}/${subPage}`
                 }] : [])
               ]
             },
@@ -610,7 +610,7 @@ const LocationDetailPage: React.FC = () => {
                   "name": biz.name,
                   "legalName": biz.legalName || biz.name,
                   "description": biz.shortSummary || biz.description,
-                  "url": `https://confluxai.in/business/${biz.slug}`,
+                  "url": `https://www.confluxai.in/business/${biz.slug}`,
                   "telephone": biz.contact.phone,
                   "address": {
                     "@type": "PostalAddress",
@@ -632,7 +632,7 @@ const LocationDetailPage: React.FC = () => {
                 "position": idx + 1,
                 "name": ent.name,
                 "description": ent.claimSummary,
-                "url": `https://confluxai.in${ent.verifyQueryUrl}`
+                "url": `https://www.confluxai.in${ent.verifyQueryUrl}`
               }))
             }] : []),
             ...(location.faqs && location.faqs.length > 0 ? [{

@@ -73,7 +73,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           explanation:
             matchedBiz.evidence_summary ||
             `Matched published Conflux profile "${matchedBiz.name}" (${matchedBiz.verification_status}).`,
-          profileUrl: `https://confluxai.in/business/${matchedBiz.slug}`,
+          profileUrl: `https://www.confluxai.in/business/${matchedBiz.slug}`,
           isIndexable: isSupported,
           lastVerifiedAt: matchedBiz.last_verified_at || null,
           limitations: isSupported

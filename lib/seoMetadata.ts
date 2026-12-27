@@ -84,7 +84,7 @@ export const applySeoMetadata = (config: MetaConfig) => {
     'og:url': canonicalUrl,
     'og:title': config.title,
     'og:description': config.description,
-    'og:image': config.imageUrl || 'https://confluxai.in/logo.png',
+    'og:image': config.imageUrl || 'https://www.confluxai.in/logo.png',
     ...(config.publishedTime && { 'article:published_time': config.publishedTime }),
     ...(config.author && { 'article:author': config.author })
   };
@@ -107,7 +107,7 @@ export const applySeoMetadata = (config: MetaConfig) => {
     'twitter:site': '@ConfluxA12947',
     'twitter:title': config.title,
     'twitter:description': config.description,
-    'twitter:image': config.imageUrl || 'https://confluxai.in/logo.png'
+    'twitter:image': config.imageUrl || 'https://www.confluxai.in/logo.png'
   };
 
   Object.entries(twitterTags).forEach(([name, content]) => {

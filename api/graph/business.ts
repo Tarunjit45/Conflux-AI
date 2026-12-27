@@ -71,7 +71,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const vb = row.verification_breakdown && typeof row.verification_breakdown === 'object' ? row.verification_breakdown : {};
     const loc = vb.location || {};
     const cnt = vb.contact || {};
-    const profileUrl = `https://confluxai.in/business/${row.slug}`;
+    const profileUrl = `https://www.confluxai.in/business/${row.slug}`;
 
     const jsonLd = {
       '@context': 'https://schema.org',

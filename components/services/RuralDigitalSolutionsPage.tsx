@@ -9,7 +9,7 @@ const RuralDigitalSolutionsPage: React.FC = () => {
     document.title = 'Digital Solutions for Businesses Across West Bengal | Conflux AI';
 
     // Dynamic Canonical Management
-    const canonicalUrl = 'https://confluxai.in/services/digital-solutions-west-bengal';
+    const canonicalUrl = 'https://www.confluxai.in/services/digital-solutions-west-bengal';
     let canonicalEl = document.querySelector('link[rel="canonical"]');
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
@@ -39,18 +39,18 @@ const RuralDigitalSolutionsPage: React.FC = () => {
           "@graph": [
             {
               "@type": "WebPage",
-              "@id": "https://confluxai.in/services/digital-solutions-west-bengal#webpage",
-              "url": "https://confluxai.in/services/digital-solutions-west-bengal",
+              "@id": "https://www.confluxai.in/services/digital-solutions-west-bengal#webpage",
+              "url": "https://www.confluxai.in/services/digital-solutions-west-bengal",
               "name": "Digital Solutions for Businesses Across West Bengal | Conflux AI",
               "description": "Conflux AI provides remote-first digital solutions, website development, WhatsApp automation, and AI chatbots for small and medium businesses outside major cities across West Bengal.",
-              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://confluxai.in/" }
+              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://www.confluxai.in/" }
             },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://confluxai.in/solutions" },
-                { "@type": "ListItem", "position": 3, "name": "Digital Solutions Across West Bengal", "item": "https://confluxai.in/services/digital-solutions-west-bengal" }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+                { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.confluxai.in/solutions" },
+                { "@type": "ListItem", "position": 3, "name": "Digital Solutions Across West Bengal", "item": "https://www.confluxai.in/services/digital-solutions-west-bengal" }
               ]
             }
           ]

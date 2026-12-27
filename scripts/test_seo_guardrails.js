@@ -40,8 +40,8 @@ assertTest(
 );
 
 assertTest(
-  '100% of articles have valid canonical URLs matching https://confluxai.in/blog/:slug',
-  articles.every(a => a.canonicalUrl === `https://confluxai.in/blog/${a.slug}`)
+  '100% of articles have valid canonical URLs matching https://www.confluxai.in/blog/:slug',
+  articles.every(a => a.canonicalUrl === `https://www.confluxai.in/blog/${a.slug}`)
 );
 
 assertTest(
@@ -74,12 +74,12 @@ assertTest(
 
 assertTest(
   `All ${articles.length} published articles are present in sitemap.xml`,
-  articles.every(a => sitemapUrls.includes(`https://confluxai.in/blog/${a.slug}`))
+  articles.every(a => sitemapUrls.includes(`https://www.confluxai.in/blog/${a.slug}`))
 );
 
 assertTest(
   'Sitemap references only HTTPS and canonical confluxai.in origin',
-  sitemapUrls.every(u => u.startsWith('https://confluxai.in/'))
+  sitemapUrls.every(u => u.startsWith('https://www.confluxai.in/'))
 );
 
 // 3. Robots.txt Compliance
@@ -92,7 +92,7 @@ assertTest(
 
 assertTest(
   'Robots.txt declares sitemap location',
-  robotsContent.includes('Sitemap: https://confluxai.in/sitemap.xml')
+  robotsContent.includes('Sitemap: https://www.confluxai.in/sitemap.xml')
 );
 
 // 4. Evidence System Logic
@@ -268,7 +268,7 @@ representativeSlugs.forEach((slug, idx) => {
     const html = fs.readFileSync(htmlFile, 'utf8');
 
     // 1. Canonical tag
-    const canonicalExpected = `https://confluxai.in/blog/${slug}`;
+    const canonicalExpected = `https://www.confluxai.in/blog/${slug}`;
     assertTest(
       `[URL ${idx + 1}] Self-referencing canonical tag is strictly set to ${canonicalExpected}`,
       html.includes(`<link rel="canonical" href="${canonicalExpected}"`)
@@ -379,7 +379,7 @@ fixedStaticRoutes.forEach(route => {
 
   if (fileExists) {
     const html = fs.readFileSync(htmlFile, 'utf8');
-    const canonicalExpected = `https://confluxai.in${route.path}`;
+    const canonicalExpected = `https://www.confluxai.in${route.path}`;
 
     // Canonical
     assertTest(

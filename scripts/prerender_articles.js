@@ -76,7 +76,7 @@ const writePage = (routePath, pageTitle, metaDescription, canonicalUrl, schemas,
 
   // OG & Twitter Meta
   const ogType = extraMeta.type || (routePath.startsWith('/blog/') && routePath !== '/blog' ? 'article' : 'website');
-  const imageUrl = extraMeta.image || 'https://confluxai.in/logo.png';
+  const imageUrl = extraMeta.image || 'https://www.confluxai.in/logo.png';
 
   if (html.includes('property="og:title"')) {
     html = html.replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escapeHtml(pageTitle)}" />`);
@@ -152,11 +152,11 @@ const blogDirectorySchema = {
   "@type": "CollectionPage",
   "name": "67 West Bengal Business & Town Guides (2027) | Conflux AI",
   "description": "Free 2027 local guides for Ranaghat, Raiganj, Kalyani, Krishnanagar, Shantipur & all 23 West Bengal districts — clinics, hotels, restaurants, coaching & more.",
-  "url": "https://confluxai.in/blog",
+  "url": "https://www.confluxai.in/blog",
   "hasPart": articles.map(a => ({
     "@type": "TechArticle",
     "headline": a.title,
-    "url": `https://confluxai.in/blog/${a.slug}`,
+    "url": `https://www.confluxai.in/blog/${a.slug}`,
     "inLanguage": a.language === 'bn' ? 'bn-IN' : 'en-US'
   }))
 };
@@ -213,7 +213,7 @@ writePage(
   '/blog',
   '67 West Bengal Business & Town Guides (2027) | Conflux AI',
   'Free 2027 local guides for Ranaghat, Raiganj, Kalyani, Krishnanagar, Shantipur & all 23 West Bengal districts — clinics, hotels, restaurants, coaching & more.',
-  'https://confluxai.in/blog',
+  'https://www.confluxai.in/blog',
   [blogDirectorySchema],
   blogListHtml
 );
@@ -225,12 +225,12 @@ articles.forEach(article => {
   const slug = article.slug;
   const title = article.seoTitle || `${article.title} | Conflux AI`;
   const description = article.seoDescription || article.excerpt || article.title;
-  const canonicalUrl = article.canonicalUrl || `https://confluxai.in/blog/${slug}`;
+  const canonicalUrl = article.canonicalUrl || `https://www.confluxai.in/blog/${slug}`;
   const authorName = typeof article.author === 'object' ? article.author.name : (article.author || 'Tarunjit Biswas');
   const authorRole = typeof article.author === 'object' ? article.author.role : 'Founder & Principal Architect, Conflux AI';
   const publishedDate = article.publishedAt || article.updatedAt || new Date().toISOString();
   const updatedDate = article.updatedAt || article.publishedAt || new Date().toISOString();
-  const imageUrl = article.featuredImage || 'https://confluxai.in/logo.png';
+  const imageUrl = article.featuredImage || 'https://www.confluxai.in/logo.png';
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -246,15 +246,15 @@ articles.forEach(article => {
       "@type": "Person",
       "name": authorName,
       "jobTitle": authorRole,
-      "url": "https://confluxai.in/about"
+      "url": "https://www.confluxai.in/about"
     },
     "publisher": {
       "@type": "Organization",
       "name": "Conflux AI",
-      "url": "https://confluxai.in",
+      "url": "https://www.confluxai.in",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://confluxai.in/logo.png"
+        "url": "https://www.confluxai.in/logo.png"
       }
     },
     "datePublished": publishedDate,
@@ -267,8 +267,8 @@ articles.forEach(article => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://confluxai.in/blog" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.confluxai.in/blog" },
       { "@type": "ListItem", "position": 3, "name": article.title, "item": canonicalUrl }
     ]
   };
@@ -618,7 +618,7 @@ const servicesList = [
 let serviceCount = 0;
 
 servicesList.forEach(svc => {
-  const serviceUrl = `https://confluxai.in/services/${svc.id}`;
+  const serviceUrl = `https://www.confluxai.in/services/${svc.id}`;
   const serviceTitle = `${svc.name} | Conflux AI`;
 
   const serviceSchema = {
@@ -628,7 +628,7 @@ servicesList.forEach(svc => {
     "provider": {
       "@type": "Organization",
       "name": "Conflux AI",
-      "url": "https://confluxai.in/"
+      "url": "https://www.confluxai.in/"
     },
     "serviceType": svc.name,
     "description": svc.headline,
@@ -639,8 +639,8 @@ servicesList.forEach(svc => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://confluxai.in/services" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.confluxai.in/services" },
       { "@type": "ListItem", "position": 3, "name": svc.name, "item": serviceUrl }
     ]
   };
@@ -740,7 +740,7 @@ servicesList.forEach(svc => {
   // Write Aliases
   if (svc.aliases && svc.aliases.length > 0) {
     svc.aliases.forEach(alias => {
-      const aliasUrl = `https://confluxai.in/services/${alias}`;
+      const aliasUrl = `https://www.confluxai.in/services/${alias}`;
       writePage(`/services/${alias}`, serviceTitle, svc.headline, aliasUrl, schemas, serviceBodyHtml);
       serviceCount++;
     });
@@ -780,7 +780,7 @@ const stateHubSchema = {
   "@type": "CollectionPage",
   "name": "Local Business Visibility & Verification in West Bengal | Conflux AI",
   "description": "Conflux AI is a Local Visibility + Trust Platform that helps local businesses become discoverable, trusted, and contactable across Google and AI search.",
-  "url": "https://confluxai.in/locations"
+  "url": "https://www.confluxai.in/locations"
 };
 
 const stateHubHtml = `
@@ -824,8 +824,8 @@ const stateHubHtml = `
   </div>
 `;
 
-writePage('/locations', 'Local Business Visibility & Verification Across West Bengal | Conflux AI', 'Conflux AI helps local businesses across all districts of West Bengal become discoverable, trusted, and contactable across Google and AI search.', 'https://confluxai.in/locations', [stateHubSchema], stateHubHtml);
-writePage('/locations/west-bengal', 'Local Business Visibility & Verification in West Bengal | Conflux AI', 'Conflux AI is a Local Visibility + Trust Platform that helps local businesses become discoverable, trusted, and contactable across Google and AI search.', 'https://confluxai.in/locations/west-bengal', [stateHubSchema], stateHubHtml);
+writePage('/locations', 'Local Business Visibility & Verification Across West Bengal | Conflux AI', 'Conflux AI helps local businesses across all districts of West Bengal become discoverable, trusted, and contactable across Google and AI search.', 'https://www.confluxai.in/locations', [stateHubSchema], stateHubHtml);
+writePage('/locations/west-bengal', 'Local Business Visibility & Verification in West Bengal | Conflux AI', 'Conflux AI is a Local Visibility + Trust Platform that helps local businesses become discoverable, trusted, and contactable across Google and AI search.', 'https://www.confluxai.in/locations/west-bengal', [stateHubSchema], stateHubHtml);
 
 // Pre-render all 23 District Pages (/locations/:slug AND /locations/west-bengal/:slug)
 let districtCount = 0;
@@ -991,21 +991,21 @@ districts.forEach(d => {
       "@type": "ListItem",
       "position": idx + 1,
       "name": art.title,
-      "url": `https://confluxai.in/blog/${art.slug}`
+      "url": `https://www.confluxai.in/blog/${art.slug}`
     }))
   } : null;
 
   // Write /locations/:slug
-  const shortUrl = `https://confluxai.in/locations/${d.slug}`;
+  const shortUrl = `https://www.confluxai.in/locations/${d.slug}`;
   const shortSchema = { "@context": "https://schema.org", "@type": "WebPage", "name": districtTitle, "description": districtDesc, "url": shortUrl };
-  const shortBreadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" }, { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://confluxai.in/locations" }, { "@type": "ListItem", "position": 3, "name": `${d.name} District`, "item": shortUrl }] };
+  const shortBreadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" }, { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://www.confluxai.in/locations" }, { "@type": "ListItem", "position": 3, "name": `${d.name} District`, "item": shortUrl }] };
   const shortSchemas = itemListSchema ? [shortSchema, shortBreadcrumb, itemListSchema] : [shortSchema, shortBreadcrumb];
   writePage(`/locations/${d.slug}`, districtTitle, districtDesc, shortUrl, shortSchemas, getDistrictHtml(shortUrl));
 
   // Write /locations/west-bengal/:slug
-  const fullUrl = `https://confluxai.in/locations/west-bengal/${d.slug}`;
+  const fullUrl = `https://www.confluxai.in/locations/west-bengal/${d.slug}`;
   const fullSchema = { "@context": "https://schema.org", "@type": "WebPage", "name": districtTitle, "description": districtDesc, "url": fullUrl };
-  const fullBreadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" }, { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://confluxai.in/locations/west-bengal" }, { "@type": "ListItem", "position": 3, "name": `${d.name} District`, "item": fullUrl }] };
+  const fullBreadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" }, { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://www.confluxai.in/locations/west-bengal" }, { "@type": "ListItem", "position": 3, "name": `${d.name} District`, "item": fullUrl }] };
   const fullSchemas = itemListSchema ? [fullSchema, fullBreadcrumb, itemListSchema] : [fullSchema, fullBreadcrumb];
   writePage(`/locations/west-bengal/${d.slug}`, districtTitle, districtDesc, fullUrl, fullSchemas, getDistrictHtml(fullUrl));
 
@@ -1163,7 +1163,7 @@ const subLocations = [
 
 subLocations.forEach(sub => {
   const isRanaghat = sub.slug === 'ranaghat';
-  const fullUrl = `https://confluxai.in/locations/west-bengal/${sub.districtSlug}/${sub.slug}`;
+  const fullUrl = `https://www.confluxai.in/locations/west-bengal/${sub.districtSlug}/${sub.slug}`;
   
   const webPageSchema = {
     "@context": "https://schema.org",
@@ -1171,16 +1171,16 @@ subLocations.forEach(sub => {
     "name": sub.title,
     "description": sub.desc,
     "url": fullUrl,
-    "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://confluxai.in/" }
+    "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://www.confluxai.in/" }
   };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-      { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://confluxai.in/locations/west-bengal" },
-      { "@type": "ListItem", "position": 3, "name": `${sub.districtName} District`, "item": `https://confluxai.in/locations/west-bengal/${sub.districtSlug}` },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+      { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://www.confluxai.in/locations/west-bengal" },
+      { "@type": "ListItem", "position": 3, "name": `${sub.districtName} District`, "item": `https://www.confluxai.in/locations/west-bengal/${sub.districtSlug}` },
       { "@type": "ListItem", "position": 4, "name": sub.name, "item": fullUrl }
     ]
   };
@@ -1197,7 +1197,7 @@ subLocations.forEach(sub => {
         "@type": "LocalBusiness",
         "name": biz.name,
         "description": biz.summary,
-        "url": `https://confluxai.in/business/${biz.slug}`,
+        "url": `https://www.confluxai.in/business/${biz.slug}`,
         "telephone": biz.phone,
         "address": {
           "@type": "PostalAddress",
@@ -1220,7 +1220,7 @@ subLocations.forEach(sub => {
       "position": idx + 1,
       "name": ent.name,
       "description": ent.summary,
-      "url": `https://confluxai.in${ent.verifyUrl}`
+      "url": `https://www.confluxai.in${ent.verifyUrl}`
     }))
   } : null;
 
@@ -1772,22 +1772,22 @@ subLocations.forEach(sub => {
     ];
 
     ranaghatSubPages.forEach(child => {
-      const childUrl = `https://confluxai.in/locations/west-bengal/${sub.districtSlug}/${sub.slug}/${child.slug}`;
+      const childUrl = `https://www.confluxai.in/locations/west-bengal/${sub.districtSlug}/${sub.slug}/${child.slug}`;
       const childWebPageSchema = {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": child.title,
         "description": child.desc,
         "url": childUrl,
-        "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://confluxai.in/" }
+        "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://www.confluxai.in/" }
       };
       const childBreadcrumbSchema = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-          { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://confluxai.in/locations/west-bengal" },
-          { "@type": "ListItem", "position": 3, "name": `${sub.districtName} District`, "item": `https://confluxai.in/locations/west-bengal/${sub.districtSlug}` },
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+          { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://www.confluxai.in/locations/west-bengal" },
+          { "@type": "ListItem", "position": 3, "name": `${sub.districtName} District`, "item": `https://www.confluxai.in/locations/west-bengal/${sub.districtSlug}` },
           { "@type": "ListItem", "position": 4, "name": sub.name, "item": fullUrl },
           { "@type": "ListItem", "position": 5, "name": child.name, "item": childUrl }
         ]
@@ -3154,8 +3154,8 @@ const staticPages = [
   },
   {
     path: '/healthcare/nadia',
-    title: 'Nadia District Healthcare Hub: Govt Hospitals, Helplines & Labs | Conflux AI',
-    desc: 'Verified Nadia healthcare directory (English & বাংলা): official emergency helplines (112/108/102/Swasthya Sathi), 14 govt hospitals & BPHCs, diagnostic labs & dental clinics.',
+    title: 'Nadia Hospitals, Doctors & Labs (2027) | Conflux AI',
+    desc: 'Official Nadia emergency numbers (112/108/Swasthya Sathi), 14 govt hospitals, 37 verified facilities & 56 specialists with published OPD days.',
     body: `
     <div id="root">
       <main style="max-width: 960px; margin: 0 auto; padding: 60px 20px; font-family: 'Inter', sans-serif;">
@@ -3172,8 +3172,8 @@ const staticPages = [
   },
   {
     path: '/health-tracker',
-    title: 'Free Family Health Tracker: Daily Medicine & BP/Sugar Log | Conflux AI',
-    desc: 'Free bilingual (English & বাংলা) daily medicine checklist, BP & blood sugar log, and doctor visit card. 100% private in your phone browser — zero login, install to home screen.',
+    title: 'Free Medicine & BP/Sugar Tracker (বাংলা / EN) | Conflux',
+    desc: 'Free, no-login daily medicine checklist, BP & blood sugar log in Bengali & English. Saved 100% on your phone with 1-tap WhatsApp summary.',
     body: `
     <div id="root">
       <main style="max-width: 960px; margin: 0 auto; padding: 60px 20px; font-family: 'Inter', sans-serif;">
@@ -3274,7 +3274,7 @@ const staticPages = [
 ];
 
 staticPages.forEach(p => {
-  writePage(p.path, p.title, p.desc, `https://confluxai.in${p.path}`, [], p.body);
+  writePage(p.path, p.title, p.desc, `https://www.confluxai.in${p.path}`, [], p.body);
 });
 
 // ── 7. PRE-RENDER PUBLISHED BUSINESS PROFILES (PLATFORM-WIDE AUTOMATIC) ───────

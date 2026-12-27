@@ -15,7 +15,7 @@ const IndustryLocationPage: React.FC = () => {
     if (item) {
       document.title = item.metaTitle || `${item.displayName} | Conflux AI`;
       
-      const canonicalUrl = `https://confluxai.in/locations/west-bengal/${item.slug}`;
+      const canonicalUrl = `https://www.confluxai.in/locations/west-bengal/${item.slug}`;
       let canonicalEl = document.querySelector('link[rel="canonical"]');
       if (!canonicalEl) {
         canonicalEl = document.createElement('link');
@@ -49,18 +49,18 @@ const IndustryLocationPage: React.FC = () => {
           "@graph": [
             {
               "@type": "WebPage",
-              "@id": `https://confluxai.in/locations/west-bengal/${item.slug}#webpage`,
-              "url": `https://confluxai.in/locations/west-bengal/${item.slug}`,
+              "@id": `https://www.confluxai.in/locations/west-bengal/${item.slug}#webpage`,
+              "url": `https://www.confluxai.in/locations/west-bengal/${item.slug}`,
               "name": item.metaTitle,
               "description": item.metaDescription,
-              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://confluxai.in/" }
+              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://www.confluxai.in/" }
             },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-                { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://confluxai.in/locations/west-bengal" },
-                { "@type": "ListItem", "position": 3, "name": item.displayName, "item": `https://confluxai.in/locations/west-bengal/${item.slug}` }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+                { "@type": "ListItem", "position": 2, "name": "West Bengal", "item": "https://www.confluxai.in/locations/west-bengal" },
+                { "@type": "ListItem", "position": 3, "name": item.displayName, "item": `https://www.confluxai.in/locations/west-bengal/${item.slug}` }
               ]
             }
           ]

@@ -10,7 +10,7 @@ const LocationHubPage: React.FC = () => {
     document.title = WEST_BENGAL_STATE.metaTitle || 'Remote AI Automation Services in West Bengal | Conflux AI';
     
     // Dynamic Canonical Management
-    const canonicalUrl = 'https://confluxai.in/locations/west-bengal';
+    const canonicalUrl = 'https://www.confluxai.in/locations/west-bengal';
     let canonicalEl = document.querySelector('link[rel="canonical"]');
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
@@ -33,17 +33,17 @@ const LocationHubPage: React.FC = () => {
           "@graph": [
             {
               "@type": "WebPage",
-              "@id": "https://confluxai.in/locations/west-bengal#webpage",
-              "url": "https://confluxai.in/locations/west-bengal",
+              "@id": "https://www.confluxai.in/locations/west-bengal#webpage",
+              "url": "https://www.confluxai.in/locations/west-bengal",
               "name": WEST_BENGAL_STATE.metaTitle,
               "description": WEST_BENGAL_STATE.metaDescription,
-              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://confluxai.in/" }
+              "publisher": { "@type": "Organization", "name": "Conflux AI", "url": "https://www.confluxai.in/" }
             },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://confluxai.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://confluxai.in/locations/west-bengal" }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.confluxai.in/" },
+                { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://www.confluxai.in/locations/west-bengal" }
               ]
             }
           ]

@@ -278,7 +278,7 @@ export class BusinessOptimizationEngine {
       : rawTitle;
 
     // Canonical URL: Hierarchical clean path
-    const canonicalUrl = `https://confluxai.in/business/india/west-bengal/${location.district}/${location.city}/${biz.slug}`;
+    const canonicalUrl = `https://www.confluxai.in/business/india/west-bengal/${location.district}/${location.city}/${biz.slug}`;
 
     // Meta Description: Strictly factual, 140-160 chars, mentioning entity, category, location, and connect modes.
     const servicesPart = biz.services && biz.services.length > 0
@@ -313,7 +313,7 @@ export class BusinessOptimizationEngine {
       }
     }
 
-    const primaryImage = biz.storefrontPhotoUrl || biz.media?.find(m => m.mediaType === 'IMAGE' && m.status !== 'INACTIVE')?.url || 'https://confluxai.in/logo.png';
+    const primaryImage = biz.storefrontPhotoUrl || biz.media?.find(m => m.mediaType === 'IMAGE' && m.status !== 'INACTIVE')?.url || 'https://www.confluxai.in/logo.png';
 
     return {
       seoTitle,
@@ -660,20 +660,20 @@ export class BusinessOptimizationEngine {
           ] : undefined,
           'parentOrganization': {
             '@type': 'Organization',
-            '@id': 'https://confluxai.in/#organization',
+            '@id': 'https://www.confluxai.in/#organization',
             'name': 'Conflux AI',
-            'url': 'https://confluxai.in/'
+            'url': 'https://www.confluxai.in/'
           }
         },
         {
           '@type': 'BreadcrumbList',
           '@id': `${canonicalUrl}#breadcrumb`,
           'itemListElement': [
-            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://confluxai.in/' },
-            { '@type': 'ListItem', 'position': 2, 'name': 'Discover', 'item': 'https://confluxai.in/discover' },
-            { '@type': 'ListItem', 'position': 3, 'name': 'West Bengal', 'item': 'https://confluxai.in/locations/west-bengal' },
-            { '@type': 'ListItem', 'position': 4, 'name': `${districtTitle} District`, 'item': `https://confluxai.in/locations/west-bengal/${location.district}` },
-            { '@type': 'ListItem', 'position': 5, 'name': cityTitle, 'item': `https://confluxai.in/locations/west-bengal/${location.district}/${location.city}` },
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://www.confluxai.in/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Discover', 'item': 'https://www.confluxai.in/discover' },
+            { '@type': 'ListItem', 'position': 3, 'name': 'West Bengal', 'item': 'https://www.confluxai.in/locations/west-bengal' },
+            { '@type': 'ListItem', 'position': 4, 'name': `${districtTitle} District`, 'item': `https://www.confluxai.in/locations/west-bengal/${location.district}` },
+            { '@type': 'ListItem', 'position': 5, 'name': cityTitle, 'item': `https://www.confluxai.in/locations/west-bengal/${location.district}/${location.city}` },
             { '@type': 'ListItem', 'position': 6, 'name': biz.name, 'item': canonicalUrl }
           ]
         },

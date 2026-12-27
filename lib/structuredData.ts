@@ -31,28 +31,28 @@ export const generateArticleSchema = (params: SchemaArticleParams) => {
     "inLanguage": params.language === 'bn' ? 'bn-IN' : 'en-US',
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://confluxai.in/blog/${params.slug}`
+      "@id": `https://www.confluxai.in/blog/${params.slug}`
     },
     "articleSection": params.category || "AI Automation & Digital Strategy",
     "author": {
       "@type": "Person",
       "name": params.authorName || "Tarunjit Biswas",
       "jobTitle": params.authorRole || "Founder & Principal Architect, Conflux AI",
-      "url": "https://confluxai.in/about"
+      "url": "https://www.confluxai.in/about"
     },
     "publisher": {
       "@type": "Organization",
       "name": "Conflux AI",
-      "url": "https://confluxai.in",
+      "url": "https://www.confluxai.in",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://confluxai.in/logo.png"
+        "url": "https://www.confluxai.in/logo.png"
       }
     },
     "datePublished": params.publishedAt,
     "dateModified": params.updatedAt || params.publishedAt,
     "description": params.description,
-    "image": params.imageUrl || "https://confluxai.in/logo.png"
+    "image": params.imageUrl || "https://www.confluxai.in/logo.png"
   };
 };
 
@@ -64,7 +64,7 @@ export const generateBreadcrumbSchema = (items: BreadcrumbItem[]) => {
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": item.url.startsWith('http') ? item.url : `https://confluxai.in${item.url}`
+      "item": item.url.startsWith('http') ? item.url : `https://www.confluxai.in${item.url}`
     }))
   };
 };
@@ -108,6 +108,6 @@ export const generateLocalBusinessSchema = (business: {
     },
     ...(business.phone && { "telephone": business.phone }),
     ...(business.priceRange && { "priceRange": business.priceRange }),
-    "url": business.url || "https://confluxai.in"
+    "url": business.url || "https://www.confluxai.in"
   };
 };
